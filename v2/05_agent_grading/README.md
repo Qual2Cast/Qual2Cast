@@ -47,6 +47,41 @@ Commit authors of these files (git): Fiona Shao, Riya Mhatre, EFL-YL.
   `10_final_holdout/scripts/final_check.py direct-peers`.
 - Default candidates are the current B3 list (v1 defaulted to the Haiku B3 run), so WEN has 7 comps, not 6.
 
+## Rubric v3 agent (`--rubric v3`, prompt `2026-11-29a`; Fiona, not run yet)
+
+The agent answers the rubric v3 sheet instead of giving a 0/1/2 itself: the overall call, then the four
+yes/no questions (same product, same customers, same revenue model, same chain step), each with at least one
+cited label from each company, and the target business it graded. The score comes from the answers by the
+rubric's rule (`rubric_v2.derive_score`): 2 = all four yes, 1 = product or customers yes, 0 = neither. The
+guide text, the 2026-11-27 rulings and the twelve worked examples are read from the LLM judge's prompt
+(`06_labels/scripts/judge_v3_prompt.py`), so the agent and the judge apply the same guide; unlike the judge,
+the agent uses only the evidence lines it is shown (saved website, its own lookups). This is
+`GRADING_REVIEW.md` next step 3 and `RUBRIC_V2.md` "The agent grader". `--rubric v2` (default) is unchanged
+(prompt `2026-11-05b`, same fingerprints, saved runs still resume).
+
+Tune on a tuning half, record once on the checking half (`09_analysis/PROGRESS.md`):
+
+```bash
+# pairs: the labelled v3_final pairs of one half
+uv run python v2/05_agent_grading/scripts/agent_v3_eval.py pairs --targets tuning_half.txt --out tuning_pairs.csv
+# free first: writes each pair's first prompt
+uv run python v2/05_agent_grading/scripts/agent_loop.py --rubric v3 --pairs file --pair-file tuning_pairs.csv --dry-run
+# run (Claude CLI on the subscription; resume by passing the same --out)
+uv run python v2/05_agent_grading/scripts/agent_loop.py --rubric v3 --pairs file --pair-file tuning_pairs.csv \
+    --model sonnet --workers 2 --out outputs-local/v2/05_agent_grading/v3_tuning_2026-11-29a
+# keeps for the ledger + per-question agreement with Matthew, Barbara, the judge and their agreed answer
+uv run python v2/05_agent_grading/scripts/agent_v3_eval.py score --run outputs-local/v2/05_agent_grading/v3_tuning_2026-11-29a \
+    --targets tuning_half.txt
+uv run python v2/09_analysis/scripts/progress.py score --cohort v3_final --targets tuning_half.txt \
+    --keeps outputs-local/v2/05_agent_grading/v3_tuning_2026-11-29a/eval_v3/keeps_agent_2.csv \
+    --profile agent_v3_2 --component "05 agent grading"
+```
+
+`--targets-file` on `agent_loop.py` also limits any `--pairs` source to the listed targets. Notes: the
+anchor pairs are not in `v3_final`, but some anchor targets have other labelled pairs, which the guide's
+worked examples describe (the judge saw the same text). Revenue model and chain step need a citation from
+each company too, which can cost a retry when the lines only show the product.
+
 ## Changelog
 
 - 2026-11-18: component created; outputs seeded from v1.
@@ -56,3 +91,5 @@ Commit authors of these files (git): Fiona Shao, Riya Mhatre, EFL-YL.
 - 2026-11-19: section 3.4 from `peer_evaluation.ipynb` 7.2 (outcome counts, fit dimensions) on the agent's verdicts,
   0-2 rubric, plus the dimensions by Barbara's grade.
 - 2026-11-24: copied into full v2 (v2 became a working copy of v1a); existing outputs stay in `outputs-local/v1a/` and are read in place, new runs go to `outputs-local/v2/`.
+- 2026-11-29: `agent_loop.py --rubric v3` (prompt `2026-11-29a`: rubric v3 questions, score derived), `--targets-file`;
+  new `agent_v3_eval.py` (pairs of a half, ledger keeps, per-question agreement) + `tests/test_agent_loop_v3.py`. Not run yet.
