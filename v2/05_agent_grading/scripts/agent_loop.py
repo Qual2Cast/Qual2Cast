@@ -96,7 +96,7 @@ import judge_v3_prompt as jv3  # noqa: E402  (06_labels: the rubric v3 guide, qu
 from rubric_v2 import derive_score  # noqa: E402  (06_labels: 2 = all four yes, 1 = product or customers, 0)
 
 PROMPT_VERSION = "2026-11-05b"
-PROMPT_VERSION_V3 = "2026-11-29a"
+PROMPT_VERSION_V3 = "2026-11-29b"   # 29a: first version; 29b: how to read "the same kind" in question 1
 RUBRICS = ("v2", "v3")
 CUR = v2.current()
 CANDIDATES = v2.path(CUR["retrieval"]["candidates"])     # the current B3 list (v1 default was the Haiku B3 run)
@@ -213,6 +213,12 @@ reviewers use; apply it, including its rulings and worked examples.
   answer, check it first (search_site on the target, then web_search, for example "does <company> still sell
   <business>"); if neither confirms it, answer as if it does not exist. If the shown lines settle every
   question, answer final at once.
+- Question 1, how to read "the same kind of product or service": think of the order or contract the target's
+  buyer puts out, at the level the buyer would ask several suppliers to quote on. If the comp's main business is
+  a supplier the buyer would ask to quote on that same order or contract, answer yes, even when the two companies
+  emphasise different specialties, product lines or systems within it. Answer no when the buyer would need a
+  different kind of supplier (the guide's Digi vs Zebra: routers and modules are a different order from scanners
+  and printers), or when only a smaller line of the comp could take the order (the main-business rule stays).
 - Never use or look up valuations, multiples, share prices, revenue or other financial figures.
 - In a final answer, give overall_call first, then each of the four questions as "yes" or "no" with at least one
   cited label from EACH company and a short reason. Name the target business you graded in business_graded
