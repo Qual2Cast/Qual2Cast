@@ -1,8 +1,5 @@
 # Agent grader on rubric v3 — 2026-11-28 to 11-30
 
-Fiona, with Claude Code. Branch `fiona/agent-rubric-v3` (from `main` at `dc20b0da`). Model-improvement group
-(`v2/EVAL_METHOD.md` step 7, `v2/09_analysis/PROGRESS.md`); `GRADING_REVIEW.md` next step 3.
-
 ## What changed
 
 | file | what |
