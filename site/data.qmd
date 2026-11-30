@@ -11,50 +11,46 @@ from facts import ch2_data as f
 Results as of `{python} F.AS_OF`.
 :::
 
-::: {.prose-todo}
-**To write** · draft owner: Richard; checked by Fiona (assignments are open, see `site/README.md`)
+Every result on this site is measured on public companies that stand in for private ones. A private company does not publish its value, so an estimate of it has nothing to be checked against. A public company's EV/EBITDA multiple is known, which lets us hide it, estimate it from comps, and then score the estimate (@sec-intro). This chapter describes those companies: which ones we keep, how we divide them, and what text we collect about each.
 
-Scope: Aziz's 560 companies and the `{python} f.n_universe` we keep, the training / holdout split, the website
-text, and what is kept out (EV/EBITDA never enters comp finding).
+## From the supplied list to the universe
 
-Facts available:
+Aziz Lookman supplied a list of `{python} f.n_supplied` public companies. His recipe sets three conditions for a company to take part, whether as a target or as a comp: a US headquarters, an industry code on the target list, and an EV/EBITDA multiple between `{python} f.ev_ebitda_min` and `{python} f.ev_ebitda_max`. The first two remove no one. The list arrived already meeting them: all `{python} f.n_us_hq` companies are headquartered in the United States and carry a listed industry code.
 
-- `f.n_supplied` = `{python} f.n_supplied`: companies supplied
-- `f.n_us_hq` = `{python} f.n_us_hq`: of those, headquartered in the US
-- `f.ev_ebitda_min` = `{python} f.ev_ebitda_min`, `f.ev_ebitda_max` = `{python} f.ev_ebitda_max`: ends of the EV/EBITDA range kept
-- `f.n_dropped_multiple` = `{python} f.n_dropped_multiple`: companies dropped by that range
-- `f.n_dropped_above` = `{python} f.n_dropped_above`, `f.n_dropped_below` = `{python} f.n_dropped_below`: of those, above and below the range
-- `f.n_universe` = `{python} f.n_universe`: companies in the universe after the filters
-- `f.n_sic2` = `{python} f.n_sic2`: SIC 2-digit codes in the universe
-- `f.n_training` = `{python} f.n_training`: training companies
-- `f.n_holdout` = `{python} f.n_holdout`: holdout companies
-- `f.train_share` = `{python} f.train_share`: share of each stratum put in training
-- `f.n_strata` = `{python} f.n_strata`: split strata (SIC2 codes with at least `f.min_stratum` companies, plus "other")
-- `f.min_stratum` = `{python} f.min_stratum`: smallest SIC2 code kept as its own stratum
-- `f.n_split_forced` = `{python} f.n_split_forced`: showcase targets forced into training
-- `f.n_web_text` = `{python} f.n_web_text`: universe companies with cleaned website text
-- `f.n_web_no_text` = `{python} f.n_web_no_text`: universe companies without (no page, bot check, or nothing left after cleaning)
-- `f.web_max_pages` = `{python} f.web_max_pages`: pages kept per company, at most
-- `f.web_words_median` = `{python} f.web_words_median`: median cleaned words per company (companies with text)
-
-Figures available:
-
-- @tbl-funnel: companies left after each filter (01 notebook, section 3.1)
-- @fig-divisions: universe companies per SIC division, training and holdout
-:::
+The range on the multiple is the only filter that changes the list. It comes from the recipe and removes extreme multiples. It drops `{python} f.n_dropped_multiple` companies, `{python} f.n_dropped_above` above the range and `{python} f.n_dropped_below` below it, and leaves `{python} f.n_universe` companies across `{python} f.n_sic2` two-digit SIC industry codes (@tbl-funnel). We call these companies the universe. The same set serves as both targets and comps.
 
 ```{python}
 #| label: tbl-funnel
-#| tbl-cap: "CAPTION TODO"
+#| tbl-cap: "Companies remaining after each filter in the recipe. Only the EV/EBITDA range removes any."
 Markdown(f.funnel_table().to_markdown())
 ```
 
+## Training and holdout
+
+We divide the universe once, so that the method is built on one part and scored on a part it has not seen. `{python} f.train_share` of the companies, `{python} f.n_training` in all, form the training set. They are the pool that comps are drawn from, and the targets we develop on. The remaining `{python} f.n_holdout` companies are the holdout set. They are used only as test targets and never enter the comp pool.
+
+The split is made within each industry, so that training and holdout have a similar industry mix (@fig-divisions). Companies are grouped by two-digit SIC code, and codes with fewer than `{python} f.min_stratum` companies are pooled into one group, which gives `{python} f.n_strata` groups. Within each group, companies are assigned at random with a fixed seed, so the split can be reproduced exactly. There is one exception. `{python} f.n_split_forced` showcase companies, which we examined closely while developing the method, are always placed in training, so that nothing we had already studied can appear in the test.
+
+Our first split balanced company size instead of industry. We changed it because size turned out to be a weak basis: as a facet it did not help identify good comps, and it was not filled reliably. Industry is a firmer property of a company, and splitting on it also shows how the method holds up from one industry to another.
+
 ```{python}
 #| label: fig-divisions
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
+#| fig-cap: "Companies in the universe by SIC division, divided into training and holdout."
+#| fig-alt: "Horizontal stacked bar chart with one bar per SIC division. Manufacturing and Services are the two largest divisions, each roughly three times the size of the next, Finance, Insurance and Real Estate. In the larger divisions the training segment is a little more than twice the length of the holdout segment."
 fig = f.division_figure()
 ```
+
+## Website text
+
+For a private target, the method may use only what the company says about itself in public, so the text we collect for every company comes from its own website. A script gathers at most `{python} f.web_max_pages` pages per company: the homepage, plus pages chosen to cover what the company offers and whom it serves. Investor-relations, news and careers pages are skipped.
+
+The text is then cleaned by rule. Financial figures, stock-market language and figures about the company's own size are removed, so that no financial information reaches the steps that find comps. Every removal is logged with its reason, and the original text is kept.
+
+Of the `{python} f.n_universe` companies in the universe, `{python} f.n_web_text` have usable text, with a median of `{python} f.web_words_median` words per company. The other `{python} f.n_web_no_text` have none, because the site blocks automated access, leads only to an investor-relations site, or leaves nothing after cleaning. @sec-describing explains how the text is used and what happens for a company without it.
+
+## What is kept out
+
+EV/EBITDA has two roles in this project and no others. It sets the range that defines the universe, and it is the answer that estimates are scored against. It is never an input to finding comps: the financial columns are separated from the company information as soon as the list is read, and they are kept in their own table. Valuation error is reported once, in @sec-results.
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), section 1. Not
      edited: the wording and numbers are the note's own, so check.py does not look for typed numbers in an .excerpt. -->
