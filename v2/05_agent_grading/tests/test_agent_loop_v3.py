@@ -113,6 +113,7 @@ def test_eval_keeps_and_agreement():
     k = ev.keeps(v)
     assert k["agent_2"]["keep"].tolist() == [1, 0, 0]
     assert k["agent_ge1"]["keep"].tolist() == [1, 1, 0]
+    assert k["agent_overall"]["keep"].tolist() == [1, 0, 0]
     ref = v[ev.KEY].copy()
     for qn in ev.QUESTIONS:
         for who in ["matthew", "barbara", "terra", "agreed"]:

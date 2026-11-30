@@ -47,7 +47,7 @@ Commit authors of these files (git): Fiona Shao, Riya Mhatre, EFL-YL.
   `10_final_holdout/scripts/final_check.py direct-peers`.
 - Default candidates are the current B3 list (v1 defaulted to the Haiku B3 run), so WEN has 7 comps, not 6.
 
-## Rubric v3 agent (`--rubric v3`, prompt `2026-11-29a`; Fiona, not run yet)
+## Rubric v3 agent (`--rubric v3`, prompt `2026-11-29b`; Fiona)
 
 The agent answers the rubric v3 sheet instead of giving a 0/1/2 itself: the overall call, then the four
 yes/no questions (same product, same customers, same revenue model, same chain step), each with at least one
@@ -92,4 +92,7 @@ each company too, which can cost a retry when the lines only show the product.
   0-2 rubric, plus the dimensions by Barbara's grade.
 - 2026-11-24: copied into full v2 (v2 became a working copy of v1a); existing outputs stay in `outputs-local/v1a/` and are read in place, new runs go to `outputs-local/v2/`.
 - 2026-11-29: `agent_loop.py --rubric v3` (prompt `2026-11-29a`: rubric v3 questions, score derived), `--targets-file`;
-  new `agent_v3_eval.py` (pairs of a half, ledger keeps, per-question agreement) + `tests/test_agent_loop_v3.py`. Not run yet.
+  new `agent_v3_eval.py` (pairs of a half, ledger keeps, per-question agreement) + `tests/test_agent_loop_v3.py`.
+- 2026-11-30: prompt `2026-11-29b`; keeps `agent_overall` (the agent's overall call); tuning runs on 12 targets and one
+  checking-half run (`v3_checking_2026-11-29b`): overall call direct 88%/91% vs selector 80%/82%. Handoff
+  `conversations/2026-11-30-agent-rubric-v3.md`.

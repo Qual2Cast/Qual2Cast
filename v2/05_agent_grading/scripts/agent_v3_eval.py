@@ -6,6 +6,9 @@ with the reviewers question by question. No model calls.
   score  one agent run (its verdicts.csv): writes, in <run>/eval_v3/,
            keeps_agent_2.csv     keep = derived score 2 (direct-peer filter)
            keeps_agent_ge1.csv   keep = derived score >= 1 (any-peer filter)
+           keeps_agent_overall.csv keep = the agent's own overall call is yes (the rubric's first question;
+                                 not part of the derived score). On 12 tuning targets it kept 31/34 direct peers
+                                 (derived score 2: 25/34), because a strict question-1 answer drops the score
            (target_id, comp_id, keep: the format of progress.py --keeps; insufficient or invalid = not kept)
            agreement.csv         per question and the overall call: n, yes rate, raw agreement and Cohen's
                                  kappa of the agent with Matthew, Barbara, the LLM judge (terra) and, where the
@@ -65,8 +68,10 @@ def read_run(run: Path) -> pd.DataFrame:
 
 def keeps(v: pd.DataFrame) -> dict[str, pd.DataFrame]:
     g = pd.to_numeric(v["score"], errors="coerce").where(v["status"].eq("ok"))
+    overall = v["overall_call"].astype(str).str.strip().str.lower().eq("yes") & v["status"].eq("ok")
     return {"agent_2": v[KEY].assign(keep=g.eq(2).astype(int)),
-            "agent_ge1": v[KEY].assign(keep=g.ge(1).astype(int))}
+            "agent_ge1": v[KEY].assign(keep=g.ge(1).astype(int)),
+            "agent_overall": v[KEY].assign(keep=overall.astype(int))}
 
 
 def _yes(s: pd.Series) -> pd.Series:
