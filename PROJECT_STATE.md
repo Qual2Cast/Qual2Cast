@@ -3,8 +3,8 @@
 Short, current summary. Detailed history is in conversations/; methodology
 for the scrape is in website_scrape/README.md.
 
-_2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch `michael/selector-overlap` (from
-`origin/main`; PR #48; the ch5 site edits in the working tree stay out of it)._
+_2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch `michael/wip` (Michael's one working branch; from
+`origin/main`; PR #49, which replaced #48 when the branch was renamed; the ch5 site edits in the working tree stay out of it)._
 - **Plan (grilled with Michael; table in the handoff):** tune the selector to its overlap with the labels, judged on
   the held-out checking half (`outputs-local/v2/09_analysis/progress/splits/`, 34 tuning / 33 checking targets).
   Positive = direct (grade 2). Tuning number = direct F1 from the target-mean precision and recall on the pairs on

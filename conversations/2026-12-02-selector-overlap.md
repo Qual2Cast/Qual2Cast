@@ -1,6 +1,6 @@
 # Selector overlap with the round 4 labels — 2026-12-02
 
-Michael, with Claude Code (Opus 5.5). Branch `michael/selector-overlap` (from `origin/main` after PRs #46 and #47;
+Michael, with Claude Code (Opus 5.5). Branch `michael/wip` (renamed from `michael/selector-overlap`, PR #49; from `origin/main` after PRs #46 and #47;
 upstream unset so a push can't land on main; the four uncommitted ch5 site files ride along and are never staged).
 Nothing committed yet (Michael: no commits until he says). Follows `2026-11-28-rubric-v3-tiebreak-and-traits.md` and
 Fiona's `2026-11-30-agent-rubric-v3.md`.
