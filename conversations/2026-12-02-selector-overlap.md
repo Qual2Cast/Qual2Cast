@@ -140,6 +140,16 @@ once). How it was run: `v2/10_final_holdout/README.md`.
 3. C: a labelled adjacent fill tier for targets with no direct comp (the agent's peer answers, then the selector,
    then B3 rank 1), scored apart from direct precision.
 4. At most one winner checked on the checking half, marked as a second look; `final_holdout_24` stays locked.
-5. Final check: when the agent finishes the 1,092 holdout list pairs (`setups_20261202/agent_v3_holdout/`, resumes
-   from saved pairs), run `final_setups.py score --final-check`, rebuild and run `selector_overlap.ipynb` (section 9),
-   fill in part 2 here and in PROJECT_STATE.md, commit to `michael/wip` (draft PR #50) and mark it ready.
+5. Final check, overnight 2026-12-02 (started 20:43Z, 512 of 1,092 holdout pairs saved): to save plan usage the
+   rest runs outside Claude Code (`v2/10_final_holdout/scripts/final_overnight.sh`, launched through WMI): the
+   agent's remaining pairs (`agent_runner.sh`, 5 workers, waits out the usage limit, stops after the main pass and
+   one retry), its cli_error/timeout pairs re-run with `--first-answer-at-turn-cap` into
+   `agent_v3_holdout_turncap/` (supplementary), `final_setups.py score --final-check`, then
+   `selector_overlap.ipynb` rebuilt (`v2/09_analysis/scripts/build_selector_overlap_nb.py .`) and run. Expected done
+   about 07:00-08:00Z on 12-03 (about 285 pairs per 5-hour usage window).
+   **Next session:** read `outputs-local/v2/10_final_holdout/final_check/setups_20261202/logs/final_overnight.log`.
+   If it does not end with `=== finished`, rerun `bash v2/10_final_holdout/scripts/final_overnight.sh` (it resumes).
+   Then fill in part 2 (newest `results_*`: coverage, valuation; official agent and the supplementary turn-cap line)
+   here, in PROJECT_STATE.md and `v2/10_final_holdout/README.md`; commit `outputs-local/v2/10_final_holdout/`,
+   `v2/09_analysis/selector_overlap.ipynb` and the docs to `michael/wip` (leave the 4 modified `site/` ch5 files
+   out), push, and mark PR #50 ready (`gh pr ready 50`).

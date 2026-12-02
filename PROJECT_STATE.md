@@ -83,6 +83,9 @@ _2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch
   and count as not kept; on the 21 it graded it is 17 of 17 Yes and 0 of 4 No. The selectors keep about 3 of 9
   candidates per list (64-72 of 162 pairs). Part 2: both selectors done (coverage `04a` 113 of 160 targets, `02c`
   127); the agent on the 1,092 list pairs was still running (295 saved at 17:44Z after the plan's usage limit).
+  Supplementary (after the declaration): with `agent_loop.py --first-answer-at-turn-cap` the 3 failed pairs finish
+  (19 of 19 Yes, 0 of 5 No). The rest runs overnight outside Claude Code (`v2/10_final_holdout/scripts/
+  final_overnight.sh`, from 512 saved at 20:43Z); next steps in `conversations/2026-12-02-selector-overlap.md`.
 - **Slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent combinations before
   a variant was chosen. The table is now tuning-only (regenerated), the both-halves `agent.csv` was deleted, and the
   pick rested on tuning numbers only. The checking half has now been used once (the `02b` record plus the agent
