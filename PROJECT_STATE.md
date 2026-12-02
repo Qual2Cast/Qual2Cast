@@ -3,7 +3,16 @@
 Short, current summary. Detailed history is in conversations/; methodology
 for the scrape is in website_scrape/README.md.
 
-_2026-11-28 (latest), rubric v3 tie-break, headline labels `v3_final`, traits rerun (Michael). Branch
+_2026-11-30 (latest), agent grader on rubric v3 (Fiona). Branch `fiona/agent-rubric-v3`._
+- `agent_loop.py --rubric v3` (prompt `2026-11-29b`): the agent answers the overall call and the four rubric v3
+  questions with citations; the score is derived. Tuned on 12 tuning targets, run once on the checking half
+  (`outputs-local/v2/09_analysis/progress/splits/`, 33 targets, 155 pairs).
+- Checking half (target means): **agent overall call** direct precision/recall 88%/91% (kappa 0.86), vs selector
+  80%/82% (0.71) and old agent grade 2 94%/62%; derived score 2: 100%/74%. Three ledger rows (`v3_agent_*`).
+- Question 1 (product) is the weak answer (kappa 0.71 vs agreed); the overall call agrees best (0.92).
+  Handoff: `conversations/2026-11-30-agent-rubric-v3.md`.
+
+_2026-11-28, rubric v3 tie-break, headline labels `v3_final`, traits rerun (Michael). Branch
 `michael/rubric-v3-labels`._
 - **Rulings (team, 11-27; `v2/06_labels/RUBRIC_V3.md`):** question 1 judged on the comp's main business (the one its
   description leads with); question 2 = "the same buyers, in the same role", any business of the comp (P318 stays a
