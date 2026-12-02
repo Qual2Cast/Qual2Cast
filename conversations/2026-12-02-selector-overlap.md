@@ -98,6 +98,10 @@ A, prompt `2026-12-02c` (the agent's rubric guide in one
 
 Criterion fixed and pushed before the runs (mean direct F1 above the unchanged mean 0.776; ledger rows marked SECOND LOOK). **Result:** direct F1 0.808 / 0.817 / 0.821, mean 0.815 against 0.776: **passes** (a second look; all three runs above the unchanged mean, the mean at the top of the unchanged range 0.745-0.821). Precision 77-79% (unchanged 79-85%, agent 92%), recall 85-86% (unchanged 70-80%, agent 85%), peer recall 56-57%, coverage 91-94% (unchanged 82-88%, agent 76%), unlabelled keeps 4-5%. All 67 targets: F1 0.858 (0.853-0.863) against 0.834 for `04a` and `02b`. `02c` carries the agent's recall at one call per target, not its precision.
 
+## Coverage
+
+**Coverage, read against what can be covered** (`selector_overlap.py coverage`; counts only): 8 of 33 checking targets (9 of 34 tuning) have no direct peer among their labelled list pairs, so a direct-only selector can honestly cover at most 76% (74%). Checking half: Fiona's agent covers 76%, its 8 empty targets are 7 with nothing direct to find and 1 miss, and it keeps 1 adjacent on the no-direct targets. The selector `04a` covers 84% by keeping 6.2 pairs per run on no-direct targets (4.2 not a peer); `02b` 85% (6.0 not a peer); `02c` 92% (3.3 not a peer, no target with a direct peer left empty). The agent's lower coverage is mostly correct emptiness; the gap is upstream: about a quarter of targets (17 of 67) have no direct peer on their B3 list.
+
 ## Open issues
 
 - **Protocol slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent

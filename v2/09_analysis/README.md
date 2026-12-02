@@ -106,7 +106,7 @@ each of the five unchanged runs; the checking half gets one ledger row per uncha
 variant. Commands `runs`, `baseline`, `rules`, `votes`, `errors`, `agent` (tuning half), `variants`, `all`; tables in
 `outputs-local/v2/09_analysis/selector_overlap/` (`runs.csv`, `baseline.csv`, `rules.csv`, `rules_summary.csv`,
 `votes.csv`, `errors_tuning.csv`, `agent.csv`, `variants.csv`, `agent_overall_keeps.csv`, `cascade.csv`,
-`cascade_summary.csv`, `fill.csv`; a replaced table moves to
+`cascade_summary.csv`, `fill.csv`, `coverage.csv`, `coverage_summary.csv`; a replaced table moves to
 `history/`).
 
 | tuning half (34 targets) | direct F1 |
@@ -128,6 +128,8 @@ Checking half (ledger, `v3_r4_list`): unchanged five runs 0.745-0.821 (mean 0.77
 (mean 0.758): not better, `04a` stays pinned; Fiona's agent re-scored 0.886 (precision 0.922, recall 0.852, coverage
 0.758). Both halves together, `02b` and `04a` both average 0.834. Second look (criterion fixed before the runs):
 `02c` 0.808-0.821 (mean 0.815, recall 0.85, precision 0.78): passes; all 67 targets 0.858.
+
+**Coverage, read against what can be covered** (`selector_overlap.py coverage`; counts only): 8 of 33 checking targets (9 of 34 tuning) have no direct peer among their labelled list pairs, so a direct-only selector can honestly cover at most 76% (74%). Checking half: Fiona's agent covers 76%, its 8 empty targets are 7 with nothing direct to find and 1 miss, and it keeps 1 adjacent on the no-direct targets. The selector `04a` covers 84% by keeping 6.2 pairs per run on no-direct targets (4.2 not a peer); `02b` 85% (6.0 not a peer); `02c` 92% (3.3 not a peer, no target with a direct peer left empty). The agent's lower coverage is mostly correct emptiness; the gap is upstream: about a quarter of targets (17 of 67) have no direct peer on their B3 list.
 
 The unchanged prompt scores F1 0.745-0.821 on the checking half (ledger), so compare within a half. On the tuning
 half 11 of 15 disagreements are direct peers the selector rejects over niche, channel or region.

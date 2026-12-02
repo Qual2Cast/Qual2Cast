@@ -19,6 +19,7 @@ Plan (Michael, 2026-12-02; PROJECT_STATE.md):
   uv run python v2/09_analysis/scripts/selector_overlap.py variants   # prompt variants against the unchanged runs
   uv run python v2/09_analysis/scripts/selector_overlap.py cascade    # B: the agent on fewer pairs (cost vs F1)
   uv run python v2/09_analysis/scripts/selector_overlap.py fill       # C: a tier-2 comp for targets with none
+  uv run python v2/09_analysis/scripts/selector_overlap.py coverage   # targets with a direct peer to find vs kept
 
 Tables go to outputs-local/v2/09_analysis/selector_overlap/ (a replaced table moves to history/<stamp>/).
 """
@@ -455,12 +456,63 @@ def fill_table(rs: dict, labs: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# ---------------------------------------------------------------- coverage: targets with a direct peer to find
+
+def coverage_table(rs: dict, labs: dict) -> pd.DataFrame:
+    """Per half and setup (counts only, after the checking records): how many targets have a direct peer among
+    their labelled list pairs (the most a direct-only selector can honestly cover), how many each setup leaves
+    empty, how many of those empty targets had a direct peer to find (missed), and what it keeps on targets with
+    no direct peer (by label). Variant runs: tuning_run1-3 on the tuning half, checking_run1-3 on the checking half."""
+    lab = labs["list"]
+    ak, _ = _agent_keeps()
+    setups: dict[str, list[pd.DataFrame]] = {"Fiona's agent": [ak]}
+    setups["selector 2026-11-04a"] = [r["keeps"] for r in rs.values() if r["kind"] == "unchanged"]
+    rows = []
+    for half, targets in halves().items():
+        sets = dict(setups)
+        for v in ("2026-12-02b", "2026-12-02c"):
+            files = [SEL / (RUN.format(v) + f"_{half}_run{i}") for i in (1, 2, 3)]
+            if all((f / "tables" / "judgments.csv").exists() for f in files):
+                sets[f"selector {v}"] = [progress.read_keeps(keeps_from_judgments(f)) for f in files]
+        t = set(targets)
+        L = lab[lab["target_id"].isin(t)]
+        has_direct = L.groupby("target_id")["score"].apply(lambda x: bool((x == 2).any()))
+        nd = set(has_direct.index[~has_direct])
+        for name, ks in sets.items():
+            for i, k in enumerate(ks):
+                d = L.merge(k.drop_duplicates(KEY)[[*KEY, "keep"]], on=KEY, how="left")
+                d["keep"] = d["keep"].eq(True)
+                kept_t = set(d.loc[d["keep"], "target_id"])
+                empty = set(has_direct.index) - kept_t
+                on_nd = d[d["keep"] & d["target_id"].isin(nd)]
+                rows.append({"half": half, "setup": name, "run": i + 1, "targets": len(has_direct),
+                             "targets_with_direct": len(has_direct) - len(nd),
+                             "achievable_coverage": (len(has_direct) - len(nd)) / len(has_direct),
+                             "coverage": len(kept_t) / len(has_direct), "empty": len(empty),
+                             "empty_no_direct_to_find": len(empty & nd), "empty_missed_direct": len(empty - nd),
+                             "keeps_on_no_direct_targets": len(on_nd),
+                             "of_which_adjacent": int(on_nd["score"].eq(1).sum()),
+                             "of_which_not_a_peer": int(on_nd["score"].eq(0).sum())})
+    return pd.DataFrame(rows)
+
+
+def coverage_summary(t: pd.DataFrame) -> pd.DataFrame:
+    g = t.groupby(["half", "setup"], sort=False)
+    return g.agg(runs=("run", "size"), targets=("targets", "first"), targets_with_direct=("targets_with_direct", "first"),
+                 achievable_coverage=("achievable_coverage", "first"), coverage=("coverage", "mean"),
+                 empty=("empty", "mean"), empty_no_direct_to_find=("empty_no_direct_to_find", "mean"),
+                 empty_missed_direct=("empty_missed_direct", "mean"),
+                 keeps_on_no_direct_targets=("keeps_on_no_direct_targets", "mean"),
+                 of_which_adjacent=("of_which_adjacent", "mean"),
+                 of_which_not_a_peer=("of_which_not_a_peer", "mean")).reset_index()
+
+
 # ---------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade",
-                                    "fill", "all"])
+                                    "fill", "coverage", "all"])
     args = ap.parse_args(argv)
     if hasattr(_sys.stdout, "reconfigure"):
         _sys.stdout.reconfigure(encoding="utf-8")
@@ -468,7 +520,7 @@ def main(argv: list[str] | None = None) -> None:
     pd.set_option("display.max_columns", 40)
     rs = runs()
     labs = {"list": labels("list"), "all": labels("all")}
-    todo = (["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade", "fill"]
+    todo = (["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade", "fill", "coverage"]
             if args.cmd == "all" else [args.cmd])
     written = {}
     for cmd in todo:
@@ -505,6 +557,11 @@ def main(argv: list[str] | None = None) -> None:
         elif cmd == "fill":
             t = fill_table(rs, labs)
             written["fill.csv"] = save("fill.csv", t)
+        elif cmd == "coverage":
+            t = coverage_table(rs, labs)
+            written["coverage.csv"] = save("coverage.csv", t)
+            t = coverage_summary(t)
+            written["coverage_summary.csv"] = save("coverage_summary.csv", t)
         print(f"== {cmd}")
         print(t.round(3).to_string(index=False, max_rows=60))
     man_path = OUT / "manifest.json"
