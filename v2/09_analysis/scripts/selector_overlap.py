@@ -17,6 +17,8 @@ Plan (Michael, 2026-12-02; PROJECT_STATE.md):
   uv run python v2/09_analysis/scripts/selector_overlap.py errors     # tuning-half disagreements, for the review
   uv run python v2/09_analysis/scripts/selector_overlap.py agent      # Fiona's agent alone and as a re-check
   uv run python v2/09_analysis/scripts/selector_overlap.py variants   # prompt variants against the unchanged runs
+  uv run python v2/09_analysis/scripts/selector_overlap.py cascade    # B: the agent on fewer pairs (cost vs F1)
+  uv run python v2/09_analysis/scripts/selector_overlap.py fill       # C: a tier-2 comp for targets with none
 
 Tables go to outputs-local/v2/09_analysis/selector_overlap/ (a replaced table moves to history/<stamp>/).
 """
@@ -347,11 +349,118 @@ def agent_table(rs: dict, labs: dict, which: tuple[str, ...] = ("tuning",)) -> p
     return t
 
 
+# ---------------------------------------------------------------- B: cascades (agent cost), C: fill tier (coverage)
+
+def _agent_keeps() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(overall-call keeps, verdicts) of Fiona's agent on every pair it graded."""
+    import agent_v3_eval as av
+    v = agent_verdicts()
+    return av.keeps(v)["agent_overall"].assign(keep=lambda x: x["keep"].astype(bool)), v
+
+
+def cascade_table(rs: dict, labs: dict) -> pd.DataFrame:
+    """B (tuning half, no new calls): the agent graded on fewer pairs. Each setup's cost is model calls per target
+    on the whole B3 list (the selector: 1; the agent: one per pair it grades). Agent answers exist for labelled
+    pairs only, so the scores use labelled pairs, as everywhere here."""
+    tun = halves()["tuning"]
+    lst = b3_list()
+    lst = lst[lst["target_id"].isin(set(tun))]
+    n_t = lst["target_id"].nunique()
+    ak, _ = _agent_keeps()
+    agent = lst[KEY + ["rank"]].merge(ak, on=KEY, how="left")
+    agent["keep"] = agent["keep"].eq(True)
+    rows = []
+
+    def add(setup, prompt, run, keeps, selector_calls, agent_pairs):
+        rows.append({"setup": setup, "prompt_version": prompt, "run": run, "selector_calls_per_target": selector_calls,
+                     "agent_calls_per_target": agent_pairs / n_t, **score_both(keeps, labs, tun)})
+
+    add("agent alone, every list pair", "", "", agent[KEY + ["keep"]], 0, len(lst))
+    for k in (3, 5, 7):
+        top = agent.assign(keep=agent["keep"] & agent["rank"].le(k))
+        add(f"agent alone, B3 rank <= {k} only", "", "", top[KEY + ["keep"]], 0, int(lst["rank"].le(k).sum()))
+    for name, r in rs.items():
+        if r["kind"] not in ("unchanged", "variant") or r["prompt_version"] == "2026-12-02a":
+            continue
+        sel = lst[KEY].merge(r["keeps"].drop_duplicates(KEY), on=KEY, how="left")
+        sel["keep"] = sel["keep"].eq(True)
+        m = sel.merge(agent[KEY + ["keep", "rank"]].rename(columns={"keep": "agent"}), on=KEY)
+        drops, keeps_n = int((~m["keep"]).sum()), int(m["keep"].sum())
+        add("selector alone", r["prompt_version"], name, sel, 1, 0)
+        add("selector, then the agent on its drops (keep if either)", r["prompt_version"], name,
+            m.assign(keep=m["keep"] | m["agent"])[KEY + ["keep"]], 1, drops)
+        add("selector, then the agent on its keeps (keep if both)", r["prompt_version"], name,
+            m.assign(keep=m["keep"] & m["agent"])[KEY + ["keep"]], 1, keeps_n)
+        d5 = m["keep"] | (m["agent"] & m["rank"].le(5))
+        add("selector, then the agent on its drops at B3 rank <= 5", r["prompt_version"], name,
+            m.assign(keep=d5)[KEY + ["keep"]], 1, int(((~m["keep"]) & m["rank"].le(5)).sum()))
+    return pd.DataFrame(rows)
+
+
+def cascade_summary(t: pd.DataFrame) -> pd.DataFrame:
+    g = t.groupby(["setup", "prompt_version"], sort=False)
+    out = g.agg(runs=("direct_f1", "size"), selector_calls=("selector_calls_per_target", "mean"),
+                agent_calls=("agent_calls_per_target", "mean"), kept=("kept", "mean"),
+                precision=("direct_precision", "mean"), recall=("direct_recall", "mean"), f1=("direct_f1", "mean"),
+                f1_min=("direct_f1", "min"), f1_max=("direct_f1", "max"), coverage=("coverage", "mean"))
+    out["calls_per_target"] = out["selector_calls"] + out["agent_calls"]
+    return out.reset_index()
+
+
+def fill_table(rs: dict, labs: dict) -> pd.DataFrame:
+    """C (tuning half, no new calls): for a target where tier 1 keeps nothing, one tier-2 comp, marked apart from
+    tier 1 (direct precision of tier 1 is untouched). Fill rules, in order of preference: the agent's own peer
+    answer (its score >= 1, best B3 rank first), else the unchanged selector's keep (best rank), else B3 rank 1.
+    Reports how many targets get a comp and what the fill picks are by label (direct / adjacent / not / no label)."""
+    tun = halves()["tuning"]
+    lst = b3_list()
+    lst = lst[lst["target_id"].isin(set(tun))]
+    ak, v = _agent_keeps()
+    score = v.set_index(KEY)["score"]
+    lab = labs["all"].set_index(KEY)["score"]
+    sel = rs["baseline"]["keeps"].drop_duplicates(KEY).set_index(KEY)["keep"].astype(bool)
+    tiers = {"agent alone": ak.set_index(KEY)["keep"]}
+    for name, r in rs.items():
+        if r["kind"] == "unchanged" or r["prompt_version"] in ("2026-12-02b", "2026-12-02c"):
+            tiers[f"selector {r['prompt_version']} {name}"] = r["keeps"].drop_duplicates(KEY).set_index(KEY)["keep"]
+    rows = []
+    for tier_name, t1 in tiers.items():
+        d = lst.copy()
+        idx = pd.MultiIndex.from_frame(d[KEY])
+        d["t1"] = t1.reindex(idx, fill_value=False).astype(bool).to_numpy()
+        d["agent_peer"] = pd.to_numeric(score.reindex(idx), errors="coerce").ge(1).to_numpy()
+        d["sel"] = sel.reindex(idx, fill_value=False).to_numpy()
+        d["grade"] = lab.reindex(idx).to_numpy()
+        empty = d.groupby("target_id")["t1"].transform("sum").eq(0)
+        for rule in ("agent peer", "agent peer, then selector", "agent peer, then selector, then B3 rank 1"):
+            picks = []
+            for t, g in d[empty].groupby("target_id"):
+                g = g.sort_values("rank")
+                cand = g[g["agent_peer"]]
+                if cand.empty and "selector" in rule:
+                    cand = g[g["sel"]]
+                if cand.empty and "rank 1" in rule:
+                    cand = g.head(1)
+                if not cand.empty:
+                    picks.append(cand.iloc[0])
+            pk = pd.DataFrame(picks)
+            n_empty = int(d.loc[empty, "target_id"].nunique())
+            gr = pk["grade"] if len(pk) else pd.Series(dtype=float)
+            rows.append({"tier1": tier_name, "fill_rule": rule, "targets": d["target_id"].nunique(),
+                         "tier1_coverage": 1 - n_empty / d["target_id"].nunique(), "empty_targets": n_empty,
+                         "filled": len(pk), "coverage_with_fill": (d["target_id"].nunique() - n_empty + len(pk))
+                         / d["target_id"].nunique(),
+                         "fill_direct": int(gr.eq(2).sum()), "fill_adjacent": int(gr.eq(1).sum()),
+                         "fill_not": int(gr.eq(0).sum()), "fill_unlabelled": int(gr.isna().sum())})
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "all"])
+    ap.add_argument("cmd", choices=["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade",
+                                    "fill", "all"])
     args = ap.parse_args(argv)
     if hasattr(_sys.stdout, "reconfigure"):
         _sys.stdout.reconfigure(encoding="utf-8")
@@ -359,8 +468,8 @@ def main(argv: list[str] | None = None) -> None:
     pd.set_option("display.max_columns", 40)
     rs = runs()
     labs = {"list": labels("list"), "all": labels("all")}
-    todo = (["runs", "baseline", "rules", "votes", "errors", "agent", "variants"] if args.cmd == "all"
-            else [args.cmd])
+    todo = (["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade", "fill"]
+            if args.cmd == "all" else [args.cmd])
     written = {}
     for cmd in todo:
         if cmd == "runs":
@@ -388,6 +497,14 @@ def main(argv: list[str] | None = None) -> None:
         elif cmd == "variants":
             t = variants_table(rs, labs)
             written["variants.csv"] = save("variants.csv", t)
+        elif cmd == "cascade":
+            t = cascade_table(rs, labs)
+            written["cascade.csv"] = save("cascade.csv", t)
+            t = cascade_summary(t)
+            written["cascade_summary.csv"] = save("cascade_summary.csv", t)
+        elif cmd == "fill":
+            t = fill_table(rs, labs)
+            written["fill.csv"] = save("fill.csv", t)
         print(f"== {cmd}")
         print(t.round(3).to_string(index=False, max_rows=60))
     man_path = OUT / "manifest.json"

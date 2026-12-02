@@ -1,0 +1,177 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Smart Sand, Inc. (www.smartsand.com)
+- Core offering: Mines, processes and sells raw and dried frac sand (proppant) to oil and natural gas exploration and production companies and oilfield service companies. It operates mines and processing plants in Wisconsin and delivers sand by rail and through last-mile logistics and wellsite storage solutions. It also sells industrial sand for non-oilfield uses.
+- Primary products: frac sand (proppant); industrial sand
+- Primary services: last-mile sand logistics; wellsite sand storage systems; rail transloading
+- Customer segment: B2B: oil and gas exploration and production companies, pressure pumping and oilfield service companies, industrial sand buyers
+- End markets: oil and natural gas exploration and production; industrial sand applications
+- Revenue model: product sales: frac sand sold under long-term take-or-pay contracts and spot sales; service fees: last-mile logistics and wellsite storage services
+- Value chain position: raw materials: mines and processes sand from owned reserves, sold to oilfield service and E&P firms; service provider: last-mile delivery and wellsite storage for customers
+- Geography served: US national: Mines in Wisconsin, serves Permian, Eagle Ford, Marcellus/Utica, Bakken, Rockies and Mid-Continent basins, some Canadian exposure
+- Product specialization: related lines: frac sand production, industrial sand, and last-mile logistics and storage
+- Distribution channels: direct sales: direct contracts with E&P and oilfield service customers, delivered by unit-train rail and trucking
+- Regulatory exposure: medium: mining safety (MSHA), silica dust exposure (OSHA), and environmental and permitting rules
+- Sub-sector: frac sand proppant; industrial silica sand mining
+
+Candidates:
+
+C1: Cactus, Inc. (www.cactuswhd.com)
+- Core offering: Designs and manufactures wellheads and well completion equipment, notably the SafeDrill wellhead and frac-related pressure control equipment, for oil and gas operators and pressure pumpers. Also rents and services spoolable pipe and surface equipment at the well site. Manufactures in company-owned facilities.
+- Primary products: wellheads; frac pressure control equipment; spoolable pipe; spare parts
+- Primary services: equipment rental; field service and repair; wellsite installation support
+- Customer segment: B2B: oil and gas exploration and production operators, pressure pumping service companies
+- End markets: oil and gas exploration and production; hydraulic fracturing; well completions
+- Revenue model: rental or leasing: rental of wellhead and pressure control equipment per job; product sales: wellheads and spoolable pipe sold to operators; service fees: field service, installation, and repair
+- Value chain position: OEM / manufacturer: builds wellheads and pressure control equipment from purchased steel and components, sold to operators and pressure pumpers; asset operator: owns rental fleet of wellheads and spoolable pipe deployed at customer well sites
+- Geography served: North America: US basins such as Permian, plus Canada and some Australia operations
+- Product specialization: related lines: wellheads, spoolable pipe, and related rental and service for well completions
+- Distribution channels: direct sales: direct sales and field service teams serving operators and pressure pumpers
+- Regulatory exposure: medium: oilfield equipment standards such as API specifications, plus environmental and workplace safety rules
+- Sub-sector: oil and gas wellheads and pressure control equipment; wellhead rental and field service
+
+C2: Drilling Tools International Corporation (www.drillingtools.com)
+- Core offering: Rents and sells downhole drilling tools and related equipment to oil and gas exploration and production companies and directional drilling service providers. It also provides inspection, repair and directional drilling tool services from a network of service locations.
+- Primary products: downhole drilling tools; drill pipe and drill string components; directional drilling tools; used and new tool sales
+- Primary services: drilling tool rental; tool inspection and repair; directional drilling services; fishing and wellbore services
+- Customer segment: B2B: oil and gas operators, drilling contractors and directional drilling service companies
+- End markets: oil and gas exploration and production; directional and horizontal drilling; geothermal
+- Revenue model: rental or leasing: rental of downhole drilling tools to drillers and operators; product sales: sales of new and used drilling tools; service fees: inspection, repair and directional drilling services
+- Value chain position: asset operator: owns and rents a fleet of drilling tools to drillers and operators; service provider: inspects, repairs and supports tools and wellbore operations for oilfield customers; OEM / manufacturer: manufactures some proprietary tools sold or rented to oilfield customers
+- Geography served: global: United States shale basins plus Canada, Latin America, Europe, Middle East and other international markets
+- Product specialization: related lines: tool rentals, tool sales and directional drilling services for drilling operations
+- Distribution channels: direct sales: sales and rental staff serving operators and drilling contractors; own locations: service and rental facilities in oil-producing regions
+- Regulatory exposure: medium: oilfield operations subject to environmental, safety (OSHA) and international trade rules
+- Sub-sector: oilfield downhole tool rental and inspection services
+
+C3: Intrepid Potash, Inc. (www.intrepidpotash.com)
+- Core offering: Produces and sells potash and Trio (potassium magnesium sulfate) fertilizer from mines in New Mexico to agricultural, industrial and animal feed customers. Also sells water and provides disposal services to oil and gas operators in the Permian Basin. Products are made by solution mining and solar evaporation.
+- Primary products: potash; Trio langbeinite fertilizer; salt; magnesium chloride
+- Primary services: water sales to oil and gas operators; wastewater disposal; oilfield water services
+- Customer segment: B2B: fertilizer distributors and retailers, farmers, industrial and animal feed customers, oil and gas operators
+- End markets: agriculture; oil and gas; animal feed; industrial
+- Revenue model: product sales: potash and Trio fertilizer sold by the ton; service fees: water sales and disposal services to oil and gas operators
+- Value chain position: raw materials: mines and evaporates potash and langbeinite from New Mexico deposits, sold to fertilizer distributors and industrial users; service provider: supplies water and disposal to Permian Basin oil and gas operators
+- Geography served: US national: Primarily US agricultural regions including the Southwest, Midwest, South and California, some industrial customers
+- Product specialization: related lines: potash and Trio fertilizer plus water services and byproducts, all tied to New Mexico land and resources
+- Distribution channels: distributors / dealers: fertilizer wholesalers and retailers; direct sales: industrial, feed and oilfield customers
+- Regulatory exposure: medium: mining safety (MSHA), environmental and water rules, BLM leases and New Mexico oil and gas water disposal regulation
+- Sub-sector: US potash and potassium fertilizer mining; langbeinite; oilfield water

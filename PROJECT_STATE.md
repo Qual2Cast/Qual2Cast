@@ -4,9 +4,7 @@ Short, current summary. Detailed history is in conversations/; methodology
 for the scrape is in website_scrape/README.md.
 
 _2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch `michael/selector-overlap` (from
-`origin/main`; pushed for the team as of this entry; the ch5 site edits in the working tree stay out of it). At upload,
-A (prompt `2026-12-02c`, 3 tuning runs) was still running and B/C not yet scored; their folders and results follow
-in a later commit._
+`origin/main`; PR #48; the ch5 site edits in the working tree stay out of it)._
 - **Plan (grilled with Michael; table in the handoff):** tune the selector to its overlap with the labels, judged on
   the held-out checking half (`outputs-local/v2/09_analysis/progress/splits/`, 34 tuning / 33 checking targets).
   Positive = direct (grade 2). Tuning number = direct F1 from the target-mean precision and recall on the pairs on
@@ -56,6 +54,14 @@ in a later commit._
   Fiona's agent re-scored on `v3_r4_list` (checking, one ledger row; her setup, chosen before her 11-29 checking run):
   direct precision 92.2%, recall 85.2%, F1 0.886, coverage 75.8%. The selector falls 0.893 -> 0.776 from tuning to
   checking; the agent 0.905 -> 0.886.
+- **A, B, C (tuning half; 2026-12-02, after the upload):** A, prompt `2026-12-02c` (the agent's rubric guide in one
+  call per target; overall call first, then the four questions; the overall call decides): F1 0.901 / 0.904 / 0.910,
+  mean 0.905 (precision 0.898, recall 0.912, peer recall 0.583): equals the agent alone on tuning at 1 call per target,
+  0.001 under the best unchanged run, so not past the band. B (`selector_overlap.py cascade`): the agent only on B3
+  ranks <= 5 keeps its F1 (0.911) at 4.2 calls per target instead of 6.3; the selector, then the agent on its drops at
+  B3 rank <= 5: F1 0.912 (`04a`) / 0.918 (`02b`) / 0.912 (`02c`) at about 3.3 calls per target. C (`fill`): the empty
+  targets have no direct comp on their list; a tier-2 fill reaches full coverage only by B3 rank 1, about 4 adjacent
+  and 3 not-a-peer of 7 fills. Whether any of these gets the second checking-half look is Michael's call.
 - **Slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent combinations before
   a variant was chosen. The table is now tuning-only (regenerated), the both-halves `agent.csv` was deleted, and the
   pick rested on tuning numbers only. The checking half has now been used once (the `02b` record plus the agent

@@ -105,7 +105,8 @@ left out of precision and counted. Levers are tuned on the tuning half only; a n
 each of the five unchanged runs; the checking half gets one ledger row per unchanged run and one for the chosen
 variant. Commands `runs`, `baseline`, `rules`, `votes`, `errors`, `agent` (tuning half), `variants`, `all`; tables in
 `outputs-local/v2/09_analysis/selector_overlap/` (`runs.csv`, `baseline.csv`, `rules.csv`, `rules_summary.csv`,
-`votes.csv`, `errors_tuning.csv`, `agent.csv`, `variants.csv`, `agent_overall_keeps.csv`; a replaced table moves to
+`votes.csv`, `errors_tuning.csv`, `agent.csv`, `variants.csv`, `agent_overall_keeps.csv`, `cascade.csv`,
+`cascade_summary.csv`, `fill.csv`; a replaced table moves to
 `history/`).
 
 | tuning half (34 targets) | direct F1 |
@@ -119,6 +120,9 @@ variant. Commands `runs`, `baseline`, `rules`, `votes`, `errors`, `agent` (tunin
 | Fiona's agent alone (overall call) | 0.905 |
 | `04a` or agent yes / `04a` and agent yes (5 runs each, mean) | 0.906 / 0.887 |
 | `02b` or agent yes / `02b` and agent yes (3 runs each, mean) | 0.910 / 0.903 |
+| prompt `2026-12-02c` (the agent's rubric in one call per target), 3 runs | 0.901-0.910 (mean 0.905) |
+| B: agent only on B3 ranks <= 5 (4.2 calls per target) | 0.911 |
+| B: selector, then the agent on its drops at B3 rank <= 5 (about 3.3 calls per target): `04a` / `02b` / `02c` | 0.912 / 0.918 / 0.912 |
 
 Checking half (ledger, `v3_r4_list`): unchanged five runs 0.745-0.821 (mean 0.776); the pick, `02b`, 0.749-0.767
 (mean 0.758): not better, `04a` stays pinned; Fiona's agent re-scored 0.886 (precision 0.922, recall 0.852, coverage

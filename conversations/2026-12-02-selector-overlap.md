@@ -83,6 +83,17 @@ No API spend.
   2.4 points of precision for 2.2 of recall; steadier, 0.832-0.835 vs 0.819-0.862).
 - Fiona's agent re-scored on `v3_r4_list`, checking half: precision 0.922, recall 0.852, F1 0.886, coverage 0.758.
 
+## A, B, C (after the upload, tuning half)
+
+A, prompt `2026-12-02c` (the agent's rubric guide in one
+  call per target; overall call first, then the four questions; the overall call decides): F1 0.901 / 0.904 / 0.910,
+  mean 0.905 (precision 0.898, recall 0.912, peer recall 0.583): equals the agent alone on tuning at 1 call per target,
+  0.001 under the best unchanged run, so not past the band. B (`selector_overlap.py cascade`): the agent only on B3
+  ranks <= 5 keeps its F1 (0.911) at 4.2 calls per target instead of 6.3; the selector, then the agent on its drops at
+  B3 rank <= 5: F1 0.912 (`04a`) / 0.918 (`02b`) / 0.912 (`02c`) at about 3.3 calls per target. C (`fill`): the empty
+  targets have no direct comp on their list; a tier-2 fill reaches full coverage only by B3 rank 1, about 4 adjacent
+  and 3 not-a-peer of 7 fills. Whether any of these gets the second checking-half look is Michael's call.
+
 ## Open issues
 
 - **Protocol slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent
