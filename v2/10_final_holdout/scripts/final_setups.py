@@ -124,11 +124,19 @@ def selector_keeps(folder: Path) -> pd.DataFrame:
     return j[["target", "comp"]].assign(keep=pd.to_numeric(j["score"]).eq(1))
 
 
-def agent_keeps(folder: Path) -> pd.DataFrame:
+def agent_keeps(folder: Path, fixed: Path | None = None) -> pd.DataFrame:
+    """Keep = overall call yes on an ok pair. With `fixed` (supplementary, added 2026-12-02 after the declaration):
+    the pairs re-run there with agent_loop.py --first-answer-at-turn-cap replace the same pairs of `folder`."""
     import agent_v3_eval as av
-    v = av.read_run(folder).rename(columns={"target_id": "target", "comp_id": "comp"})
-    k = av.keeps(v.rename(columns={"target": "target_id", "comp": "comp_id"}))["agent_overall"]
+    v = av.read_run(folder)
+    if fixed is not None:
+        v = pd.concat([v, av.read_run(fixed)]).drop_duplicates(["target_id", "comp_id"], keep="last")
+    k = av.keeps(v)["agent_overall"]
     return k.rename(columns={"target_id": "target", "comp_id": "comp"}).assign(keep=lambda x: x["keep"].astype(bool))
+
+
+TURNCAP = "_turncap"            # supplementary: the official run's failed pairs re-run with the turn-cap fix
+AGENT_FIXED = "Fiona's agent, failed pairs re-run with the turn-cap fix (supplementary)"
 
 
 def part1(out: Path = OUT) -> pd.DataFrame:
@@ -143,9 +151,14 @@ def part1(out: Path = OUT) -> pd.DataFrame:
             k = m.merge(selector_keeps(f), on=["target", "comp"], how="left")["keep"].eq(True)
             rows.append({"setup": name, "run": i, "yes_kept": int((k & yes).sum()), "yes_pairs": int(yes.sum()),
                          "no_kept": int((k & ~yes).sum()), "no_pairs": int((~yes).sum())})
-    if (out / AGENT_DIRECT / "verdicts.csv").exists():
-        k = m.merge(agent_keeps(out / AGENT_DIRECT), on=["target", "comp"], how="left")["keep"].eq(True)
-        rows.append({"setup": "Fiona's agent", "run": 1, "yes_kept": int((k & yes).sum()), "yes_pairs": int(yes.sum()),
+    agent_runs = {"Fiona's agent": (out / AGENT_DIRECT, None)}
+    if (out / (AGENT_DIRECT + TURNCAP) / "verdicts.csv").exists():
+        agent_runs[AGENT_FIXED] = (out / AGENT_DIRECT, out / (AGENT_DIRECT + TURNCAP))
+    for name, (folder, fixed) in agent_runs.items():
+        if not (folder / "verdicts.csv").exists():
+            continue
+        k = m.merge(agent_keeps(folder, fixed), on=["target", "comp"], how="left")["keep"].eq(True)
+        rows.append({"setup": name, "run": 1, "yes_kept": int((k & yes).sum()), "yes_pairs": int(yes.sum()),
                      "no_kept": int((k & ~yes).sum()), "no_pairs": int((~yes).sum())})
     t = pd.DataFrame(rows)
     if len(t):
@@ -167,6 +180,8 @@ def part2(out: Path = OUT) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
                  if (out / SEL.format(p, "holdout") / "tables" / "judgments.csv").exists()}
     if (out / AGENT_HOLDOUT / "verdicts.csv").exists():
         kept_sets["Fiona's agent"] = agent_keeps(out / AGENT_HOLDOUT)
+        if (out / (AGENT_HOLDOUT + TURNCAP) / "verdicts.csv").exists():
+            kept_sets[AGENT_FIXED] = agent_keeps(out / AGENT_HOLDOUT, out / (AGENT_HOLDOUT + TURNCAP))
     cov = []
     for name, k in kept_sets.items():
         kept = lst.merge(k[k["keep"]][["target", "comp"]], on=["target", "comp"])

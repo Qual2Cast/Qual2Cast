@@ -66,9 +66,32 @@ def usage_from_events(stdout: str) -> dict:
     return usage
 
 
+def first_structured_answer(events: list[dict]) -> tuple[dict | None, int]:
+    """From a `claude -p --output-format stream-json` log: the input of the first StructuredOutput call the CLI
+    accepted (its tool result is not an error, so it passed the schema), and how many such calls the model made."""
+    calls, order, accepted = {}, [], set()
+    for event in events:
+        message = event.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
+        if not isinstance(content, list):
+            continue
+        for c in content:
+            if not isinstance(c, dict):
+                continue
+            if event.get("type") == "assistant" and c.get("type") == "tool_use" and c.get("name") == "StructuredOutput":
+                calls[c.get("id")] = c.get("input")
+                order.append(c.get("id"))
+            elif event.get("type") == "user" and c.get("type") == "tool_result" and not c.get("is_error"):
+                accepted.add(c.get("tool_use_id"))
+    for call_id in order:
+        if call_id in accepted and isinstance(calls[call_id], dict):
+            return calls[call_id], len(order)
+    return None, len(order)
+
+
 def call_cli(prompt: str, run_dir: Path, schema: dict, backend: str,
              model: str | None = None, effort: str | None = None, timeout: int = 600,
-             instructions_len: int = 0) -> dict:
+             instructions_len: int = 0, first_answer_at_turn_cap: bool = False) -> dict:
     """Save prompt/schema/raw logs and return the same result shape as the API backend.
 
     claude-cli runs `claude -p` under the student's own Claude subscription, with no
@@ -76,7 +99,13 @@ def call_cli(prompt: str, run_dir: Path, schema: dict, backend: str,
     prompt (about 1k tokens of overhead instead of 300k). With instructions_len, the
     prompt's first instructions_len characters (the same for every company) go in the
     system prompt, so the CLI's prompt cache covers them across calls, as the API
-    backend does."""
+    backend does.
+
+    first_answer_at_turn_cap (claude-cli only; off by default, 2026-12-02): the model sometimes takes the CLI's
+    "Structured output provided successfully" for the result of the action it asked for (a search) and calls
+    StructuredOutput again, until the CLI stops at --max-turns and returns no answer. With this on, the call logs
+    the CLI's stream (stream-json) and, at the turn cap only, returns the first answer the CLI accepted
+    (`recovered.json` in the call folder says so). Every other outcome is unchanged."""
     if backend not in ("codex", "claude-cli"):
         raise ValueError(f"Unknown CLI backend: {backend}")
     run_dir = Path(run_dir).resolve()
@@ -112,7 +141,8 @@ def call_cli(prompt: str, run_dir: Path, schema: dict, backend: str,
                 command += ["-c", f'model_reasoning_effort="{effort}"']
             command.append("-")
         else:
-            command = [executable(backend), "-p", "--output-format", "json",
+            stream = ["stream-json", "--verbose"] if first_answer_at_turn_cap else ["json"]
+            command = [executable(backend), "-p", "--output-format", *stream,
                        "--json-schema", json.dumps(schema), "--tools", "", "--no-session-persistence",
                        "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
                        "--setting-sources", "", "--max-turns", "3"]
@@ -147,21 +177,40 @@ def call_cli(prompt: str, run_dir: Path, schema: dict, backend: str,
     meta = {"backend": backend, "command": command, "returncode": proc.returncode,
             "seconds": round(time.monotonic() - started, 2), "usage": {}}
     try:
+        recovered = None
         if backend == "claude-cli":
-            try:
-                envelope = json.loads(proc.stdout)
-            except json.JSONDecodeError:
-                envelope = None
+            if first_answer_at_turn_cap:
+                events = []
+                for line in (proc.stdout or "").splitlines():
+                    try:
+                        event = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    if isinstance(event, dict):
+                        events.append(event)
+                envelope = next((e for e in reversed(events) if e.get("type") == "result"), None)
+            else:
+                try:
+                    envelope = json.loads(proc.stdout)
+                except json.JSONDecodeError:
+                    envelope = None
             if not isinstance(envelope, dict):
                 raise ValueError((proc.stderr or proc.stdout or f"Exit code {proc.returncode}")[-2000:])
-            if envelope.get("is_error") or envelope.get("subtype", "success") != "success":
+            if first_answer_at_turn_cap and envelope.get("subtype") == "error_max_turns":
+                recovered, n_calls = first_structured_answer(events)
+                if recovered is not None:
+                    (run_dir / "recovered.json").write_text(json.dumps(
+                        {"why": "the CLI stopped at --max-turns; the first accepted StructuredOutput call is used",
+                         "structured_output_calls": n_calls, "errors": envelope.get("errors")}, indent=1),
+                        encoding="utf-8")
+            if recovered is None and (envelope.get("is_error") or envelope.get("subtype", "success") != "success"):
                 status = envelope.get("api_error_status")
                 raise ValueError((f"HTTP {status}: " if status else "")
                                  + str(envelope.get("errors") or envelope.get("result") or envelope.get("subtype")))
         elif proc.returncode:
             raise ValueError((proc.stderr or proc.stdout or f"Exit code {proc.returncode}")[-2000:])
         if backend == "claude-cli":
-            answer = envelope.get("structured_output")
+            answer = recovered if recovered is not None else envelope.get("structured_output")
             if answer is None:
                 answer = json.loads(envelope.get("result", ""))
             text = json.dumps(answer, ensure_ascii=False)

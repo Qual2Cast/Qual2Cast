@@ -44,6 +44,11 @@ Declared in PROJECT_STATE.md before any holdout run. Setups: the pinned selector
   from the saved pairs (plan usage limit, 2026-12-02 about 12:20-15:20Z; the session also ended once and was resumed at 17:44Z). Three of the 24 named pairs (ED-BKH,
   IMKT.A-WMK, FOR-JOE) stopped at the CLI's turn limit in all 6 attempts and count as not kept; `invalid` agent
   answers (a cited evidence label that was not shown) are saved by the agent and also count as not kept.
+- Supplementary, added after the declaration (Michael, 2026-12-02): the official agent runs' failed pairs re-run
+  with `agent_loop.py --first-answer-at-turn-cap` (05_agent_grading README) into `agent_v3_direct_peers_turncap/` and
+  `agent_v3_holdout_turncap/`, pair files `agent_pairs_*_turncap.csv`. `score` adds them as a separate setup ("failed
+  pairs re-run with the turn-cap fix (supplementary)"); the official rows are unchanged. Part 1: the 3 pairs finish
+  (ED-BKH yes, IMKT.A-WMK yes, FOR-JOE no), so 19 of 19 Yes and 0 of 5 No.
 - `score --final-check`: `results_<stamp>/` with `part1_direct_peers.csv` (Yes kept of 19, No kept of 5, per setup
   and run), `part2_valuation_summary.csv`, `part2_valuation_bootstrap.csv` (against "no matching") and
   `part2_coverage.csv`. Shown in `v2/09_analysis/selector_overlap.ipynb`, section 9.

@@ -96,3 +96,10 @@ each company too, which can cost a retry when the lines only show the product.
 - 2026-11-30: prompt `2026-11-29b`; keeps `agent_overall` (the agent's overall call); tuning runs on 12 targets and one
   checking-half run (`v3_checking_2026-11-29b`): overall call direct 88%/91% vs selector 80%/82%. Handoff
   `conversations/2026-11-30-agent-rubric-v3.md`.
+- 2026-12-02 (Michael): `--first-answer-at-turn-cap` (off by default; `common/cli_models.py`). The model sometimes
+  takes the Claude CLI's "Structured output provided successfully" for the result of the search it asked for and
+  asks again, until the CLI stops at `--max-turns 3` and the pair fails (`cli_error`). Seen mostly where one company
+  has no saved-website lines (12 of 485 companies: AVA, MSM, EMN, AIOT, BKH, FTNT, BBWI, DORM, WMK, SSD, IAC, CARS),
+  so the only way to cite it is a web search. With the option, the call logs the CLI's stream and, at the turn cap
+  only, uses the first answer the CLI accepted (`recovered.json` in the call folder). Tested on the final check's 3
+  failed named pairs: all 3 finish, matching Barbara. Added to the pair fingerprint only when on.
