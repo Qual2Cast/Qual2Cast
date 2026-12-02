@@ -102,6 +102,21 @@ Criterion fixed and pushed before the runs (mean direct F1 above the unchanged m
 
 **Coverage, read against what can be covered** (`selector_overlap.py coverage`; counts only): 8 of 33 checking targets (9 of 34 tuning) have no direct peer among their labelled list pairs, so a direct-only selector can honestly cover at most 76% (74%). Checking half: Fiona's agent covers 76%, its 8 empty targets are 7 with nothing direct to find and 1 miss, and it keeps 1 adjacent on the no-direct targets. The selector `04a` covers 84% by keeping 6.2 pairs per run on no-direct targets (4.2 not a peer); `02b` 85% (6.0 not a peer); `02c` 92% (3.3 not a peer, no target with a direct peer left empty). The agent's lower coverage is mostly correct emptiness; the gap is upstream: about a quarter of targets (17 of 67) have no direct peer on their B3 list.
 
+## Final check with three setups (`v2/10_final_holdout/scripts/final_setups.py`)
+
+Declared before any holdout run (PROJECT_STATE.md). Part 1, Barbara's 24 named pairs (Yes kept of 19 / No kept of 5):
+
+| Setup | Yes kept | No kept |
+|---|---|---|
+| Selector `04a` (pinned), runs 1-3 | 19 / 19 / 19 | 4 / 3 / 2 |
+| Selector `02c`, runs 1-3 | 19 / 19 / 19 | 4 / 4 / 4 |
+| Fiona's agent | 17 | 0 |
+
+The agent's 2 missing Yes pairs and 1 No pair stopped at the CLI turn limit in all 6 attempts (counted as not kept);
+on the 21 it graded it is 17/17 Yes, 0/4 No. Part 2 (160 holdout targets, valuation and coverage): both selectors
+done; the agent's 1,092 list pairs were still running at 17:44Z (plan usage limit about 12:20-15:20Z, session ended
+once). How it was run: `v2/10_final_holdout/README.md`.
+
 ## Open issues
 
 - **Protocol slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent
@@ -125,4 +140,6 @@ Criterion fixed and pushed before the runs (mean direct F1 above the unchanged m
 3. C: a labelled adjacent fill tier for targets with no direct comp (the agent's peer answers, then the selector,
    then B3 rank 1), scored apart from direct precision.
 4. At most one winner checked on the checking half, marked as a second look; `final_holdout_24` stays locked.
-5. Commit when Michael says.
+5. Final check: when the agent finishes the 1,092 holdout list pairs (`setups_20261202/agent_v3_holdout/`, resumes
+   from saved pairs), run `final_setups.py score --final-check`, rebuild and run `selector_overlap.ipynb` (section 9),
+   fill in part 2 here and in PROJECT_STATE.md, commit to `michael/wip` (draft PR #50) and mark it ready.

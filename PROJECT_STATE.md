@@ -77,6 +77,12 @@ _2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch
   matching" (median absolute % error with bootstrap, % within 25%, % closer than no matching) for B3 median, B3
   similarity-weighted and each setup's kept comps (median), kept-only and with the B3 median where nothing is kept;
   coverage. No prompt or setting changes after this line. Also the existing `final_check.py` parts as they are.
+- **Final check, part 1 result** (`setups_20261202/`, 2026-12-02): Barbara's Yes pairs kept of 19 / No kept of 5.
+  Selector `04a`: 19/19/19 and 4/3/2 (runs 1-3); `02c`: 19/19/19 and 4/4/4; Fiona's agent: 17 and 0. The agent's two
+  missing Yes pairs (ED-BKH, IMKT.A-WMK) and one No pair (FOR-JOE) stopped at the CLI turn limit in all 6 attempts
+  and count as not kept; on the 21 it graded it is 17 of 17 Yes and 0 of 4 No. The selectors keep about 3 of 9
+  candidates per list (64-72 of 162 pairs). Part 2: both selectors done (coverage `04a` 113 of 160 targets, `02c`
+  127); the agent on the 1,092 list pairs was still running (295 saved at 17:44Z after the plan's usage limit).
 - **Slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent combinations before
   a variant was chosen. The table is now tuning-only (regenerated), the both-halves `agent.csv` was deleted, and the
   pick rested on tuning numbers only. The checking half has now been used once (the `02b` record plus the agent
