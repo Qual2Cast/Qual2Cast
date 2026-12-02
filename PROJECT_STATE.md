@@ -62,6 +62,10 @@ _2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch
   B3 rank <= 5: F1 0.912 (`04a`) / 0.918 (`02b`) / 0.912 (`02c`) at about 3.3 calls per target. C (`fill`): the empty
   targets have no direct comp on their list; a tier-2 fill reaches full coverage only by B3 rank 1, about 4 adjacent
   and 3 not-a-peer of 7 fills. Whether any of these gets the second checking-half look is Michael's call.
+- **Second look, fixed before the runs (2026-12-02, Michael: `02c`):** `2026-12-02c` runs 3 times on the 33 checking
+  targets (`..._2026-12-02c_..._checking_run1-3`), recorded as 3 ledger rows on `v3_r4_list` / `checking_half.txt`
+  with "second look" in `change`. It counts as better when its mean direct F1 is above the unchanged runs' mean
+  (0.776); shown next to `02b` (0.758) and Fiona's agent (0.886). The cascade (B) gets no checking look.
 - **Slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent combinations before
   a variant was chosen. The table is now tuning-only (regenerated), the both-halves `agent.csv` was deleted, and the
   pick rested on tuning numbers only. The checking half has now been used once (the `02b` record plus the agent
