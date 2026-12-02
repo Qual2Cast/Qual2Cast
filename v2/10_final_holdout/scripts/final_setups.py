@@ -4,7 +4,7 @@ overall call). Locked like final_check.py: nothing runs without --final-check. R
 
 Declared before any holdout run (PROJECT_STATE.md, 2026-12-02):
   part 1  Barbara's 24 named direct-peer pairs (20 holdout targets; 19 Yes, 5 No; No is not a 0). Holdout companies
-          are never in the comp pool, so each named peer is added to its target's B3 list as one more candidate
+          are never in the comp pool, so each named peer is added to its (training) target's B3 list as one more candidate
           (alphabetical order hides it). Reported per setup: Yes pairs kept (of 19), No pairs kept (of 5). The
           selectors run 3 times on these 20 lists; the agent grades the 24 pairs once.
   part 2  the 160 holdout targets' B3 lists (pool: the 373 training firms). One run per selector setup; the agent on
@@ -97,8 +97,9 @@ def lists(final_check: bool = False, out: Path = OUT) -> Path:
                           "similarity": [float(S[pos[x], pos[y]]) for x, y in zip(m["target"], m["comp"])],
                           "z": np.nan, "in_top_k": False, "mutual": False, "topped_up": False, "selected": True})
     extra["target_ticker"], extra["comp_ticker"] = extra["target"].map(tick), extra["comp"].map(tick)
-    dp = pd.concat([lst[lst["target"].isin(set(m["target"]))][[c for c in COLS if c in lst.columns]],
-                    extra[COLS]], ignore_index=True)
+    # the 24 pairs' targets are training firms (their comps are holdout firms): their own B3 lists + the named peer
+    own = top[top["selected"] & top["target"].isin(set(m["target"]))]
+    dp = pd.concat([own[[c for c in COLS if c in own.columns]], extra[COLS]], ignore_index=True)
     c2 = out / "candidates_direct_peers"
     c2.mkdir(exist_ok=True)
     dp.to_csv(c2 / "candidates.csv", index=False)
