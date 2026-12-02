@@ -70,6 +70,15 @@ def sha_file(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def rel(path: Path) -> str:
+    """A path relative to the repo root (as current.toml writes them) when it is inside the repo."""
+    p = Path(path).resolve()
+    try:
+        return p.relative_to(v2.ROOT.resolve()).as_posix()
+    except ValueError:
+        return p.as_posix()
+
+
 # ---------------------------------------------------------------- inputs
 
 def pinned() -> dict[str, Path]:
@@ -222,21 +231,23 @@ class Run:
         return record
 
     def run(self, pairs: list[str], desc: pd.DataFrame, selection: str, command: str,
-            max_failures: int = MAX_FAILURES) -> dict:
+            max_failures: int = MAX_FAILURES, sheet: Path | None = None) -> dict:
+        """sheet: the blank sheet `desc` came from when it is not the pinned one (recorded in the manifest)."""
         self.check_settings()
         self.out.mkdir(parents=True, exist_ok=True)
         started = now_iso()
         man = self.manifest()
         if not man:
             p = pinned()
+            sheet_path = Path(sheet) if sheet is not None else p["sheet"]
             man = {"settings": self.settings, "backend": self.backend, "model": self.model, "effort": self.effort,
                    "name": self.name, "prompt_version": jp.PROMPT_VERSION, "created_at": started,
                    "sha256": {"guide": sha_file(GUIDE_FILE), "prompt_template": sha_file(PROMPT_FILE),
-                              "instructions_text": sha_text(jp.INSTRUCTIONS), "sheet": sha_file(p["sheet"]),
+                              "instructions_text": sha_text(jp.INSTRUCTIONS), "sheet": sha_file(sheet_path),
                               "scores": sha_file(p["scores"] / "scores.csv")},
                    "files": {"guide": "v2/06_labels/RUBRIC_V3.md",
                              "prompt_template": "v2/06_labels/scripts/judge_v3_prompt.py",
-                             "sheet": v2.current()["rubric_v3"]["sheet"],
+                             "sheet": (rel(sheet_path) if sheet is not None else v2.current()["rubric_v3"]["sheet"]),
                              "scores": v2.current()["rubric_v3"]["scores"]},
                    "sessions": []}
             self.save("inputs/instructions.txt", jp.INSTRUCTIONS)
@@ -359,7 +370,11 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("prompt", help="print the prompt for one pair id")
     p.add_argument("pair")
     p.add_argument("--part", choices=["all", "instructions", "pair"], default="all")
+    p.add_argument("--sheet", type=Path, help="blank sheet to read the pair from (default: current.toml [rubric_v3] "
+                                              "sheet)")
     r = sub.add_parser("run", help="one CLI call per pair (needs approval)")
+    r.add_argument("--sheet", type=Path, help="blank sheet to read pairs from (default: current.toml [rubric_v3] "
+                                              "sheet; e.g. round4/round4_sheet.csv)")
     r.add_argument("--backend", required=True, choices=["codex", "claude-cli"])
     r.add_argument("--model", required=True)
     r.add_argument("--name", required=True, help="column suffix, e.g. terra")
@@ -371,12 +386,14 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--timeout", type=int, default=600)
     c = sub.add_parser("collect", help="judge_answers.csv and filled_with_<name>.csv from a run dir")
     c.add_argument("run_dir", type=Path)
+    c.add_argument("--filled", type=Path, help="filled sheet to add the judge's columns to (default: current.toml "
+                                               "[rubric_v3] filled)")
     args = ap.parse_args(argv)
     if hasattr(_sys.stdout, "reconfigure"):
         _sys.stdout.reconfigure(encoding="utf-8")
 
     if args.cmd == "prompt":
-        desc = descriptions()
+        desc = descriptions(args.sheet)
         if args.pair not in desc.index:
             raise SystemExit(f"no pair {args.pair}")
         text = {"all": build_prompt(desc.loc[args.pair]), "instructions": jp.INSTRUCTIONS,
@@ -384,15 +401,15 @@ def main(argv: list[str] | None = None) -> None:
         print(text)
         return
     if args.cmd == "collect":
-        collect(args.run_dir)
+        collect(args.run_dir, args.filled)
         return
-    desc = descriptions()
+    desc = descriptions(args.sheet)
     pairs = select_pairs(args.pairs, desc)
     out = args.out or v2.out("06_labels") / "rubric_v3" / "judge" / f"{args.name}_{stamp()}"
     command = "uv run python v2/06_labels/scripts/judge_v3.py " + " ".join(
         shlex.quote(a) for a in (argv if argv is not None else _sys.argv[1:]))
     Run(out, args.backend, args.model, args.name, args.effort, args.timeout).run(
-        pairs, desc, args.pairs, command, args.max_failures)
+        pairs, desc, args.pairs, command, args.max_failures, args.sheet)
 
 
 if __name__ == "__main__":

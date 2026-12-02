@@ -404,3 +404,43 @@ def test_saved_trait_prompts_of_the_real_runs_rebuild_byte_identically(version):
         prompt, labels = jc.build_prompt(target, comps, info, facets, version, traits)
         assert labels == j["labels"]
         assert prompt == (run / j["run_dir"].replace("\\", "/") / "prompt.txt").read_text(encoding="utf-8")
+
+
+def test_02a_changes_only_the_instructions():
+    info, facets = company_tables()
+    new, labels = jc.build_prompt("T", ["Z", "A"], info, facets, "2026-12-02a")
+    old, old_labels = jc.build_prompt("T", ["Z", "A"], info, facets, "2026-11-04a")
+    assert labels == old_labels
+    assert new.startswith(jc.INSTRUCTIONS_RUBRIC) and jc.INSTRUCTIONS not in new
+    assert new[len(jc.INSTRUCTIONS_RUBRIC):] == old[len(jc.INSTRUCTIONS):]      # same target and candidate blocks
+    for q in ("1. Product:", "2. Customers:", "3. Revenue model:", "4. Chain step:", "good: yes to all four"):
+        assert q in new
+    assert jc.instructions("2026-11-04a") == jc.INSTRUCTIONS
+
+
+def test_02b_adds_one_instruction_line():
+    info, facets = company_tables()
+    new, _ = jc.build_prompt("T", ["Z", "A"], info, facets, "2026-12-02b")
+    old, _ = jc.build_prompt("T", ["Z", "A"], info, facets, "2026-11-04a")
+    added = [line for line in new.splitlines() if line not in old.splitlines()]
+    assert added == ["- A candidate is still good when it differs from the target only in niche, sub-segment, "
+                     "sales channel, region or size."]
+    assert [line for line in new.splitlines() if line != added[0]] == old.splitlines()
+
+
+def test_02c_guide_schema_and_overall_call_decides():
+    info, facets = company_tables()
+    new, labels = jc.build_prompt("T", ["Z", "A"], info, facets, "2026-12-02c")
+    old, _ = jc.build_prompt("T", ["Z", "A"], info, facets, "2026-11-04a")
+    assert new.startswith(jc.instructions("2026-12-02c")) and "# Rubric v3 guide (quoted)" in new
+    assert new[len(jc.instructions("2026-12-02c")):] == old[len(jc.INSTRUCTIONS):]     # same company blocks
+    item = jc.answer_schema(["C1", "C2"], "2026-12-02c")["properties"]["comps"]["items"]
+    assert list(item["properties"]) == ["label", "overall_call", *jc.OVERALL_QUESTIONS, "reason"]
+    assert jc.answer_schema(["C1"])["properties"]["comps"]["items"]["required"] == ["label", "good", "reason"]
+    raw = {"comps": [{"label": "C1", "overall_call": True, "same_product": False, "same_customers": True,
+                      "same_revenue_model": True, "same_chain_step": True, "reason": "close"},
+                     {"label": "C2", "overall_call": False, "same_product": True, "same_customers": True,
+                      "same_revenue_model": True, "same_chain_step": True, "reason": "no"}]}
+    rows, issues = jc.check_answer(raw, labels)
+    assert issues == [] and [r["score"] for r in rows] == [1, 0]          # the overall call, not the four
+    assert rows[0]["same_product"] is False

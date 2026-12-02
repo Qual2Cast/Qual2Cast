@@ -53,6 +53,18 @@ Prompt versions (details and the checks: v1/PROMPT_VERSIONS.md):
                (E7-E10) is current.toml [traits_r2] table, or --traits-r2.
                The path and sha256 of each table a version reads go into
                <out>/manifest.json.
+  2026-12-02a  2026-11-04a with the good/bad test replaced by the four
+               rubric v3 questions behind the labels' "direct" (product,
+               customers, revenue model, chain step; good = yes to all
+               four). Same facet lines and output (Michael, 2026-12-02).
+  2026-12-02b  2026-11-04a plus one line after "bad": a candidate is still
+               good when it differs only in niche, sub-segment, sales
+               channel, region or size (Michael, 2026-12-02).
+  2026-12-02c  Fiona's agent (rubric v3) in one call per target: the
+               rubric v3 guide quoted (as her agent reads it), per
+               candidate the overall call, then the four questions; the
+               overall call decides (Michael, 2026-12-02). judgments.csv
+               adds the four answers.
 Choose with --prompt-version. A new run writes, by default, to
 outputs-local/v2/04_selection/<candidates run>_<prompt version>_<backend>_<model>/.
 
@@ -104,6 +116,9 @@ PROMPT_EXCLUDES = {                       # facets left out of the prompt, per v
     "2026-11-28b": ("company_size",),
     "2026-11-28c": ("company_size",),
     **{f"2026-11-28{v}": ("company_size",) for v in "defghijk"},
+    "2026-12-02a": ("company_size",),
+    "2026-12-02b": ("company_size",),
+    "2026-12-02c": ("company_size",),
 }
 PROMPT_TRAITS = {                         # 02_profiles traits added as data lines, per version (none before 11-28)
     "2026-11-28a": ("recurring_revenue",),
@@ -157,6 +172,74 @@ Rules:
 - The reason is one short sentence, at most twenty words, naming what matches or differs.
 - Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures."""
 
+# 2026-12-02a: the good/bad test becomes the four rubric v3 questions behind the labels' "direct" (rubric_v3
+# KEY_ROWS_1127, reworded for the candidate); the rest of the prompt is 2026-11-04a's (Michael, 2026-12-02).
+INSTRUCTIONS_RUBRIC = """You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+For every candidate, answer four questions about it and the target:
+1. Product: could a customer of the target buy the same kind of product or service from the candidate's main business instead?
+2. Customers: do the same buyers, in the same buying role, also buy from the candidate?
+3. Revenue model: does it earn money the same way (sells goods, a service, subscription, commissions or fees, premiums, interest)?
+4. Chain step: does it sit at the same step of the chain (makes it, distributes it, sells it to the end user, services it)?
+- good: yes to all four.
+- bad: no to any of them.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- The reason is one short sentence, at most twenty words, naming what matches or differs.
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures."""
+
+# 2026-12-02b: 2026-11-04a plus one line after the "bad" line: differences in niche, sub-segment, channel, region or
+# size alone don't make a comp bad (Michael, 2026-12-02).
+_BAD = "- bad: a different business, even if it shares an industry label, customers or a technology."
+assert _BAD in INSTRUCTIONS
+INSTRUCTIONS_ALLOW = INSTRUCTIONS.replace(_BAD, _BAD + "\n- A candidate is still good when it differs from the target "
+                                          "only in niche, sub-segment, sales channel, region or size.")
+PROMPT_INSTRUCTIONS = {"2026-12-02a": INSTRUCTIONS_RUBRIC,   # versions not listed use INSTRUCTIONS
+                       "2026-12-02b": INSTRUCTIONS_ALLOW}
+
+# 2026-12-02c: Fiona's agent (05, rubric v3, prompt 2026-11-29b) in one call per target. The same rubric v3 guide
+# (06_labels judge_v3_prompt, quoted from RUBRIC_V3.md; the agent's _v3_guide), the same answer order (overall call
+# first, then the four questions) and the same keep rule: the overall call decides (Michael, 2026-12-02).
+OVERALL_VERSIONS = ("2026-12-02c",)
+OVERALL_QUESTIONS = ("same_product", "same_customers", "same_revenue_model", "same_chain_step")
+
+
+def rubric_v3_guide() -> str:
+    import judge_v3_prompt as jv3        # 06_labels; imported only for 2026-12-02c
+    text = jv3.INSTRUCTIONS
+    start, end = text.index("# Rubric v3 guide (quoted)"), text.index("# How to answer in this call")
+    return text[start:end].strip()
+
+
+def instructions_overall() -> str:
+    head = INSTRUCTIONS.split("\n\nFor every candidate")[0]
+    return f"""{head}
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+{rubric_v3_guide()}
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures."""
+
+
+def instructions(prompt_version: str = PROMPT_VERSION) -> str:
+    if prompt_version in OVERALL_VERSIONS:
+        return instructions_overall()
+    return PROMPT_INSTRUCTIONS.get(prompt_version, INSTRUCTIONS)
+
 
 def output_paths(out_dir: Path) -> SimpleNamespace:
     return SimpleNamespace(
@@ -170,13 +253,16 @@ def output_paths(out_dir: Path) -> SimpleNamespace:
     )
 
 
-def answer_schema(labels: list[str]) -> dict:
+def answer_schema(labels: list[str], prompt_version: str = PROMPT_VERSION) -> dict:
+    if prompt_version in OVERALL_VERSIONS:      # the overall call first, then the four questions, then the reason
+        props = {"label": {"type": "string", "enum": labels}, "overall_call": {"type": "boolean"},
+                 **{q: {"type": "boolean"} for q in OVERALL_QUESTIONS}, "reason": {"type": "string"}}
+    else:
+        props = {"label": {"type": "string", "enum": labels}, "good": {"type": "boolean"},
+                 "reason": {"type": "string"}}
     return {"type": "object", "additionalProperties": False, "required": ["comps"],
             "properties": {"comps": {"type": "array", "items": {
-                "type": "object", "additionalProperties": False, "required": ["label", "good", "reason"],
-                "properties": {"label": {"type": "string", "enum": labels},
-                               "good": {"type": "boolean"},
-                               "reason": {"type": "string"}}}}}}
+                "type": "object", "additionalProperties": False, "required": list(props), "properties": props}}}}
 
 
 # ---------------------------------------------------------------- prompt
@@ -254,7 +340,7 @@ def build_prompt(target: str, comps: list[str], info: pd.DataFrame, facet_rows: 
             text += "\n" + trait_lines(traits, iq_id, trait_names)
         return text
 
-    parts = [INSTRUCTIONS, "", f"Target: {block(target)}", "", "Candidates:"]
+    parts = [instructions(prompt_version), "", f"Target: {block(target)}", "", "Candidates:"]
     parts += [f"\n{label}: {block(c)}" for label, c in labels.items()]
     return "\n".join(parts), labels
 
@@ -278,8 +364,10 @@ def check_answer(raw: dict, labels: dict[str, str]) -> tuple[list[dict], list[st
             issues.append(f"duplicate_label:{label}")
         else:
             seen.add(label)
-            rows[label] = {"label": label, "comp": labels[label], "score": int(bool(item.get("good"))),
+            good = item.get("good", item.get("overall_call"))      # 2026-12-02c: the overall call decides
+            rows[label] = {"label": label, "comp": labels[label], "score": int(bool(good)),
                            "reason": (item.get("reason") or "").strip()}
+            rows[label] |= {q: item[q] for q in OVERALL_QUESTIONS if q in item}
     for label, comp in labels.items():
         if label not in rows:
             issues.append(f"not_answered:{label}")
@@ -361,11 +449,11 @@ def judge_one(target: str, comps: list[str], info, facets, out: SimpleNamespace,
     (run_dir / "prompt.txt").write_text(prompt, encoding="utf-8")
     if args.backend in ("claude-cli", "codex"):
         from cli_models import call_cli
-        result = call_cli(prompt, run_dir, answer_schema(list(labels)), args.backend, model=args.model,
-                          effort=args.effort, instructions_len=len(INSTRUCTIONS))
+        result = call_cli(prompt, run_dir, answer_schema(list(labels), args.prompt_version), args.backend, model=args.model,
+                          effort=args.effort, instructions_len=len(instructions(args.prompt_version)))
     else:
-        result = call_claude(prompt, run_dir, answer_schema(list(labels)), args.model, args.effort,
-                             instructions_len=len(INSTRUCTIONS))
+        result = call_claude(prompt, run_dir, answer_schema(list(labels), args.prompt_version), args.model, args.effort,
+                             instructions_len=len(instructions(args.prompt_version)))
     run_info = {"backend": args.backend, "model": args.model, "effort": args.effort or "", "prompt_version": args.prompt_version,
                 "fingerprint": fp, "finished_at": now_iso(),
                 **{k: v for k, v in result.items() if k != "text"}}
@@ -410,12 +498,13 @@ def write_tables(out: SimpleNamespace, pairs: pd.DataFrame, info: pd.DataFrame,
             rows.append({"target": j["target"], "comp": c["comp"], "label": c["label"], "score": c["score"],
                          "reason": c["reason"], "model": j["model"], "prompt_version": j["prompt_version"],
                          "candidates_run": j["candidates_run"], "judged_at": j["judged_at"],
-                         "issues": "; ".join(j["issues"])})
+                         "issues": "; ".join(j["issues"]), **{q: c[q] for q in OVERALL_QUESTIONS if q in c}})
     if not rows and other_versions:
         raise SystemExit(f"No judgments made with prompt {prompt_version} in {out.judgments}; the ones there use "
                          f"{sorted(other_versions)}. Pass --prompt-version with that version to rebuild their table.")
+    extra = [q for q in OVERALL_QUESTIONS if any(q in r for r in rows)]     # 2026-12-02c's four answers
     table = pd.DataFrame(rows, columns=["target", "comp", "label", "score", "reason", "model", "prompt_version",
-                                        "candidates_run", "judged_at", "issues"])
+                                        "candidates_run", "judged_at", "issues", *extra])
     table = table.merge(pairs[["target", "comp", "rank", "similarity", "z"]], on=["target", "comp"], how="left")
     for col, src in [("target_ticker", "target"), ("comp_ticker", "comp")]:
         table.insert(table.columns.get_loc(src) + 1, col, table[src].map(info["target_ciq_ticker"]))

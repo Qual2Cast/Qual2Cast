@@ -35,6 +35,30 @@ direct recall 82.7-89.2% and flip 10 pairs against each other; the trait version
 against the trait's direction as with it. Kept adjacents stay at 5-7 of 78 in every run (the prompt asks for the same
 business).
 
+**Prompt variants on the tuning half (2026-12-02, labels `v3_r4_list`; no change to the pinned selector).** On the
+tuning half, 11 of the 15 disagreements between the unchanged runs' majority and the direct label are direct peers
+the selector rejects over a difference in niche, sales channel or region (`selector_overlap.py errors`). Two
+instruction changes, approved by Michael, each run 3 times on the 34 tuning targets (`--targets-file
+outputs-local/v2/09_analysis/progress/splits/tuning_half.txt`; folders `..._2026-12-02a_..._tuning_run1`-`3`,
+`..._2026-12-02b_..._tuning_run1`-`3`):
+
+| version | change (facet lines and output unchanged) |
+|---|---|
+| `2026-12-02a` | the good/bad test becomes the four rubric v3 questions behind the labels' direct (product from the candidate's main business, same buyers in the same role, same revenue model, same chain step); good = yes to all four |
+| `2026-12-02b` | `2026-11-04a` plus one line after "bad": a candidate is still good when it differs from the target only in niche, sub-segment, sales channel, region or size |
+
+Results (`v2/09_analysis/scripts/selector_overlap.py variants`; direct, pairs on the list):
+
+| version | tuning half, 3 runs: precision / recall / F1 | checking half |
+|---|---|---|
+| `2026-11-04a` (5 runs) | 0.90-0.93 / 0.82-0.88 / 0.872-0.906 (mean 0.893) | F1 0.745-0.821, mean 0.776 |
+| `2026-12-02a` | 0.98-1.00 / 0.61-0.70 / 0.751-0.820 (mean 0.792): one "no" rejects; dropped | not run |
+| `2026-12-02b` | 0.90-0.93 / 0.90-0.91 / 0.902-0.919 (mean 0.912) | 3 runs (`..._checking_run1`-`3`): F1 0.749-0.767, mean 0.758 |
+
+`2026-12-02b` was the pick (Michael) and does not beat the unchanged mean on the checking half (criterion fixed
+before scoring); on all 67 targets both average F1 0.834. `2026-11-04a` stays the pinned prompt. Two more unchanged reruns on the 67 targets
+were added for that band (`..._2026-11-04a_..._repeat3`, `_repeat4`: kept 132 and 131 of 443, 0 answer issues).
+
 **Running the selector on B3's lists:** pass `--b3` (without it the script screens v0's z >= 2 shortlist; a run made
 that way by mistake is in `outputs-local/v2/04_selection/history/`), `--targets-file` for a subset, and
 `--workers 1` with the Claude CLI on Windows (two workers can collide writing the shared system-prompt file in
@@ -101,3 +125,4 @@ Commit authors of these files (git): EFL-YL, mcschlatt, zynskibud.
   top-10 lift, PCTY/WEN heatmaps) on the current B3 facet scores; F9 and the shared-"none" view stay in v1.
 - 2026-11-24: copied into full v2 (v2 became a working copy of v1a); existing outputs stay in `outputs-local/v1a/` and are read in place, new runs go to `outputs-local/v2/`.
 - 2026-11-28: trait-line prompt versions `2026-11-28a`-`28k` (+ `--traits`, `--traits-r2`, `--targets-file`, a run manifest); ten trait runs and two noise reruns on the 67 `v3_final` targets; `scripts/trait_line_experiments.py`. Tests: 30 pass.
+- 2026-12-02: prompt versions `2026-12-02a` (rubric questions) and `2026-12-02b` (differences allowed) via `PROMPT_INSTRUCTIONS` / `instructions(version)`; unchanged reruns `repeat3`, `repeat4` (67 targets); variant runs on the 34 tuning targets (3 each). Tests: 32 pass.
