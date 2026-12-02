@@ -64,6 +64,8 @@ SEED = 2026
 COHORT_NOTES = {
     "matthew_v2_262": "Matthew, rubric v2, single reviewer, loose customers wording",
     "v3_final": "rubric v3, Matthew + Barbara; split outcomes tie-broken 2 of 3 by GPT-Terra (rubric_v3.py final)",
+    "v3_r4": "rubric v3 + round 4 (Kethan, Riya); agreed or majority outcome, even splits GPT-Terra (final --majority)",
+    "v3_r4_list": "v3_r4 on the selector's B3 lists only (no B3 ranks 11-15)",
 }
 OUTCOMES = {"peer": 1, "direct": 2}       # outcome -> minimum score
 LEDGER_COLUMNS = [

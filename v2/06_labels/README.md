@@ -64,6 +64,44 @@ up to k = 5) without a label, 30 GPT-Terra tie-breaks to re-check (seeded; 17 pe
 splits). Built by `scripts/round4_sheet.py` (+ test); scored like the first sheet (`rubric_v3.py check`, `scores`,
 `final` with the judge for any split).
 
+**Round 4 in: cohort `v3_r4` (2026-12-02).** Filled by Kethan and Riya (tabs `Kethan` and `riya`, last edit
+2026-11-30); their own names are kept (column sets `_kethan`, `_riya`). 118/118, no problems after `unsure` learned
+"flag" (Riya, P007). Kethan vs Riya: direct 93.2% (kappa 0.86), peer 89.0% (0.71), overall call 84.7% (0.67).
+GPT-Terra answered the 88 new pairs blind (prompt `2026-11-27a`, unchanged; 88/88 ok). Labels by `rubric_v3.py
+final --majority`: on the 30 re-checked pairs the outcome most of the four humans give stands ("majority"), and
+Terra's answer on file decides only a 2-2; on the 88 new pairs Kethan and Riya's outcome where they agree, else
+Terra's (2 of 3). With two humans `--majority` gives the same labels as before (the 281 other v3 pairs keep their
+`v3_final` label).
+
+| | pairs | direct | adjacent | not a peer | direct decided by |
+|---|---:|---:|---:|---:|---|
+| v3 pairs (not re-checked) | 281 | 104 | 62 | 115 | as in `v3_final` |
+| round 4 re-checks | 30 | 4 | 19 | 7 | majority 15, agreed 14, Terra 1 |
+| round 4 new pairs | 88 | 40 | 25 | 23 | agreed 84, Terra 4 |
+| `v3_r4` | 399 | 148 | 106 | 145 | agreed 357, majority 15, Terra 27 |
+
+- 9 of the 30 re-checks changed score from `v3_final` (six 0→1, two 1→2, one 1→0). No pair had Matthew and Barbara
+  agreeing and both new reviewers answering the other way.
+- Where Kethan and Riya agree, Terra gives the same direct outcome on 94.0% (kappa 0.88) of the new pairs.
+- The 29 new pairs from B3 ranks 11-15 (outside the selector's list) hold no direct peer; `v3_r4_list` (the pairs on
+  the selector's B3 list, 370) keeps all 148 direct peers.
+- Each pair carries `label_round` (`v3`, `r4_recheck`, `r4_new`) and `wording` (`pre_1127`: Matthew and Barbara
+  only; `mixed`; `1127`: Kethan and Riya only).
+
+```bash
+uv run python v2/06_labels/scripts/round4_labels.py import <Kethan tab>.csv <riya tab>.csv
+uv run python v2/06_labels/scripts/round4_labels.py judge-pairs
+uv run python v2/06_labels/scripts/judge_v3.py run --backend codex --model gpt-5.6-terra --name terra \
+    --sheet outputs-local/v2/06_labels/rubric_v3/round4/round4_sheet.csv \
+    --pairs outputs-local/v2/06_labels/rubric_v3/round4/filled/judge_pairs_new.txt \
+    --out outputs-local/v2/06_labels/rubric_v3/judge/terra_round4_<UTC stamp>
+uv run python v2/06_labels/scripts/judge_v3.py collect <that run dir> \
+    --filled outputs-local/v2/06_labels/rubric_v3/round4/filled/round4_filled.csv
+uv run python v2/06_labels/scripts/round4_labels.py combine <that run dir>
+uv run python v2/06_labels/scripts/rubric_v3.py final \
+    outputs-local/v2/06_labels/rubric_v3/round4/combined/filled_v3_r4.csv <out dir> --judge terra --majority
+```
+
 ## Current setting
 
 - Rubric: v3 (`RUBRIC_V3.md`); score 2 = all four yes, 1 = product or customers yes, 0 = neither.
@@ -93,6 +131,15 @@ splits). Built by `scripts/round4_sheet.py` (+ test); scored like the first shee
   columns) and `scores/` (agreement with each reviewer). Pinned as `[rubric_v3] judge`.
 - `rubric_v3/final/terra_20261128T030942Z/`: `final.csv` (per pair: direct, peer, overall call, each with its source
   and a tie-broken flag; the score), `judge_vs_agreed.csv`, `manifest.json`. Pinned as `[rubric_v3] final`.
+- `rubric_v3/round4/filled/`: `raw/kethan.csv`, `raw/riya.csv` (the CSV exports as received, byte for byte),
+  `round4_filled.csv` (the blank sheet's pairs and descriptions + both column sets), `check.csv`,
+  `judge_pairs_new.txt` (the 88 new pairs), `manifest.json` (sources, sha256s); the first import in `history/`.
+- `rubric_v3/judge/terra_round4_20261202T084700Z/`: GPT-Terra on the 88 new pairs (read from the round 4 sheet);
+  `filled_with_terra.csv` is `round4_filled.csv` plus the judge's columns.
+- `rubric_v3/round4/combined/filled_v3_r4.csv` (+ `manifest.json`): the v3 sheet with Terra (323 rows), Kethan's and
+  Riya's answers added on the 30 re-checks, and the 88 new pairs as `R4-<round 4 id>`; 411 rows.
+- `rubric_v3/final/terra_r4_20261202T090359Z/`: `final.csv` (as above, plus `label_round`, `wording`),
+  `judge_vs_agreed.csv`, `manifest.json`. Pinned as `[rubric_v3] final_r4` (cohorts `v3_r4`, `v3_r4_list`).
 
 ## Scripts and tests
 
@@ -101,11 +148,17 @@ splits). Built by `scripts/round4_sheet.py` (+ test); scored like the first shee
   - `check`: blank, misspelled or half-answered answers, one row per problem;
   - `scores`: derived scores, per-question kappa with yes rates and unsure counts, overall call vs derived score;
   - `consensus`: agreed answers, disputed questions, optional tie-break column set, `--earned-only`;
-  - `final`: the headline labels, agreement per outcome, the judge breaks a split (`--judge terra`).
+  - `final`: the headline labels, agreement per outcome, the judge breaks a split (`--judge terra`); `--majority`:
+    with more than two humans a majority outcome stands and only an even split goes to the judge. Writes
+    `manifest.json` and copies `label_round`/`wording` when the sheet has them.
 - `scripts/judge_v3.py` (`prompt`, `run`, `collect`) and `scripts/judge_v3_prompt.py` (the prompt, version
   `2026-11-27a`, quoting `RUBRIC_V3.md`): the LLM judge through `call_cli` (codex or claude-cli); resumable, stops
-  after repeated failures. Pair selections: `pilot`, `split`, `all`, `anchors`, or a file.
-- `tests/test_rubric_v3.py`: synthetic sheets only; `tests/test_judge_v3.py`: the judge with the model call mocked. Run `uv run pytest v2/06_labels/tests -q`.
+  after repeated failures. Pair selections: `pilot`, `split`, `all`, `anchors`, or a file. `--sheet` (run, prompt)
+  reads another blank sheet; `collect --filled` adds the answers to another filled sheet.
+- `scripts/round4_labels.py`: `import` (the two tabs), `judge-pairs`, `combine` (commands in its docstring and above).
+- `scripts/cohorts.py`: adds `v3_r4` (all 399 pairs) and `v3_r4_list` (the 370 on the selector's B3 list).
+- `tests/test_rubric_v3.py`: synthetic sheets only; `tests/test_judge_v3.py`: the judge with the model call mocked;
+  `tests/test_round4_labels.py`: merging tabs and combining, on made-up tables. Run `uv run pytest v2/06_labels/tests -q`.
 
 ## Sources
 
@@ -200,3 +253,6 @@ Commit authors of these files (git): Fiona Shao, EFL-YL, mcschlatt.
   per-outcome tie-break). `judge_v3.py` + prompt; GPT-Terra on all 323 pairs; `rubric_v3.py final`; cohort
   `v3_final`; `labels.ipynb` section 3.8 and three checks (13/13).
 - 2026-11-28: round 4 sheet (`round4_sheet.py`); `rubric_v3.KEY_ROWS_1127`, `save_sheet(key_rows=)`, `build_sheet(anchors=)` (the first sheet rebuilds unchanged). Tests: 52 pass.
+- 2026-12-02: round 4 in (Kethan, Riya; own names): `round4_labels.py`; `judge_v3.py --sheet/--filled`;
+  `rubric_v3.py final --majority`, "flag" in `unsure`; GPT-Terra on the 88 new pairs; labels
+  `final/terra_r4_20261202T090359Z/` pinned as `[rubric_v3] final_r4`; cohorts `v3_r4`, `v3_r4_list`. Tests: 55 pass.

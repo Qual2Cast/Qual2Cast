@@ -17,7 +17,7 @@ Revenue model and chain step can only demote a direct peer to adjacent.
   uv run python v2/06_labels/scripts/rubric_v3.py check <filled sheet>.csv
   uv run python v2/06_labels/scripts/rubric_v3.py scores <filled sheet>.csv <out dir>
   uv run python v2/06_labels/scripts/rubric_v3.py consensus <filled sheet>.csv <out>.csv [--tiebreak terra]
-  uv run python v2/06_labels/scripts/rubric_v3.py final <filled sheet with judge>.csv <out dir> --judge terra
+  uv run python v2/06_labels/scripts/rubric_v3.py final <filled sheet with judge>.csv <out dir> --judge terra [--majority]
 
 `final` is the headline (team ruling 2026-11-27): agreement per outcome (direct, peer, overall call), the judge's
 outcome breaks a split (2 of 3). `consensus` (agreement per question) stays as a diagnostic.
@@ -107,7 +107,7 @@ def parse_unsure(value) -> list[str]:
     v = "" if value is None or (isinstance(value, float) and np.isnan(value)) else str(value).strip().casefold()
     if not v:
         return []
-    if v in ("all", "x", "yes", "y"):
+    if v in ("all", "x", "yes", "y", "flag"):     # "flag": Riya's general flag in round 4 (P007)
         return [OVERALL, *QUESTIONS]
     out = []
     for part in v.replace(";", ",").replace("/", ",").split(","):
@@ -317,6 +317,7 @@ def consensus(scored: pd.DataFrame, reviewers: Sequence[str] | None = None, tieb
 
 
 OUTCOMES = ("direct", "peer", OVERALL)
+CARRY = ("label_round", "wording")   # per-pair tags a combined sheet may hold; `final` copies them into final.csv
 
 
 def _outcomes(scored: pd.DataFrame, r: str) -> dict[str, pd.Series]:
@@ -328,12 +329,17 @@ def _outcomes(scored: pd.DataFrame, r: str) -> dict[str, pd.Series]:
             OVERALL: call.map(lambda v: np.nan if v is None or (isinstance(v, float) and np.isnan(v)) else bool(v))}
 
 
-def final_labels(scored: pd.DataFrame, humans: Sequence[str], judge: str | None) -> pd.DataFrame:
+def final_labels(scored: pd.DataFrame, humans: Sequence[str], judge: str | None,
+                 majority: bool = False) -> pd.DataFrame:
     """The headline labels (team ruling 2026-11-27, RUBRIC_V3.md): agreement is per outcome, not per question.
     For direct, peer and the overall call: where every human who answered gives the same outcome (at least two
     answered), it stands ("agreed"), even if they differ on a question; where they split, the judge's outcome is
     the third vote ("tiebreak:<judge>"; with two humans this is 2 of 3); with no judge answer it stays open
-    ("disputed"). score = 2 if direct, 1 if peer but not direct, 0 if not peer (NaN while either is open)."""
+    ("disputed"). score = 2 if direct, 1 if peer but not direct, 0 if not peer (NaN while either is open).
+
+    majority=True (round 4, Michael 2026-12-02): where more than two humans answered and they split, the outcome
+    most of them give stands ("majority", e.g. 3 of 4); only an even split goes to the judge. With two humans this
+    is the same as the default rule."""
     out = scored[["pair", *KEY, "is_anchor"]].copy()
     hum = [_outcomes(scored, h) for h in humans]
     jud = _outcomes(scored, judge) if judge else None
@@ -349,6 +355,13 @@ def final_labels(scored: pd.DataFrame, humans: Sequence[str], judge: str | None)
         source[same & n.eq(1)] = "single"
         value[same & n.eq(1)] = h[same & n.eq(1)].bfill(axis=1).iloc[:, 0].astype(bool)
         split = h.nunique(axis=1).gt(1)
+        if majority:
+            yes = h.eq(True).sum(axis=1)
+            no = n - yes
+            most = split & (yes != no)
+            value[most] = (yes > no)[most].astype(bool)
+            source[most] = "majority"
+            split = split & ~most
         if jud is not None:
             has = split & jud[o].notna()
             value[has] = jud[o][has].astype(bool)
@@ -705,6 +718,8 @@ def main(argv: list[str] | None = None) -> None:
     f.add_argument("sheet", type=Path)
     f.add_argument("out", type=Path, help="out dir: final.csv, judge_vs_agreed.csv")
     f.add_argument("--judge", help="reviewer name of the judge's column set (e.g. terra)")
+    f.add_argument("--majority", action="store_true",
+                   help="with more than two humans, a majority outcome stands; only an even split goes to the judge")
     args = ap.parse_args(argv)
 
     if args.cmd == "build-sheet":
@@ -733,17 +748,32 @@ def main(argv: list[str] | None = None) -> None:
         return
     if args.cmd == "final":
         humans = [r for r in reviewers_in(sheet) if r != args.judge]
-        fin = final_labels(scored, humans, args.judge)
+        fin = final_labels(scored, humans, args.judge, majority=args.majority)
+        for c in CARRY:                        # per-pair tags of a combined sheet (round4_labels.py combine)
+            if c in sheet.columns:
+                fin[c] = sheet[c].to_numpy()
         args.out.mkdir(parents=True, exist_ok=True)
         fin.to_csv(args.out / "final.csv", index=False, encoding="utf-8-sig")
         scored_rows = fin[~fin["is_anchor"].astype(bool)]
         for o in OUTCOMES:
             print(o, scored_rows[f"{o}_source"].value_counts().to_dict())
         print("score", scored_rows["score"].value_counts(dropna=False).to_dict())
+        outputs = ["final.csv"]
         if args.judge:
             jva = judge_vs_agreed(scored, fin, args.judge)
             jva.to_csv(args.out / "judge_vs_agreed.csv", index=False)
+            outputs.append("judge_vs_agreed.csv")
             print(jva.to_string(index=False))
+        rule = ("per outcome (direct, peer, overall call): every human who answered agrees -> agreed; "
+                + ("a majority of more than two humans -> majority; an even split" if args.majority else "a split")
+                + " -> the judge's outcome (tiebreak), or disputed without one")
+        info = {"created_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+                "command": "uv run python v2/06_labels/scripts/rubric_v3.py " + " ".join(
+                    Path(a).as_posix() if Path(a).exists() else a for a in (argv if argv is not None else _sys.argv[1:])),
+                "rule": rule, "humans": humans, "judge": args.judge, "majority": bool(args.majority),
+                "inputs_sha256": {args.sheet.name: _sha(args.sheet), "rubric_v3.py": _sha(Path(__file__))},
+                "outputs_sha256": {o: _sha(args.out / o) for o in outputs}}
+        (args.out / "manifest.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
         return
     humans = [r for r in reviewers_in(sheet) if r != args.tiebreak]
     items = None

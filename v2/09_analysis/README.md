@@ -97,6 +97,43 @@ k makes every profile bigger at the cost of about 2 in 5 added comps not being p
 as one data line each, against three runs of the unchanged prompt. None moves direct precision or recall beyond the
 range of the unchanged runs (direct recall 82.7-89.2% from rerunning alone).
 
+**Selector overlap** (`scripts/selector_overlap.py`, 2026-12-02; notebook [`selector_overlap.ipynb`](selector_overlap.ipynb)):
+what moves the selector's overlap with the labels `v3_r4` (v3_final + round 4; `v2/06_labels/README.md`). Positive =
+direct; tuning number = direct F1 from the target-mean precision and recall on the pairs on the selector's B3 list
+(cohort `v3_r4_list`, 370 pairs); peer recall and direct recall over every labelled pair alongside; unlabelled keeps
+left out of precision and counted. Levers are tuned on the tuning half only; a no-call rule counts only if it beats
+each of the five unchanged runs; the checking half gets one ledger row per unchanged run and one for the chosen
+variant. Commands `runs`, `baseline`, `rules`, `votes`, `errors`, `agent` (tuning half), `variants`, `all`; tables in
+`outputs-local/v2/09_analysis/selector_overlap/` (`runs.csv`, `baseline.csv`, `rules.csv`, `rules_summary.csv`,
+`votes.csv`, `errors_tuning.csv`, `agent.csv`, `variants.csv`, `agent_overall_keeps.csv`, `cascade.csv`,
+`cascade_summary.csv`, `fill.csv`, `coverage.csv`, `coverage_summary.csv`; a replaced table moves to
+`history/`).
+
+| tuning half (34 targets) | direct F1 |
+|---|---|
+| unchanged prompt, five runs | 0.872-0.906 |
+| best rule: also keep dropped candidates with similarity >= 0.524 | +0.008 (better on all five runs) |
+| vote: kept by >= 2 of the 5 unchanged runs | 0.910 |
+| vote: kept by >= 4-6 of 15 runs (5 unchanged + 10 trait lines) | 0.914 |
+| prompt `2026-12-02a` (four rubric questions decide), 3 runs | 0.751-0.820 (mean 0.792) |
+| prompt `2026-12-02b` (niche, channel, region differences allowed), 3 runs | 0.902-0.919 (mean 0.912) |
+| Fiona's agent alone (overall call) | 0.905 |
+| `04a` or agent yes / `04a` and agent yes (5 runs each, mean) | 0.906 / 0.887 |
+| `02b` or agent yes / `02b` and agent yes (3 runs each, mean) | 0.910 / 0.903 |
+| prompt `2026-12-02c` (the agent's rubric in one call per target), 3 runs | 0.901-0.910 (mean 0.905) |
+| B: agent only on B3 ranks <= 5 (4.2 calls per target) | 0.911 |
+| B: selector, then the agent on its drops at B3 rank <= 5 (about 3.3 calls per target): `04a` / `02b` / `02c` | 0.912 / 0.918 / 0.912 |
+
+Checking half (ledger, `v3_r4_list`): unchanged five runs 0.745-0.821 (mean 0.776); the pick, `02b`, 0.749-0.767
+(mean 0.758): not better, `04a` stays pinned; Fiona's agent re-scored 0.886 (precision 0.922, recall 0.852, coverage
+0.758). Both halves together, `02b` and `04a` both average 0.834. Second look (criterion fixed before the runs):
+`02c` 0.808-0.821 (mean 0.815, recall 0.85, precision 0.78): passes; all 67 targets 0.858.
+
+**Coverage, read against what can be covered** (`selector_overlap.py coverage`; counts only): 8 of 33 checking targets (9 of 34 tuning) have no direct peer among their labelled list pairs, so a direct-only selector can honestly cover at most 76% (74%). Checking half: Fiona's agent covers 76%, its 8 empty targets are 7 with nothing direct to find and 1 miss, and it keeps 1 adjacent on the no-direct targets. The selector `04a` covers 84% by keeping 6.2 pairs per run on no-direct targets (4.2 not a peer); `02b` 85% (6.0 not a peer); `02c` 92% (3.3 not a peer, no target with a direct peer left empty). The agent's lower coverage is mostly correct emptiness; the gap is upstream: about a quarter of targets (17 of 67) have no direct peer on their B3 list.
+
+The unchanged prompt scores F1 0.745-0.821 on the checking half (ledger), so compare within a half. On the tuning
+half 11 of 15 disagreements are direct peers the selector rejects over niche, channel or region.
+
 ## Rubric v3 rerun (2026-11-28, `v3_final`, pre-registered, unchanged plan)
 
 Cohort fixed by the dated amendment in `PREREG_TRAITS.md` before the run. Runs:
@@ -331,3 +368,4 @@ Run: `uv run python v2/09_analysis/scripts/facet_uplift.py --cohort b3_current -
   companies filled; plumbing checked. Nothing pinned.
 - 2026-11-24: copied into full v2 (v2 became a working copy of v1a); existing outputs stay in `outputs-local/v1a/` and are read in place, new runs go to `outputs-local/v2/`.
 - 2026-11-24: round 2 (`--round 2`, PREREG_TRAITS_R2.md, commit `b3b5e309`): run `20261124T111715563218Z_r2` pinned; notebook section 3.2 added (ledger 3.3, v1a 3.4).
+- 2026-12-02: `selector_overlap.py` and notebook `selector_overlap.ipynb` (labels, noise band, rules, votes, agent, prompt variants, checking-half record, errors); `progress.py` notes for cohorts `v3_r4`, `v3_r4_list`; five baseline ledger rows on `v3_r4_list`, checking half.

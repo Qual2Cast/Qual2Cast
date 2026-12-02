@@ -3,7 +3,83 @@
 Short, current summary. Detailed history is in conversations/; methodology
 for the scrape is in website_scrape/README.md.
 
-_2026-11-30 (latest), agent grader on rubric v3 (Fiona). Branch `fiona/agent-rubric-v3`._
+_2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch `michael/wip` (Michael's one working branch; from
+`origin/main`; PR #49, which replaced #48 when the branch was renamed; the ch5 site edits in the working tree stay out of it)._
+- **Plan (grilled with Michael; table in the handoff):** tune the selector to its overlap with the labels, judged on
+  the held-out checking half (`outputs-local/v2/09_analysis/progress/splits/`, 34 tuning / 33 checking targets).
+  Positive = direct (grade 2). Tuning number = direct F1 from the target-mean precision and recall on the pairs on
+  the selector's B3 list (cohort `v3_r4_list`); peer recall and direct recall over every labelled pair alongside.
+  Unlabelled keeps are left out of precision and counted (more than 10% of a variant's checking keeps unlabelled = no
+  win). A no-call rule counts only if it beats each unchanged run on the tuning half; call variants run 3 times; one
+  variant is recorded once on the checking half. Eric's top-K = 8 parked.
+- **Round 4 labels** (Kethan and Riya; their own names kept, `_kethan` / `_riya`): `round4_labels.py` copies the two
+  tabs byte for byte (`outputs-local/v2/06_labels/rubric_v3/round4/filled/`). Kethan vs Riya (118 pairs): direct
+  93.2% (kappa 0.86), peer 89.0% (0.71). GPT-Terra answered the 88 new pairs blind (prompt `2026-11-27a`, 88/88 ok);
+  where Kethan and Riya agree it gives the same direct outcome on 94.0% (kappa 0.88).
+- **`v3_r4`** (`rubric_v3.py final --majority`; 30 re-checks: majority of four humans, Terra only on 2-2; 88 new
+  pairs: Kethan and Riya, Terra on a split): 399 pairs, 67 targets; 148 direct, 106 adjacent, 145 not; direct by
+  agreement 357, majority 15, Terra 27; none open. 9 of 30 re-checks changed score (six 0→1, two 1→2, one 1→0); the
+  other 281 v3 pairs keep their `v3_final` label. The 29 tier-2 picks from B3 ranks 11-15 hold no direct peer, so
+  `v3_r4_list` (370 pairs) has all 148. Pinned `current.toml [rubric_v3] final_r4`; `final` (`v3_final`) unchanged.
+- **Baseline on `v3_r4_list`** (five unchanged `2026-11-04a` runs: pinned, repeat1-2, new repeat3-4). Checking half
+  (ledger, five rows): direct precision 79.2-84.5%, recall 70.3-79.8% (pinned run 84.0% / 73.8%); F1 0.745-0.821.
+  Tuning half: precision 89.5-92.9%, recall 82.1-88.3%, F1 0.872-0.906.
+- **No-call levers (tuning half):** best B3 rule "also keep dropped candidates with similarity >= 0.524" +0.008 F1
+  (better on all five runs; about one pair), "drop B3 rank > 7" +0.003; votes: kept by >= 2 of 5 unchanged runs F1
+  0.910, by >= 4-6 of 15 runs 0.914, against the best single run 0.906. Error review (majority of the unchanged runs
+  vs the label): 15 disagreements, 11 missed direct peers rejected over niche, channel or region (ADP-Alight,
+  GDYN-Hackett and ISG, SMPL-Herbalife, SHEN-ATN), 4 kept non-direct (3 adjacent).
+- **Prompt variants (tuning half, 3 runs each; direct F1 against the unchanged band 0.872-0.906, mean 0.893):**
+  `2026-12-02a` (the four rubric questions as the good/bad test) 0.751 / 0.806 / 0.820, mean 0.792: precision
+  98-100% but recall 61-70% (one "no" rejects); dropped. `2026-12-02b` (one added line: niche, sub-segment, channel,
+  region or size differences alone don't make a comp bad) 0.902 / 0.914 / 0.919, mean 0.912: recall 89.9-90.9%,
+  precision 89.5-92.9% (unchanged), 1-3 unlabelled keeps; beats the band. Error review of the 15 tuning
+  disagreements (by hand, scratch): 7 selector too strict, 4 noisy labels (re-check majority or Terra), 2 wording
+  mismatch, 2 selector too loose, 0 misread descriptions.
+- **Checking-half record, fixed before scoring (2026-12-02 ~09:45Z):** `2026-12-02b` runs 3 times on the 33 checking
+  targets (`..._2026-12-02b_..._checking_run1-3`), not scored until Michael picks among `02b` and the agent setups
+  on tuning numbers. The pick is recorded as its 3 ledger rows on `v3_r4_list` / `checking_half.txt`; it counts as
+  better when its mean direct F1 is above the five baseline rows' mean (0.776); the baseline range 0.745-0.821 is
+  shown next to it.
+- **Fiona's agent** (prompt `2026-11-29b`, unchanged; `v3_r4_more_2026-12-02`, 133 more pairs, 131 ok, 2 CLI
+  turn-limit errors after two retries, counted as no): 370 labelled list pairs graded in all. Tuning half, mean direct
+  F1: agent alone 0.905; selector `04a` 0.893, `04a` or agent yes 0.906, `04a` and agent yes 0.887; `02b` 0.912,
+  `02b` or agent yes 0.910 (recall 0.945), `02b` and agent yes 0.903 (precision 0.98). 93% of agent pairs end in one
+  step, 7% use a lookup: its cost is about one call per list pair (6.8 per target). The 9 tuning targets it leaves
+  empty have no direct peer among their labelled pairs.
+- **Pick and checking-half record (Michael: `02b` alone).** Ledger, 3 rows: direct F1 0.767 / 0.758 / 0.749, mean
+  0.758 against the unchanged mean 0.776 (range 0.745-0.821): **not better; `04a` stays pinned.** Precision 76-79%
+  (unchanged 79-85%), recall 73-74% (70-80%), unlabelled keeps 2.7%. On all 67 targets `02b` ties `04a` (mean F1 0.834
+  both; precision 0.847 vs 0.871, recall 0.822 vs 0.800; `02b`'s three runs span 0.832-0.835, `04a`'s 0.819-0.862).
+  Fiona's agent re-scored on `v3_r4_list` (checking, one ledger row; her setup, chosen before her 11-29 checking run):
+  direct precision 92.2%, recall 85.2%, F1 0.886, coverage 75.8%. The selector falls 0.893 -> 0.776 from tuning to
+  checking; the agent 0.905 -> 0.886.
+- **A, B, C (tuning half; 2026-12-02, after the upload):** A, prompt `2026-12-02c` (the agent's rubric guide in one
+  call per target; overall call first, then the four questions; the overall call decides): F1 0.901 / 0.904 / 0.910,
+  mean 0.905 (precision 0.898, recall 0.912, peer recall 0.583): equals the agent alone on tuning at 1 call per target,
+  0.001 under the best unchanged run, so not past the band. B (`selector_overlap.py cascade`): the agent only on B3
+  ranks <= 5 keeps its F1 (0.911) at 4.2 calls per target instead of 6.3; the selector, then the agent on its drops at
+  B3 rank <= 5: F1 0.912 (`04a`) / 0.918 (`02b`) / 0.912 (`02c`) at about 3.3 calls per target. C (`fill`): the empty
+  targets have no direct comp on their list; a tier-2 fill reaches full coverage only by B3 rank 1, about 4 adjacent
+  and 3 not-a-peer of 7 fills. Whether any of these gets the second checking-half look is Michael's call.
+- **Second look, fixed before the runs (2026-12-02, Michael: `02c`):** `2026-12-02c` runs 3 times on the 33 checking
+  targets (`..._2026-12-02c_..._checking_run1-3`), recorded as 3 ledger rows on `v3_r4_list` / `checking_half.txt`
+  with "second look" in `change`. It counts as better when its mean direct F1 is above the unchanged runs' mean
+  (0.776); shown next to `02b` (0.758) and Fiona's agent (0.886). The cascade (B) gets no checking look.
+  **Result:** direct F1 0.808 / 0.817 / 0.821, mean 0.815 against 0.776: **passes** (a second look; all three runs above the unchanged mean, the mean at the top of the unchanged range 0.745-0.821). Precision 77-79% (unchanged 79-85%, agent 92%), recall 85-86% (unchanged 70-80%, agent 85%), peer recall 56-57%, coverage 91-94% (unchanged 82-88%, agent 76%), unlabelled keeps 4-5%. All 67 targets: F1 0.858 (0.853-0.863) against 0.834 for `04a` and `02b`. `02c` carries the agent's recall at one call per target, not its precision. Pinning it in `current.toml` is a team call; `04a` is still pinned.
+- **Coverage, read against what can be covered** (`selector_overlap.py coverage`; counts only): 8 of 33 checking targets (9 of 34 tuning) have no direct peer among their labelled list pairs, so a direct-only selector can honestly cover at most 76% (74%). Checking half: Fiona's agent covers 76%, its 8 empty targets are 7 with nothing direct to find and 1 miss, and it keeps 1 adjacent on the no-direct targets. The selector `04a` covers 84% by keeping 6.2 pairs per run on no-direct targets (4.2 not a peer); `02b` 85% (6.0 not a peer); `02c` 92% (3.3 not a peer, no target with a direct peer left empty). The agent's lower coverage is mostly correct emptiness; the gap is upstream: about a quarter of targets (17 of 67) have no direct peer on their B3 list.
+- **Slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent combinations before
+  a variant was chosen. The table is now tuning-only (regenerated), the both-halves `agent.csv` was deleted, and the
+  pick rested on tuning numbers only. The checking half has now been used once (the `02b` record plus the agent
+  re-score); any later variant checked there is a second look and is marked so.
+- Notebook `v2/09_analysis/selector_overlap.ipynb` (results at a glance, labels, noise band, rules, votes, agent
+  setups, variants, checking records, both halves, errors) runs end to end; linked from `analysis.ipynb`. Tests: 05 36
+  pass (Fiona's, offline); 04 32, 06 and 09 pass (143 before the `02b` test). Next (Michael, 2026-12-02): A, a list-wise
+  prompt `2026-12-02c` (the agent's four questions per candidate, the overall call decides; one call per target) on
+  the tuning half; B, cascade rules for the agent's cost from existing verdicts; C, a labelled adjacent fill tier for
+  empty targets. Handoff: `conversations/2026-12-02-selector-overlap.md`.
+
+_2026-11-30, agent grader on rubric v3 (Fiona). Branch `fiona/agent-rubric-v3`._
 - `agent_loop.py --rubric v3` (prompt `2026-11-29b`): the agent answers the overall call and the four rubric v3
   questions with citations; the score is derived. Tuned on 12 tuning targets, run once on the checking half
   (`outputs-local/v2/09_analysis/progress/splits/`, 33 targets, 155 pairs).

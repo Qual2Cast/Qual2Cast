@@ -45,6 +45,7 @@ def test_parse_unsure():
     assert r3.parse_unsure("") == []
     assert r3.parse_unsure("Customers, chain") == ["same_customers", "same_chain_step"]
     assert r3.parse_unsure("all") == ["overall_call", *Q]
+    assert r3.parse_unsure("flag") == ["overall_call", *Q]
     with pytest.raises(ValueError):
         r3.parse_unsure("customerz")
 
@@ -162,6 +163,36 @@ def test_final_labels_per_outcome_tiebreak():
     # no judge: splits stay open
     n = r3.final_labels(sc, ["a", "b"], None).set_index("pair")
     assert n.loc["P002", "peer_source"] == "disputed"
+    # majority=True with two humans: the same labels
+    m = r3.final_labels(sc, ["a", "b"], "t", majority=True)
+    pd.testing.assert_frame_equal(m, r3.final_labels(sc, ["a", "b"], "t"))
+
+
+def test_final_labels_majority_of_four():
+    Y = ("yes",) * 5 + ("",)
+    N = ("no",) * 5 + ("",)
+    A = ("yes", "yes", "no", "yes", "yes", "")          # adjacent: peer, not direct
+    rows = [
+        # 3 direct, 1 not a peer: direct and peer by majority; the judge is not used
+        {"a": Y, "b": N, "c": Y, "d": Y, "t": N},
+        # 2 direct, 2 not a peer: even split, the judge (adjacent) decides
+        {"a": Y, "b": N, "c": Y, "d": N, "t": A},
+        # only two of four answered and they agree: agreed
+        {"a": Y, "b": Y, "t": N},
+        # two answered and split: the judge
+        {"c": Y, "d": N, "t": N},
+    ]
+    sc = r3.scores(sheet(rows, ("a", "b", "c", "d", "t")))
+    f = r3.final_labels(sc, ["a", "b", "c", "d"], "t", majority=True).set_index("pair")
+    assert f.loc["P000", "direct_source"] == "majority" and f.loc["P000", "score"] == 2
+    assert f.loc["P000", "overall_call_source"] == "majority" and f.loc["P000", "overall_call"] is True
+    assert not f.loc["P000", "tie_broken_direct"]
+    assert f.loc["P001", "direct_source"] == "tiebreak:t" and f.loc["P001", "score"] == 1
+    assert f.loc["P002", "direct_source"] == "agreed" and f.loc["P002", "score"] == 2
+    assert f.loc["P003", "direct_source"] == "tiebreak:t" and f.loc["P003", "score"] == 0
+    # without majority, any split goes to the judge
+    g = r3.final_labels(sc, ["a", "b", "c", "d"], "t").set_index("pair")
+    assert g.loc["P000", "direct_source"] == "tiebreak:t" and g.loc["P000", "score"] == 0
 
 
 def test_earned_questions():

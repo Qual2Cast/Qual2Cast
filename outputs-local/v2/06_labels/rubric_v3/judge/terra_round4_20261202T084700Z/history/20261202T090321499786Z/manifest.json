@@ -1,0 +1,205 @@
+{
+ "settings": {
+  "backend": "codex",
+  "model": "gpt-5.6-terra",
+  "effort": null,
+  "name": "terra",
+  "prompt_version": "2026-11-27a",
+  "instructions_sha256": "8a12e687b3faf8caf8de6a007f22297101fb119153d5df032e264df62e488903",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "overall_call",
+    "same_product",
+    "same_customers",
+    "same_revenue_model",
+    "same_chain_step",
+    "business_graded",
+    "unsure",
+    "reason"
+   ],
+   "properties": {
+    "overall_call": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no"
+     ]
+    },
+    "same_product": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no"
+     ]
+    },
+    "same_customers": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no"
+     ]
+    },
+    "same_revenue_model": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no"
+     ]
+    },
+    "same_chain_step": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no"
+     ]
+    },
+    "business_graded": {
+     "type": "string"
+    },
+    "unsure": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "product",
+       "customers",
+       "revenue_model",
+       "chain_step",
+       "overall"
+      ]
+     }
+    },
+    "reason": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "backend": "codex",
+ "model": "gpt-5.6-terra",
+ "effort": null,
+ "name": "terra",
+ "prompt_version": "2026-11-27a",
+ "created_at": "2026-12-02T08:47:03Z",
+ "sha256": {
+  "guide": "a9b80bac91d44382e2dca5bd21a94551d8c32a0af086988f1a3a4ee27838222c",
+  "prompt_template": "e01471b8af11ec47c4639f7821a0313953277a41dd57ffee929694767fb27592",
+  "instructions_text": "8a12e687b3faf8caf8de6a007f22297101fb119153d5df032e264df62e488903",
+  "sheet": "698849c8aa05f5bb85e0adbdaa10d9c1f7761d3cfd1f46969ff6fffcb8051b5a",
+  "scores": "c6d0bc5afb8d49a99484df52b19c2f04366d37e377ec725befa920ed71617519"
+ },
+ "files": {
+  "guide": "v2/06_labels/RUBRIC_V3.md",
+  "prompt_template": "v2/06_labels/scripts/judge_v3_prompt.py",
+  "sheet": "outputs-local/v2/06_labels/rubric_v3/round4/round4_sheet.csv",
+  "scores": "outputs-local/v2/06_labels/rubric_v3/scores/20261128T001954Z"
+ },
+ "sessions": [
+  {
+   "selection": "outputs-local/v2/06_labels/rubric_v3/round4/filled/judge_pairs_new.txt",
+   "command": "uv run python v2/06_labels/scripts/judge_v3.py run --backend codex --model gpt-5.6-terra --name terra --sheet outputs-local/v2/06_labels/rubric_v3/round4/round4_sheet.csv --pairs outputs-local/v2/06_labels/rubric_v3/round4/filled/judge_pairs_new.txt --out outputs-local/v2/06_labels/rubric_v3/judge/terra_round4_20261202T084700Z",
+   "started_at": "2026-12-02T08:47:03Z",
+   "ended_at": null,
+   "pairs": [
+    "P002",
+    "P003",
+    "P004",
+    "P009",
+    "P010",
+    "P011",
+    "P013",
+    "P015",
+    "P017",
+    "P018",
+    "P019",
+    "P020",
+    "P021",
+    "P022",
+    "P023",
+    "P024",
+    "P025",
+    "P026",
+    "P027",
+    "P028",
+    "P030",
+    "P032",
+    "P033",
+    "P034",
+    "P035",
+    "P036",
+    "P037",
+    "P038",
+    "P039",
+    "P040",
+    "P041",
+    "P042",
+    "P046",
+    "P047",
+    "P048",
+    "P049",
+    "P050",
+    "P051",
+    "P052",
+    "P053",
+    "P054",
+    "P055",
+    "P056",
+    "P057",
+    "P058",
+    "P060",
+    "P062",
+    "P063",
+    "P064",
+    "P065",
+    "P066",
+    "P067",
+    "P068",
+    "P069",
+    "P070",
+    "P072",
+    "P073",
+    "P074",
+    "P075",
+    "P076",
+    "P077",
+    "P078",
+    "P079",
+    "P080",
+    "P081",
+    "P082",
+    "P083",
+    "P084",
+    "P085",
+    "P086",
+    "P087",
+    "P088",
+    "P089",
+    "P090",
+    "P093",
+    "P095",
+    "P096",
+    "P097",
+    "P098",
+    "P099",
+    "P100",
+    "P101",
+    "P102",
+    "P104",
+    "P106",
+    "P115",
+    "P116",
+    "P117"
+   ],
+   "counts": {
+    "selected": 88,
+    "skipped_done": 0,
+    "ok": 0,
+    "failed": 0,
+    "not_run": 0
+   },
+   "stopped": ""
+  }
+ ]
+}

@@ -22,6 +22,12 @@ Cohorts
                    where they reach the same one (direct, peer, overall call), else the LLM judge's (2 of 3;
                    rubric_v3.py final). grade = 2 direct, 1 peer not direct, 0 not a peer. The same 311 pairs.
                    Read from current.toml [rubric_v3] final.
+  v3_r4            v3_final's pairs plus round 4 (Kethan and Riya, 2026-11-30; round4_labels.py): 30 re-checked
+                   pairs take the majority of four humans (GPT-Terra only on 2-2), 88 new pairs Kethan and Riya's
+                   outcome or GPT-Terra's on a split (rubric_v3.py final --majority). Columns label_round and wording.
+                   Read from current.toml [rubric_v3] final_r4.
+  v3_r4_list       v3_r4 restricted to the pairs on the selector's B3 lists (current.toml [retrieval] candidates):
+                   drops round 4's tier-2 picks from B3 ranks 11-15, which the selector never sees.
   final_holdout_24 LOCKED. Barbara's direct-peer Yes/No on the 24 pairs whose comp is in the universe (all holdout
                    companies). Yes -> grade 2; No -> NaN (she picked these as candidates; No is not a 0). Loads
                    only with final_check=True, which only 10_final_holdout passes.
@@ -51,6 +57,10 @@ COHORTS = {
     "barbara_v3_311": ("Barbara", "rubric v3: overall call + four yes/no questions, score derived"),
     "v3_agreed": ("Matthew and Barbara (agreed)", "rubric v3: grade only where both answer all four questions alike"),
     "v3_final": ("Matthew and Barbara, LLM judge on split outcomes", "rubric v3: same outcome, split outcomes tie-broken 2 of 3"),
+    "v3_r4": ("Matthew, Barbara, Kethan and Riya; LLM judge on even splits",
+              "rubric v3 + round 4: same or majority outcome, even splits tie-broken by GPT-Terra"),
+    "v3_r4_list": ("Matthew, Barbara, Kethan and Riya; LLM judge on even splits",
+                   "v3_r4 pairs on the selector's B3 list (no B3 ranks 11-15)"),
     "final_holdout_24": ("Barbara", "direct-peer Yes/No (Yes = 2; No is not a 0) [locked]"),
 }
 LOCKED = {"final_holdout_24"}
@@ -63,6 +73,13 @@ class LockedCohort(PermissionError):
 def _tickers() -> pd.Series:
     uni = pd.read_csv(v2.path(v2.current()["universe"]["universe"]), dtype=str)
     return uni.set_index("IQ_COMPANY_ID")["target_ciq_ticker"]
+
+
+def _b3_list() -> pd.MultiIndex:
+    """(target_id, comp_id) of every pair on the selector's B3 lists (current.toml [retrieval] candidates)."""
+    c = pd.read_csv(v2.path(v2.current()["retrieval"]["candidates"]) / "candidates.csv", dtype=str)
+    c = c[c["selected"].str.casefold() == "true"]
+    return pd.MultiIndex.from_arrays([c["target"], c["comp"]])
 
 
 def _finish(d: pd.DataFrame) -> pd.DataFrame:
@@ -123,10 +140,13 @@ def load(name: str, final_check: bool = False) -> pd.DataFrame:
         c = _v3("consensus.csv")
         d = c.drop(columns=["is_anchor"]).rename(columns={"score": "grade"})
         return _finish(d)
-    if name == "v3_final":
-        f = pd.read_csv(v2.path(v2.current()["rubric_v3"]["final"]) / "final.csv",
+    if name in ("v3_final", "v3_r4", "v3_r4_list"):
+        key = "final" if name == "v3_final" else "final_r4"
+        f = pd.read_csv(v2.path(v2.current()["rubric_v3"][key]) / "final.csv",
                         dtype={"target_id": str, "comp_id": str}, encoding="utf-8-sig")
         d = f[~f["is_anchor"].astype(bool)].drop(columns=["is_anchor"]).rename(columns={"score": "grade"})
+        if name == "v3_r4_list":
+            d = d[pd.MultiIndex.from_frame(d[["target_id", "comp_id"]]).isin(_b3_list())]
         return _finish(d)
     m = pd.read_csv(v2.src("10_final_holdout", "direct_peers_24", "manifest.csv"), dtype=str)
     d = pd.DataFrame({"target_id": m["target_id"], "comp_id": m["comp_id"],
