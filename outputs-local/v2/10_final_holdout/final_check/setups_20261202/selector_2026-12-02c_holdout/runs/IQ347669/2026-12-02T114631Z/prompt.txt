@@ -1,0 +1,205 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: FactSet Research Systems Inc. (www.factset.com)
+- Core offering: Provides integrated financial data, analytics, research workflow tools and portfolio software to investment professionals, banks, asset managers and wealth firms. Delivered mainly through subscription-based desktop, web, data feed and API platforms. Also offers data management and outsourced services.
+- Primary products: financial data feeds; analytics software; portfolio analytics platforms; research workstation software; data APIs
+- Primary services: data management and integration; managed analytics and reporting; wealth advisory technology support; ESG and research content delivery
+- Customer segment: B2B: asset managers, investment banks, wealth managers, hedge funds, asset owners, corporations
+- End markets: asset management; investment banking; wealth management; hedge funds; private equity
+- Revenue model: subscription: recurring annual subscriptions to data, analytics and workstation platforms; service fees: managed services and data integration
+- Value chain position: software / platform: aggregates third-party and proprietary data into analytics platforms sold to financial institutions; service provider: data and analytics content delivery to investment firms
+- Geography served: global: Americas, Europe, Middle East, Africa and Asia Pacific
+- Product specialization: related lines: market data, analytics, portfolio software and wealth workflow tools for financial professionals
+- Distribution channels: direct sales: sales teams selling to financial institutions; online: web platforms, data feeds and APIs; partners / resellers: data marketplace and technology partners
+- Regulatory exposure: medium: data privacy, data licensing and financial benchmark/ESG data rules, some SEC oversight as public company
+- Sub-sector: financial data and analytics for investment professionals; portfolio and risk analytics; private markets data
+
+Candidates:
+
+C1: Donnelley Financial Solutions, Inc. (www.dfinsolutions.com)
+- Core offering: Provides software and tech-enabled services for regulatory filings, compliance and financial reporting, mainly to public companies, asset managers and other financial institutions. Delivers via cloud software platforms for SEC filings, deal workflows and fund compliance, plus print and filing services.
+- Primary products: regulatory filing and reporting software; virtual data room software; investment company compliance software; deal and transaction software; printed regulatory documents
+- Primary services: EDGAR filing and XBRL tagging; regulatory document composition and typesetting; translation services; document printing and distribution; compliance reporting support
+- Customer segment: B2B: public companies, asset managers, mutual funds, investment banks, law firms, private equity firms
+- End markets: financial services; asset management; capital markets; corporate legal and compliance; investment banking
+- Revenue model: subscription: recurring software platform subscriptions for compliance and data rooms; transaction or usage fees: event-driven fees for filings, deals and transactions; service fees: filing, typesetting and translation services; product sales: printed compliance and regulatory documents
+- Value chain position: software / platform: cloud software for regulatory compliance and deal workflows, sold to corporations and financial firms; service provider: takes in client content and delivers filings, typesetting, translation and print to issuers and funds
+- Geography served: global: United States primarily, plus Canada, Europe and Asia
+- Product specialization: related lines: software solutions for capital markets, investment companies and compliance, plus tech-enabled filing and print services
+- Distribution channels: direct sales: sales teams selling to corporations, asset managers, banks and law firms; online: cloud platforms accessed by clients online
+- Regulatory exposure: medium: products support SEC and other securities regulatory filings, company faces data privacy and security rules
+- Sub-sector: regulatory filing and compliance software; virtual data rooms; investment company compliance
+
+C2: Morningstar, Inc. (www.morningstar.com)
+- Core offering: Provides independent investment research, ratings, data and analytics on funds, stocks and other securities to individual investors, financial advisors, asset managers and institutions. Also manages investment portfolios for advisors and sells credit ratings and indexes. Delivered mainly through subscription software platforms and data feeds.
+- Primary products: investment research and data subscriptions; wealth and portfolio software platforms; market indexes; credit ratings data
+- Primary services: credit ratings; investment management and advisory; research and consulting; retirement plan advisory
+- Customer segment: B2B: asset managers, financial advisors, wealth managers, banks, insurers, issuers and institutional investors; B2C: individual investors subscribing to research and tools
+- End markets: asset management; wealth management; banking and capital markets; retirement plans; individual investing
+- Revenue model: subscription: licenses for research, data and software platforms; commissions or management fees: asset-based fees for managed portfolios and retirement advice; service fees: credit ratings fees paid by issuers; licensing or royalties: index and data licensing
+- Value chain position: software / platform: data and analytics platforms sold to financial firms and investors; service provider: research, credit ratings and investment management for institutions and advisors
+- Geography served: global: North America, Europe, Asia-Pacific and other international markets
+- Product specialization: related lines: research and data, indexes, credit ratings, wealth software and investment management for the financial community
+- Distribution channels: direct sales: sales teams to institutions, advisors and enterprises; online: website subscriptions for individual investors
+- Regulatory exposure: medium: registered investment advisor rules from SEC and credit rating agency oversight, European regulators, data privacy rules
+- Sub-sector: investment research, ratings and data; index and credit ratings; managed investment solutions
+
+C3: SEI Investments Company (www.seic.com)
+- Core offering: Provides wealth management technology platforms, investment processing and operations outsourcing, and investment management services. Clients include banks, trust companies, wealth advisors, asset managers and institutional investors. Delivers through cloud-based software, outsourced operations and managed portfolios.
+- Primary products: wealth management software platform; investment processing software; mutual funds and managed portfolios
+- Primary services: investment operations outsourcing; investment management; asset administration and processing; advisor consulting
+- Customer segment: B2B: banks, trust institutions, wealth managers, financial advisors, asset managers; B2C: high-net-worth individuals and families served via advisors and private banks
+- End markets: banking; wealth management; asset management; institutional investing
+- Revenue model: subscription: recurring platform and technology fees from banks and advisors; commissions or management fees: asset-based fees on managed investments and funds; service fees: outsourced processing and operations services
+- Value chain position: software / platform: operates cloud wealth and investment processing platforms used by financial institutions; service provider: outsourced operations and investment management for institutions and advisors
+- Geography served: global: United States, Canada, United Kingdom, Europe, Asia and other international markets
+- Product specialization: related lines: wealth technology platforms, investment operations outsourcing and investment management
+- Distribution channels: direct sales: sales teams selling platforms and services to banks and institutions; agents / brokers: financial advisors distributing funds and managed portfolios to clients
+- Regulatory exposure: high: investment adviser, broker-dealer and fund operations regulated by SEC, FINRA and foreign financial regulators
+- Sub-sector: wealth platform technology and operations outsourcing; investment management
+
+C4: SS&C Technologies Holdings, Inc. (www.ssctech.com)
+- Core offering: Provides software and software-enabled outsourcing services to financial services and healthcare firms. Customers include asset managers, hedge funds, private equity firms, banks, insurers and wealth managers. Delivered via cloud platforms, hosted software and fund administration and transfer agency services.
+- Primary products: portfolio management and accounting software; trading and treasury software; investor and wealth management platforms; loan and insurance software; healthcare claims software
+- Primary services: fund administration; transfer agency and investor servicing; software-enabled outsourcing; business process outsourcing; managed hosting
+- Customer segment: B2B: asset managers, hedge funds, private equity, banks, insurers, wealth managers, healthcare payers and corporations
+- End markets: asset management; alternative investments; banking; insurance; healthcare; real estate
+- Revenue model: subscription: software-as-a-service and hosted software subscriptions; service fees: fund administration and outsourcing fees, often asset-based; licensing or royalties: software licenses and maintenance
+- Value chain position: software / platform: develops and hosts financial and healthcare software sold to institutions; service provider: performs fund administration and outsourced operations for financial firms
+- Geography served: global: North America, Europe, Asia-Pacific and other international markets
+- Product specialization: related lines: financial services software, fund administration outsourcing and healthcare software sharing institutional customers
+- Distribution channels: direct sales: in-house sales teams selling to financial institutions and healthcare organizations
+- Regulatory exposure: medium: data security and privacy rules, plus SEC, FINRA and other financial regulations on transfer agency and fund administration, HIPAA for healthcare
+- Sub-sector: investment management software and fund administration outsourcing; healthcare benefit administration software
+
+C5: ZoomInfo Technologies Inc. (www.zoominfo.com)
+- Core offering: Provides a cloud-based go-to-market platform combining a database of business contacts and company data with sales and marketing intelligence, engagement and data tools. Sells subscriptions to sales, marketing and recruiting teams at businesses. Data is compiled from proprietary and third-party sources and delivered via web app, integrations and APIs.
+- Primary products: B2B contact and company database platform; sales intelligence software; marketing automation and advertising software; conversation intelligence software; data enrichment APIs
+- Primary services: none
+- Customer segment: B2B: sales, marketing, recruiting and operations teams at companies of all sizes, plus data and technology providers
+- End markets: software and technology; business services; financial services; healthcare; manufacturing
+- Revenue model: subscription: annual and multi-year subscriptions to platform access, data credits and modules
+- Value chain position: software / platform: cloud platform built on compiled business data, sold to business sales and marketing teams
+- Geography served: global: Primarily US customers, with customers in Europe, Asia-Pacific and other regions
+- Product specialization: related lines: B2B data, sales intelligence, marketing, engagement and talent products on one platform
+- Distribution channels: direct sales: inside and field sales teams selling to businesses; online: self-serve web signup for smaller customers; partners / resellers: CRM and sales tool integrations and data partners
+- Regulatory exposure: medium: data privacy rules on personal contact data, such as GDPR, CCPA and CAN-SPAM
+- Sub-sector: B2B sales intelligence and go-to-market data platform

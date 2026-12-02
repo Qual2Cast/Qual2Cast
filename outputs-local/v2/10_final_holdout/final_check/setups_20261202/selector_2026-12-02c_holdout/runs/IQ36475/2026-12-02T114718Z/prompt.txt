@@ -1,0 +1,219 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Waters Corporation (www.waters.com)
+- Core offering: Designs and manufactures liquid chromatography, mass spectrometry and thermal analysis instruments, plus consumables and software, for laboratories. Sells to pharmaceutical, biotech, food, environmental and chemical customers, and provides service plans and informatics software.
+- Primary products: liquid chromatography systems; mass spectrometers; thermal analysis and rheology instruments; chromatography columns and lab consumables; laboratory informatics software
+- Primary services: instrument service and maintenance contracts; calibration and compliance support; training
+- Customer segment: B2B: pharmaceutical, biotech, food, environmental, chemical and materials testing laboratories; B2G: government and public health laboratories, universities
+- End markets: pharmaceuticals; biotechnology; food and beverage testing; environmental testing; chemicals and materials
+- Revenue model: product sales: analytical instruments, software licenses and recurring consumables such as columns and vials; service fees: service contracts, repair, calibration and training
+- Value chain position: OEM / manufacturer: builds instruments and consumables from purchased components, sold to laboratories; software / platform: informatics and instrument control software for lab data management
+- Geography served: global: North America, Europe, Asia-Pacific including China and India, and other regions
+- Product specialization: related lines: liquid chromatography, mass spectrometry, thermal analysis, consumables and software for laboratories
+- Distribution channels: direct sales: sales and service staff selling instruments to laboratories; distributors / dealers: regional distributors in smaller markets; online: e-commerce for consumables and parts
+- Regulatory exposure: medium: customers use products in FDA, EPA and GxP regulated settings, company subject to quality and export rules
+- Sub-sector: liquid chromatography and mass spectrometry instruments; thermal analysis; lab software
+
+Candidates:
+
+C1: Ashland Inc. (www.ashland.com)
+- Core offering: Develops and manufactures cellulose-based and other specialty additives and ingredients. Sells them to pharmaceutical, personal care, coatings, construction and food customers, who use them to control texture, stability and performance in their products.
+- Primary products: pharmaceutical excipients and polymers; cellulose ethers; personal care ingredients; coatings additives; vinyl pyrrolidone-based specialty polymers
+- Primary services: none
+- Customer segment: B2B: pharmaceutical, personal care, food, coatings, construction and energy product manufacturers
+- End markets: pharmaceuticals; personal care; coatings; construction; food and nutrition
+- Revenue model: product sales: specialty additives and ingredients sold to manufacturers
+- Value chain position: OEM / manufacturer: makes specialty additives from cellulose and petrochemical raw materials, sold to formulators and manufacturers
+- Geography served: global: North America, Europe, Asia Pacific, Latin America and other regions
+- Product specialization: related lines: life sciences, personal care and household, specialty additives, and intermediates
+- Distribution channels: direct sales: direct sales to large manufacturers; distributors / dealers: chemical distributors serving smaller customers
+- Regulatory exposure: medium: chemical manufacturing under EPA and REACH rules, pharmaceutical and food ingredient quality standards such as FDA GMP
+- Sub-sector: specialty additives and ingredients; cellulose derivatives; pharma excipients
+
+C2: Azenta, Inc. (www.azenta.com)
+- Core offering: Provides sample management solutions and multiomics services to life sciences, pharma, biotech, academic and healthcare customers. Offers cold-chain storage, biorepository and logistics services, sample storage automation and consumables, plus genomic sequencing and synthesis services delivered from labs and facilities.
+- Primary products: automated sample storage systems; cryogenic and cold-chain consumables; sample tubes and labware; laboratory informatics software
+- Primary services: biological sample storage and biorepository; sample logistics and transport; genomic sequencing services; gene synthesis; sample processing and analysis
+- Customer segment: B2B: pharmaceutical and biotech companies, clinical labs, contract research organizations, hospitals; B2B: academic and private research institutions; B2G: government research institutes
+- End markets: pharmaceuticals; biotechnology; academic research; clinical diagnostics; cell and gene therapy
+- Revenue model: service fees: sample storage, logistics, sequencing and gene synthesis services; product sales: automated storage systems, consumables and labware; subscription: software and recurring storage agreements
+- Value chain position: service provider: takes in customer samples and delivers storage, logistics and genomic testing for life science customers; OEM / manufacturer: builds automated storage systems and consumables sold to labs and biobanks; asset operator: runs cold-chain storage facilities and genomics laboratories
+- Geography served: global: North America, Europe and Asia-Pacific, including China, with facilities in the US, UK, Germany and elsewhere
+- Product specialization: related lines: sample management solutions and multiomics services for life science customers
+- Distribution channels: direct sales: sales teams to pharma, biotech, academic and clinical customers; online: web ordering for genomic services and consumables; distributors / dealers: regional distributors for consumables and instruments
+- Regulatory exposure: medium: Handling of biological samples and patient data: GMP/GLP and quality standards, CLIA/CAP, HIPAA and GDPR, transport rules
+- Sub-sector: biorepository sample storage; genomics lab services; cryogenic storage equipment
+
+C3: Bio-Rad Laboratories, Inc. (www.bio-rad.com)
+- Core offering: Develops, manufactures and sells research tools and reagents for life science labs, plus diagnostic test systems and quality controls for clinical labs. Customers include research institutions, biopharma companies, hospitals and clinical and blood-testing laboratories.
+- Primary products: clinical diagnostic test kits and instruments; quality control materials; digital PCR systems; chromatography and electrophoresis reagents and equipment; antibodies and cell analysis instruments
+- Primary services: instrument service and maintenance; external quality assurance programs
+- Customer segment: B2B: clinical and hospital laboratories, biopharma companies, universities, research institutes, blood banks, food safety labs; B2G: government-funded research institutions and public health laboratories
+- End markets: clinical diagnostics; life science research; biopharmaceutical production; food safety; blood screening
+- Revenue model: product sales: instruments, reagents, consumables and test kits; service fees: instrument maintenance, service contracts and quality assurance programs
+- Value chain position: OEM / manufacturer: makes instruments, reagents and diagnostic assays sold to laboratories and biopharma firms; brand owner: markets its own branded life science and diagnostics product lines
+- Geography served: global: Americas, Europe, Asia-Pacific and other regions with direct operations in many countries
+- Product specialization: related lines: life science research tools and clinical diagnostics sharing lab customers and technologies
+- Distribution channels: direct sales: sales and service staff selling to labs, hospitals and biopharma firms; distributors / dealers: third-party distributors in smaller markets; online: web catalog ordering of reagents and consumables
+- Regulatory exposure: high: diagnostic devices need FDA clearance and CE/IVDR approval, also subject to ISO quality and export rules
+- Sub-sector: clinical diagnostics and life science research instruments and reagents; digital PCR; bioprocess chromatography
+
+C4: Mirion Technologies, Inc. (www.mirion.com)
+- Core offering: Designs and manufactures radiation detection, measurement, monitoring and analysis instruments, plus dosimetry services and radiation therapy quality assurance products. Sells to nuclear power plants, defense agencies, medical providers, laboratories and industrial customers worldwide.
+- Primary products: radiation detectors and monitors; personal dosimeters; nuclear reactor instrumentation; radiation therapy quality assurance systems; radiological identification and survey instruments
+- Primary services: dosimetry services; calibration, maintenance and repair; software and monitoring support
+- Customer segment: B2B: nuclear power operators, hospitals and cancer centers, laboratories, industrial and research firms; B2G: defense, homeland security and emergency response agencies, government nuclear facilities
+- End markets: nuclear power; defense and security; medical radiation therapy and diagnostics; industrial and laboratory; research
+- Revenue model: product sales: detection, monitoring and dosimetry instruments and systems; service fees: dosimetry subscriptions, calibration, repair and maintenance; project or contract: nuclear plant instrumentation and systems projects
+- Value chain position: OEM / manufacturer: builds detectors and instruments from purchased components, sold to utilities, hospitals, governments and industry; service provider: provides dosimetry and calibration services to radiation workers and facilities
+- Geography served: global: North America, Europe, Asia-Pacific and other regions
+- Product specialization: related lines: nuclear and safety, medical, and laboratory radiation measurement lines sharing technology and customers
+- Distribution channels: direct sales: sales teams serving utilities, hospitals, and governments; distributors / dealers: regional distributors and representatives
+- Regulatory exposure: medium: products support nuclear and radiation safety compliance, subject to NRC, export controls and medical device rules
+- Sub-sector: nuclear radiation detection and measurement; radiotherapy QA and dosimetry
+
+C5: Revvity, Inc. (www.revvity.com)
+- Core offering: Develops and manufactures diagnostic tests, instruments, reagents and software for life science research, drug discovery and clinical diagnostics. Sells to pharmaceutical and biotech companies, academic labs, hospitals and diagnostic labs. Also provides related services such as service contracts and testing.
+- Primary products: diagnostic assays and reagents; imaging and detection instruments; newborn and reproductive health screening tests; immunodiagnostic kits; lab software and informatics
+- Primary services: instrument maintenance and service contracts; clinical testing services; laboratory informatics and analytics; custom assay development
+- Customer segment: B2B: pharmaceutical and biotech companies, academic and research labs, diagnostic laboratories, hospitals; B2G: public health agencies and government-funded newborn screening programs
+- End markets: life science research; drug discovery; clinical diagnostics; newborn and reproductive health; biopharma
+- Revenue model: product sales: instruments, consumable reagents, assay kits; service fees: instrument service contracts, testing and lab services; subscription: software and informatics platform subscriptions
+- Value chain position: OEM / manufacturer: makes instruments, reagents and diagnostic kits, sold to labs, researchers and healthcare providers; software / platform: analytics and informatics software for research and diagnostic labs; service provider: clinical testing and instrument servicing for labs and clinics
+- Geography served: global: Americas, Europe, Asia-Pacific including China, and other regions
+- Product specialization: related lines: diagnostics and life science research tools: assays, reagents, instruments and software
+- Distribution channels: direct sales: sales force selling to pharma, biotech, academic and clinical labs; distributors / dealers: regional distributors in markets without direct presence; online: e-commerce ordering of reagents and consumables
+- Regulatory exposure: high: in vitro diagnostics need FDA clearance, CE marking and similar approvals, clinical labs under CLIA
+- Sub-sector: life science research instruments and reagents; diagnostic testing kits; preclinical CRO services
+
+C6: Veralto Corporation (www.veralto.com)
+- Core offering: Provides water quality instrumentation, analytics and treatment solutions (Hach, Trojan Technologies, McCrometer, ChemTreat) and product identification equipment such as coding, marking, packaging and labeling systems (Videojet, Linx, Esko, X-Rite, Pantone). Sells to utilities, industrial plants, and consumer goods, food, beverage and pharmaceutical manufacturers, made in own factories with consumables and service.
+- Primary products: water testing instruments and reagents; UV disinfection systems; flow meters; industrial water treatment chemicals; industrial inkjet and laser coders and printers
+- Primary services: equipment servicing and maintenance; water treatment programs and monitoring; software support; calibration and color management services
+- Customer segment: B2B: industrial plants, food, beverage, pharma and consumer goods manufacturers, brand owners; B2G: municipal water and wastewater utilities and agencies
+- End markets: municipal water and wastewater; industrial water; food and beverage; pharmaceuticals; consumer packaged goods
+- Revenue model: product sales: instruments, UV systems, meters, coders and printers, plus recurring consumables like reagents, inks and chemicals; service fees: installation, maintenance, calibration and service contracts; subscription: software and cloud analytics subscriptions
+- Value chain position: OEM / manufacturer: builds instruments, treatment systems and coding equipment from purchased components, sold to utilities and manufacturers; service provider: water treatment programs and equipment servicing for industrial and municipal customers; software / platform: packaging workflow and color management software sold to brand owners and printers
+- Geography served: global: North America, Europe, Asia Pacific, Latin America, Middle East and Africa
+- Product specialization: related lines: water analytics and treatment, and product identification, sharing instrumentation, consumables and recurring-revenue models
+- Distribution channels: direct sales: sales teams serving utilities, large industrial and manufacturing accounts; distributors / dealers: channel partners and distributors for instruments and coding equipment; online: e-commerce for consumables and reagents
+- Regulatory exposure: medium: water quality and drinking water standards, EPA and NSF certifications, food and pharma labeling and traceability rules
+- Sub-sector: water analytics and treatment instruments; product identification, marking and traceability

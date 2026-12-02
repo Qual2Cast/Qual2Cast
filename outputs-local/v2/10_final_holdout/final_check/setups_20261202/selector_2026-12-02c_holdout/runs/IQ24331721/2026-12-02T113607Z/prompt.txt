@@ -1,0 +1,191 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: InfuSystem Holdings, Inc. (www.infusystem.com)
+- Core offering: Provides infusion pumps and related services to oncology practices, hospitals and other providers in the US and Canada. Rents, sells, services and repairs pumps for chemotherapy, pain management and other therapies. Also offers biomedical repair and pump recycling services.
+- Primary products: ambulatory infusion pumps; pain management pumps; used and refurbished pumps; pump accessories and disposables
+- Primary services: infusion pump rental and management; biomedical maintenance and repair; pump recycling and remarketing; home infusion pump services
+- Customer segment: B2B: oncology clinics, hospitals, home infusion providers, surgery centers, pain management practices and pump manufacturers
+- End markets: oncology; pain management; home infusion; healthcare
+- Revenue model: rental or leasing: rental of infusion pumps to clinics, billed to providers and payors; product sales: sales of new and used pumps and accessories; service fees: biomedical repair, maintenance and pump management; healthcare reimbursement: reimbursement from insurance payors for pump rentals
+- Value chain position: service provider: buys pumps from manufacturers, rents and services them for healthcare providers; asset operator: owns fleet of rental infusion pumps deployed to clinics; distributor: resells new and refurbished pumps and supplies to providers
+- Geography served: North America: United States and Canada
+- Product specialization: related lines: pump rentals, pump sales, biomedical repair and recycling, all centered on infusion pumps
+- Distribution channels: direct sales: sales team selling to oncology practices, hospitals and home infusion providers; own locations: regional service centers in the US and Canada shipping pumps to customers
+- Regulatory exposure: medium: FDA medical device rules, payor reimbursement requirements and healthcare compliance laws such as anti-kickback
+- Sub-sector: infusion pump rental and sales; biomedical equipment repair services; durable medical equipment
+
+Candidates:
+
+C1: Accendra Health, Inc. (www.accendrahealth.com)
+- Core offering: Provides home respiratory and sleep therapy equipment, durable medical equipment and chronic-condition medical supplies delivered directly to patients at home. Serves patients, referring clinicians and payers through branches, clinicians and delivery networks.
+- Primary products: home oxygen and respiratory equipment; sleep apnea devices (CPAP); durable medical equipment; diabetes, ostomy, urology and wound care supplies
+- Primary services: home respiratory therapy; sleep therapy management; patient delivery and setup; insurance billing and resupply; patient education
+- Customer segment: B2C: patients receiving care at home, often paid via insurance; B2B: commercial insurers and managed care payers, referring physicians and health systems; B2G: Medicare and Medicaid beneficiaries as government payers
+- End markets: home healthcare; respiratory care; sleep medicine; diabetes and chronic disease management
+- Revenue model: healthcare reimbursement: payments from Medicare, Medicaid and private insurers for home equipment and supplies; rental or leasing: monthly rental of oxygen concentrators, ventilators and other equipment; product sales: recurring supplies such as diabetes, ostomy and urological products
+- Value chain position: service provider: home medical equipment provider delivering therapy and supplies to patients; distributor: buys medical supplies from manufacturers and ships directly to patients
+- Geography served: US national: Patients across the United States via branch and delivery network
+- Product specialization: related lines: home respiratory and durable equipment plus direct-to-patient chronic care medical supplies
+- Distribution channels: direct sales: referral-based direct delivery to patients' homes and mail shipment; own locations: branch locations serving local patients
+- Regulatory exposure: high: Medicare/Medicaid reimbursement rules, CMS competitive bidding, FDA device rules, state licensing, HIPAA
+- Sub-sector: home-based care medical equipment and supplies; diabetes and sleep therapy
+
+C2: American Shared Hospital Services (ashs.com)
+- Core offering: Leases Gamma Knife and proton therapy radiosurgery systems to hospitals and cancer centers under long-term contracts. It also develops and finances equipment placements, and holds an interest in a Gamma Knife and other cancer treatment centers.
+- Primary products: none
+- Primary services: leasing of radiosurgery equipment; equipment financing and placement; treatment center management
+- Customer segment: B2B: hospitals, medical centers and cancer treatment centers
+- End markets: healthcare; oncology; neurosurgery
+- Revenue model: rental or leasing: per-procedure or fixed lease fees from hospitals for Gamma Knife and similar systems; service fees: management and support of treatment centers
+- Value chain position: asset operator: buys radiosurgery systems from manufacturers and leases them to hospitals
+- Geography served: global: United States hospitals plus international sites in South America, Turkey and Asia
+- Product specialization: niche specialist: leasing of radiosurgery and radiation therapy equipment
+- Distribution channels: direct sales: direct contracts with hospitals and cancer centers
+- Regulatory exposure: medium: healthcare equipment and radiation devices subject to FDA, NRC and state rules, hospital reimbursement rules
+- Sub-sector: radiosurgery and radiation therapy equipment financing for hospitals
+
+C3: ICU Medical, Inc. (www.icumed.com)
+- Core offering: Develops, manufactures and sells infusion systems for hospitals and other care settings: IV infusion pumps and software, IV solutions, and vascular access and consumable devices. Sells mainly to hospitals, health systems and pharmacies, and makes products in its own plants.
+- Primary products: infusion pumps; IV solutions; IV administration sets and connectors; vascular access devices; pharmacy compounding systems
+- Primary services: infusion pump software and connectivity; pump maintenance and support
+- Customer segment: B2B: hospitals, health systems, alternate care sites, pharmacies, group purchasing organizations; B2G: government and military healthcare facilities
+- End markets: hospitals and acute care; home and alternate-site infusion; pharmacy compounding
+- Revenue model: product sales: IV solutions, administration sets and consumable devices bought repeatedly, infusion pumps and hardware; service fees: software, support and maintenance for infusion systems
+- Value chain position: OEM / manufacturer: makes pumps, IV sets and IV solutions from purchased materials, sold to hospitals and health systems
+- Geography served: global: United States as largest market, plus Europe, Latin America, Asia Pacific and Middle East
+- Product specialization: related lines: infusion pumps and software, consumables, IV solutions and vascular access sold to the same hospital customers
+- Distribution channels: direct sales: sales force selling to hospitals, health systems and group purchasing contracts; distributors / dealers: medical distributors and international distributors
+- Regulatory exposure: high: medical devices and IV drugs needing FDA clearance or approval, EU MDR and other national regulators
+- Sub-sector: IV infusion pumps and consumables; IV solutions; critical care devices
+
+C4: The Gorman-Rupp Company (www.gormanrupp.com)
+- Core offering: Designs and manufactures pumps and pump systems for moving water, wastewater and other fluids. Sells to municipal, industrial, construction, fire protection, agriculture and OEM customers, mainly through distributors.
+- Primary products: centrifugal pumps; self-priming pumps; submersible pumps; booster and lift stations; fire protection pump systems
+- Primary services: none
+- Customer segment: B2B: industrial companies, contractors, OEMs, distributors, utilities; B2G: municipalities for water and wastewater systems
+- End markets: water and wastewater; construction; fire protection; industrial; agriculture; petroleum
+- Revenue model: product sales: pumps, pump systems and replacement parts
+- Value chain position: OEM / manufacturer: manufactures pumps from castings and components, sold to distributors, contractors and municipalities
+- Geography served: global: United States, Canada, Europe, Africa, Middle East and other international markets
+- Product specialization: related lines: various pump types and pump systems for water, wastewater, fire and industrial uses
+- Distribution channels: distributors / dealers: independent pump distributors and dealers; direct sales: OEMs, municipalities and large project customers
+- Regulatory exposure: medium: product standards such as NSF/ANSI 61 drinking water, UL/FM fire pump approvals, environmental and trade rules
+- Sub-sector: industrial and municipal pumps and pump systems; fire suppression pumps; liquid transfer pumps

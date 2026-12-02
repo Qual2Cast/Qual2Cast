@@ -1,0 +1,191 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Verano Holdings Corp. (verano.com)
+- Core offering: Verano is a vertically integrated US cannabis operator. It cultivates and manufactures cannabis flower, edibles, vapes and other products, and sells them through its own retail dispensaries to consumers and wholesale to other licensed retailers.
+- Primary products: cannabis flower; vaporizer cartridges; edibles; concentrates; topicals
+- Primary services: none
+- Customer segment: B2C: adult-use and medical cannabis patients and consumers buying at dispensaries; B2B: licensed third-party cannabis dispensaries buying wholesale
+- End markets: adult-use cannabis; medical cannabis; consumer wellness
+- Revenue model: product sales: retail dispensary sales to consumers and wholesale sales of cannabis products to licensed retailers
+- Value chain position: OEM / manufacturer: cultivates and processes cannabis into branded consumer products sold wholesale; retailer: operates company-branded dispensaries selling to consumers; brand owner: owns cannabis product brands sold through own and third-party stores
+- Geography served: US national: State-licensed operations in many states, e.g., Florida, Illinois, New Jersey, Pennsylvania, Ohio, Arizona, Maryland, Massachusetts, Nevada
+- Product specialization: related lines: cannabis cultivation, product manufacturing and retail dispensaries
+- Distribution channels: own locations: company-owned retail dispensaries; distributors / dealers: wholesale to licensed third-party dispensaries
+- Regulatory exposure: high: state cannabis licensing, federal cannabis scheduling, state regulators, banking and tax restrictions
+- Sub-sector: vertically integrated cannabis cultivation, branded products and dispensaries
+
+Candidates:
+
+C1: Cresco Labs Inc. (www.crescolabs.com)
+- Core offering: Cresco Labs is a vertically integrated multistate cannabis operator. It cultivates and manufactures cannabis products and sells them wholesale to third-party dispensaries and directly to consumers through its own dispensaries.
+- Primary products: cannabis flower; vape cartridges; edibles; concentrates; pre-rolls
+- Primary services: none
+- Customer segment: B2C: adult-use and medical cannabis consumers and patients buying at its dispensaries; B2B: licensed third-party cannabis dispensaries buying wholesale
+- End markets: adult-use cannabis; medical cannabis
+- Revenue model: product sales: cannabis products sold wholesale to dispensaries and retail to consumers
+- Value chain position: OEM / manufacturer: grows and processes cannabis into branded products, sold to dispensaries; brand owner: owns branded cannabis product lines sold to retailers and consumers; retailer: operates Sunnyside dispensaries selling directly to consumers
+- Geography served: US regional: State-licensed markets such as Illinois, Pennsylvania, Ohio, New York, Massachusetts, Florida, Michigan, Arizona and others
+- Product specialization: related lines: cannabis cultivation, branded product manufacturing, wholesale and retail dispensaries
+- Distribution channels: own locations: company-owned Sunnyside retail dispensaries; distributors / dealers: wholesale to third-party licensed dispensaries
+- Regulatory exposure: high: state cannabis licensing and regulation, cannabis remains federally illegal in the US, with banking and tax constraints
+- Sub-sector: multi-state cannabis brands; cannabis dispensary retail; cultivation and manufacturing
+
+C2: Curaleaf Holdings, Inc. (www.curaleaf.com)
+- Core offering: Vertically integrated cannabis operator that cultivates, processes and sells cannabis products. It sells to consumers and patients through its own dispensaries and to other retailers on a wholesale basis, in the US and Europe.
+- Primary products: cannabis flower; vape cartridges; edibles; concentrates; topicals
+- Primary services: retail dispensary operations; cannabis delivery
+- Customer segment: B2C: adult-use recreational consumers and medical cannabis patients; B2B: wholesale to third-party licensed dispensaries
+- End markets: recreational cannabis; medical cannabis; wellness
+- Revenue model: product sales: cannabis products sold at retail dispensaries and wholesale to licensed retailers
+- Value chain position: OEM / manufacturer: cultivates and processes cannabis into branded products, sold to retailers and consumers; retailer: operates licensed dispensaries selling to consumers and patients; brand owner: owns cannabis product brands sold in own and third-party stores
+- Geography served: global: Many US states with licensed operations, plus Europe (Germany, UK, Poland, Switzerland)
+- Product specialization: related lines: cultivation, product manufacturing, wholesale and retail dispensaries of cannabis
+- Distribution channels: own locations: company-owned licensed dispensaries; distributors / dealers: wholesale to third-party licensed dispensaries; online: online ordering with pickup and delivery
+- Regulatory exposure: high: state cannabis licensing and regulation, federal illegality in US, European medical cannabis rules
+- Sub-sector: vertically integrated cannabis cultivation, manufacturing and dispensary retail
+
+C3: MariMed Inc. (www.marimedinc.com)
+- Core offering: Multi-state cannabis operator that cultivates, processes and sells cannabis products. It sells branded products wholesale to dispensaries and retail through its own dispensaries, and it also develops and leases cultivation and processing facilities to licensed operators.
+- Primary products: cannabis flower; edibles; vape and concentrate products; infused topicals
+- Primary services: cannabis retail dispensary operation; facility development and management for licensed operators
+- Customer segment: B2C: adult-use and medical cannabis consumers and patients at company dispensaries; B2B: third-party licensed dispensaries buying wholesale, licensed operators leasing facilities
+- End markets: legal cannabis (adult-use and medical)
+- Revenue model: product sales: cannabis products sold at retail and wholesale to dispensaries; rental or leasing: rent from licensed operators leasing cultivation and processing facilities; service fees: management and real estate development fees from licensed operators
+- Value chain position: OEM / manufacturer: grows and processes cannabis into branded products sold to dispensaries; retailer: operates dispensaries selling directly to consumers and patients; asset operator: owns and leases cultivation and processing real estate to licensed operators
+- Geography served: US regional: Illinois, Maryland, Massachusetts, Delaware, Nevada, Ohio and other state markets
+- Product specialization: related lines: cannabis cultivation, branded products, retail dispensaries and facility leasing
+- Distribution channels: own locations: company-owned cannabis dispensaries; distributors / dealers: wholesale to third-party licensed dispensaries; direct sales: licensing and leasing to licensed operators
+- Regulatory exposure: high: state cannabis licenses required, federal illegality under the Controlled Substances Act, state cannabis regulators
+- Sub-sector: multi-state cannabis operator; branded cannabis edibles; cannabis dispensaries
+
+C4: Trulieve Cannabis Corp. (www.trulieve.com)
+- Core offering: Cultivates, processes and sells medical and adult-use cannabis products. Sells to patients and consumers through its own retail dispensaries and to other licensed retailers wholesale, with products grown and made in-house.
+- Primary products: cannabis flower; vape cartridges; edibles; concentrates; topicals
+- Primary services: none
+- Customer segment: B2C: medical cannabis patients and adult-use consumers; B2B: licensed third-party dispensaries buying wholesale
+- End markets: medical cannabis; adult-use recreational cannabis
+- Revenue model: product sales: retail sales of cannabis products in own dispensaries; product sales: wholesale sales to licensed dispensaries
+- Value chain position: OEM / manufacturer: grows and processes cannabis into finished products, sold to consumers and licensed retailers; retailer: operates branded dispensaries selling to patients and consumers; brand owner: owns multiple cannabis product brands
+- Geography served: US regional: Licensed states including Florida, Pennsylvania, Arizona, Georgia, Ohio, Maryland, Massachusetts, West Virginia and others
+- Product specialization: related lines: cultivation, product manufacturing and retail of cannabis
+- Distribution channels: own locations: company-owned retail dispensaries; distributors / dealers: wholesale to third-party licensed dispensaries; online: online ordering and delivery in some states
+- Regulatory exposure: high: state cannabis licensing and regulation, federally illegal in the US, with DEA scheduling and banking restrictions
+- Sub-sector: vertically integrated medical and recreational cannabis cultivation and dispensaries

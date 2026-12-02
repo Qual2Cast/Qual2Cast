@@ -1,0 +1,191 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Graham Holdings Company (www.ghco.com)
+- Core offering: Diversified holding company operating education (Kaplan), television broadcasting, manufacturing, healthcare, automotive dealerships and other businesses. It sells educational services to students and institutions, advertising on local TV stations, manufactured products to businesses, and vehicles and home health services to consumers.
+- Primary products: lifting and rigging products; custom-fabricated wood and flooring products; automotive vehicles; advertising airtime; restaurant and entertainment offerings
+- Primary services: higher education and professional training; test preparation; local television broadcasting; home health and hospice care; automotive retail and repair
+- Customer segment: B2C: students, patients and vehicle buyers; B2B: advertisers, universities and employers, industrial and construction customers; B2G: government education and training contracts
+- End markets: education; broadcast media and advertising; healthcare; manufacturing; automotive retail
+- Revenue model: service fees: tuition and training fees, home health and hospice services; advertising: local TV advertising and retransmission fees; product sales: manufactured goods and vehicles
+- Value chain position: service provider: education, healthcare and broadcasting services to students, patients and advertisers; OEM / manufacturer: makes rigging, flooring and wood products for industrial customers; retailer: sells and services vehicles through dealerships to consumers
+- Geography served: global: Mainly US, with Kaplan education operations in the UK, Singapore, Australia and other international markets
+- Product specialization: diversified: education, television broadcasting, manufacturing, healthcare, automotive dealerships, restaurants and other businesses
+- Distribution channels: direct sales: enrollment, advertising sales and industrial sales teams; online: online courses and degree programs; own locations: campuses, TV stations, car dealerships and restaurants
+- Regulatory exposure: high: FCC broadcast licenses, education accreditation and financial aid rules, Medicare hospice and home health regulation
+- Sub-sector: diversified holding company; education services; television broadcasting
+
+Candidates:
+
+C1: American Public Education, Inc. (www.apei.com)
+- Core offering: Operates for-profit postsecondary education institutions that deliver online and campus-based degree and certificate programs. Serves military service members, veterans, public safety professionals, nursing and healthcare students, and other adult learners. Revenue comes mainly from tuition paid by students, government tuition assistance and federal student aid.
+- Primary products: none
+- Primary services: online degree programs; certificate programs; nursing and healthcare education; career and technical training
+- Customer segment: B2C: adult students, military service members, veterans, nurses and healthcare students; B2G: military tuition assistance and federal student aid funding; B2B: employer and partner tuition arrangements
+- End markets: higher education; military and veteran education; healthcare and nursing education; public safety education
+- Revenue model: service fees: tuition and fees paid by students, funded by federal aid, military tuition assistance or self-pay
+- Value chain position: service provider: operates accredited universities and nursing schools, serving students
+- Geography served: US national: Online students across the US and military personnel worldwide, campuses in several states
+- Product specialization: related lines: military-focused online university, nursing and health sciences schools, and career education
+- Distribution channels: online: online enrollment and course delivery platform; own locations: Rasmussen and Hondros physical campuses and training sites; direct sales: enrollment advisors and military/employer partnerships
+- Regulatory exposure: high: Title IV federal student aid, Department of Education, accreditors, state authorization, and DoD tuition assistance rules
+- Sub-sector: online higher education for military; nursing education
+
+C2: Strategic Education, Inc. (www.strategiceducation.com)
+- Core offering: Provides higher education through Strayer University and Capella University in the US, offering online and campus-based degree programs to working adults. Also runs Australia/New Zealand operations (Torrens University) and employer-affiliated education and skills programs.
+- Primary products: none
+- Primary services: online and on-campus degree programs; non-degree certificate and professional programs; employer-sponsored education and workforce programs; self-paced college-credit courses
+- Customer segment: B2C: working adult students paying tuition, often with federal student aid; B2B: employers sponsoring tuition and workforce education for employees; B2G: government-funded student aid and military tuition benefits
+- End markets: higher education; adult and professional education; workforce development; business, technology and healthcare education
+- Revenue model: service fees: tuition and fees for degree and non-degree programs; subscription: subscription access to self-paced courses
+- Value chain position: service provider: operates universities delivering instruction to students and employer partners
+- Geography served: global: United States, Australia and New Zealand, with online students elsewhere
+- Product specialization: related lines: US higher education, Australia/New Zealand higher education, and employer-affiliated education programs
+- Distribution channels: online: online degree and course delivery; own locations: Strayer and Torrens campuses; direct sales: employer partnerships for tuition-sponsored programs
+- Regulatory exposure: high: Title IV federal student aid, Department of Education rules, accreditors, state authorization, Australian TEQSA
+- Sub-sector: online higher education for working adults; employer tuition programs; coding bootcamps
+
+C3: Universal Technical Institute, Inc. (www.uti.edu)
+- Core offering: Operates campus-based postsecondary schools that provide technical training for students seeking careers as automotive, diesel, collision repair, motorcycle and marine technicians, plus skilled trades such as welding, HVAC and CNC machining. Also offers manufacturer-specific advanced training. Delivers instruction in hands-on labs and classrooms, and works with employers on placement.
+- Primary products: none
+- Primary services: technician training programs; manufacturer-specific advanced training; skilled trades programs (welding, HVAC, CNC machining, electrical); career placement assistance
+- Customer segment: B2C: Students, mostly recent high school graduates and career changers, paying tuition often via financial aid; B2B: Manufacturers and employers sponsoring specialized training and recruiting graduates
+- End markets: education and vocational training; automotive repair; transportation and diesel; skilled trades; marine and motorcycle service
+- Revenue model: service fees: student tuition and fees for training programs, funded by federal aid, loans and private payment; other: manufacturer-paid training programs and ancillary fees such as books and tools
+- Value chain position: service provider: Provides technical education to students, supplying trained technicians to employers and manufacturers; asset operator: Owns and leases campuses with training labs and equipment
+- Geography served: US national: Campuses in several states such as Arizona, Texas, California, Illinois, Florida and North Carolina, students from across the country
+- Product specialization: related lines: Transportation technician, skilled trades and manufacturer-specific training programs sharing students and employers
+- Distribution channels: own locations: Company-operated campuses delivering hands-on instruction; online: Website enrollment and inquiry lead generation, with some hybrid coursework; direct sales: Admissions representatives and high school outreach recruiting students
+- Regulatory exposure: high: Title IV federal student aid eligibility under Department of Education, accreditation (ACCSC), state licensing, and GI Bill rules
+- Sub-sector: postsecondary transportation and skilled trades vocational schools
+
+C4: Urban One, Inc. (www.urban1.com)
+- Core offering: Urban One is a media company targeting Black Americans and urban audiences. It operates radio stations, the TV One and CLEO TV cable networks, and digital media properties, earning money mainly from advertising and distribution fees.
+- Primary products: radio programming; cable television networks; digital content; podcasts
+- Primary services: radio broadcasting; advertising sales; digital marketing; event production
+- Customer segment: B2B: advertisers and agencies, cable and satellite distributors; B2C: radio listeners, TV viewers and digital audiences
+- End markets: advertising; broadcast media; cable television; digital media
+- Revenue model: transaction or usage fees: carriage fees from cable and satellite operators; other: advertising spots and sponsorships on radio, TV and digital
+- Value chain position: asset operator: owns and operates radio stations, TV networks and digital properties, selling airtime to advertisers; service provider: produces and licenses content for audiences and distributors
+- Geography served: US national: Radio in major urban US markets, TV One distributed nationally
+- Product specialization: related lines: radio, cable TV and digital media, all aimed at Black audiences
+- Distribution channels: own locations: owned radio stations broadcasting in urban markets; partners / resellers: cable and satellite operators carrying TV One and CLEO TV; online: streaming, websites, apps and podcasts
+- Regulatory exposure: high: FCC licensing and rules for radio broadcasting
+- Sub-sector: urban radio broadcasting; Black-targeted cable TV; digital media

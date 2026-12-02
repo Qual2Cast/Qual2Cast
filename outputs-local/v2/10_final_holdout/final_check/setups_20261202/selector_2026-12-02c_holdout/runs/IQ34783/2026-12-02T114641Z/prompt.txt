@@ -1,0 +1,261 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: STERIS plc (www.steris.com)
+- Core offering: Provides infection prevention, sterile processing and surgical products and services to hospitals, surgical centers, pharmaceutical and medical device manufacturers. Makes capital equipment, consumables and sterilization systems, and delivers contract sterilization and reprocessing services.
+- Primary products: sterilizers and washers; surgical tables, lights and equipment management systems; endoscopy accessories and consumables; infection prevention consumables and detergents; dental products
+- Primary services: equipment maintenance and repair; contract sterilization (gamma, e-beam, EO); instrument reprocessing and repair; lab testing services
+- Customer segment: B2B: hospitals, surgical centers, dental practices, pharmaceutical and medical device manufacturers, research labs; B2G: government-run hospitals and military/public health facilities
+- End markets: healthcare; life sciences; pharmaceutical manufacturing; medical device manufacturing; dental
+- Revenue model: product sales: capital equipment and recurring consumables sold to healthcare and life sciences customers; service fees: maintenance, repair, reprocessing and per-load contract sterilization; project or contract: equipment installation and facility build-out projects
+- Value chain position: OEM / manufacturer: manufactures sterilizers, surgical equipment and consumables from purchased components, sold to hospitals and manufacturers; service provider: operates contract sterilization facilities and field service for medical device makers and healthcare providers
+- Geography served: global: North America, Europe, Asia-Pacific and other regions, with large US presence
+- Product specialization: related lines: healthcare, life sciences, dental and contract sterilization lines sharing infection prevention focus and customers
+- Distribution channels: direct sales: sales and service teams selling to hospitals and manufacturers; distributors / dealers: dental and consumables distributors; own locations: contract sterilization and reprocessing facilities
+- Regulatory exposure: high: medical devices and sterilants requiring FDA clearance and EPA registration, sterilization facilities under EPA, OSHA and ISO rules
+- Sub-sector: infection prevention products and services; sterile processing equipment; operating room equipment
+
+Candidates:
+
+C1: Bio-Rad Laboratories, Inc. (www.bio-rad.com)
+- Core offering: Develops, manufactures and sells research tools and reagents for life science labs, plus diagnostic test systems and quality controls for clinical labs. Customers include research institutions, biopharma companies, hospitals and clinical and blood-testing laboratories.
+- Primary products: clinical diagnostic test kits and instruments; quality control materials; digital PCR systems; chromatography and electrophoresis reagents and equipment; antibodies and cell analysis instruments
+- Primary services: instrument service and maintenance; external quality assurance programs
+- Customer segment: B2B: clinical and hospital laboratories, biopharma companies, universities, research institutes, blood banks, food safety labs; B2G: government-funded research institutions and public health laboratories
+- End markets: clinical diagnostics; life science research; biopharmaceutical production; food safety; blood screening
+- Revenue model: product sales: instruments, reagents, consumables and test kits; service fees: instrument maintenance, service contracts and quality assurance programs
+- Value chain position: OEM / manufacturer: makes instruments, reagents and diagnostic assays sold to laboratories and biopharma firms; brand owner: markets its own branded life science and diagnostics product lines
+- Geography served: global: Americas, Europe, Asia-Pacific and other regions with direct operations in many countries
+- Product specialization: related lines: life science research tools and clinical diagnostics sharing lab customers and technologies
+- Distribution channels: direct sales: sales and service staff selling to labs, hospitals and biopharma firms; distributors / dealers: third-party distributors in smaller markets; online: web catalog ordering of reagents and consumables
+- Regulatory exposure: high: diagnostic devices need FDA clearance and CE/IVDR approval, also subject to ISO quality and export rules
+- Sub-sector: clinical diagnostics and life science research instruments and reagents; digital PCR; bioprocess chromatography
+
+C2: Envista Holdings Corporation (envistaco.com)
+- Core offering: Designs, manufactures and sells dental products, including implants, orthodontic braces and clear aligners, digital imaging equipment, and dental treatment equipment and consumables. Sells mainly to dentists, dental practices and distributors worldwide.
+- Primary products: dental implants and prosthetics; orthodontic brackets and clear aligners; dental imaging systems and scanners; dental handpieces and treatment units; restorative and endodontic consumables
+- Primary services: none
+- Customer segment: B2B: dentists, orthodontists, dental practices, dental labs, dental service organizations and dental distributors
+- End markets: dental care; orthodontics; dental implantology
+- Revenue model: product sales: dental equipment, implants, orthodontic products and consumables sold to dental professionals and distributors
+- Value chain position: OEM / manufacturer: manufactures dental implants, orthodontic products, equipment and consumables from purchased materials, sold to dental professionals and distributors; brand owner: markets branded dental products under its own portfolio of brands
+- Geography served: global: North America, Europe, Asia-Pacific, Latin America and other international markets
+- Product specialization: related lines: specialty products (implants, orthodontics) and equipment and consumables (imaging, treatment units, restorative), all for dental professionals
+- Distribution channels: distributors / dealers: dental distributors and dealers worldwide; direct sales: sales to dental practices, orthodontists and dental groups
+- Regulatory exposure: high: dental devices requiring FDA clearance and EU MDR and other approvals, quality system rules
+- Sub-sector: dental implants and orthodontics; dental equipment and consumables
+
+C3: ICU Medical, Inc. (www.icumed.com)
+- Core offering: Develops, manufactures and sells infusion systems for hospitals and other care settings: IV infusion pumps and software, IV solutions, and vascular access and consumable devices. Sells mainly to hospitals, health systems and pharmacies, and makes products in its own plants.
+- Primary products: infusion pumps; IV solutions; IV administration sets and connectors; vascular access devices; pharmacy compounding systems
+- Primary services: infusion pump software and connectivity; pump maintenance and support
+- Customer segment: B2B: hospitals, health systems, alternate care sites, pharmacies, group purchasing organizations; B2G: government and military healthcare facilities
+- End markets: hospitals and acute care; home and alternate-site infusion; pharmacy compounding
+- Revenue model: product sales: IV solutions, administration sets and consumable devices bought repeatedly, infusion pumps and hardware; service fees: software, support and maintenance for infusion systems
+- Value chain position: OEM / manufacturer: makes pumps, IV sets and IV solutions from purchased materials, sold to hospitals and health systems
+- Geography served: global: United States as largest market, plus Europe, Latin America, Asia Pacific and Middle East
+- Product specialization: related lines: infusion pumps and software, consumables, IV solutions and vascular access sold to the same hospital customers
+- Distribution channels: direct sales: sales force selling to hospitals, health systems and group purchasing contracts; distributors / dealers: medical distributors and international distributors
+- Regulatory exposure: high: medical devices and IV drugs needing FDA clearance or approval, EU MDR and other national regulators
+- Sub-sector: IV infusion pumps and consumables; IV solutions; critical care devices
+
+C4: Integra LifeSciences Holdings Corporation (www.integralife.com)
+- Core offering: Develops, manufactures and sells medical devices and regenerative products for neurosurgery, neuro critical care, wound reconstruction, and surgical tissue repair. Customers are hospitals, surgeons and surgical centers. Products are made in company plants and sold mainly through direct sales forces.
+- Primary products: neurosurgical instruments and dural repair grafts; intracranial monitoring and drainage devices; ultrasonic tissue ablation systems; regenerative wound matrices and nerve repair products; breast reconstruction and soft tissue implants
+- Primary services: none
+- Customer segment: B2B: hospitals, ambulatory surgical centers, surgeons, wound care clinics; B2G: government and public hospitals in some countries
+- End markets: neurosurgery; neuro critical care; plastic and reconstructive surgery; wound care; general and orthopedic surgery
+- Revenue model: product sales: single-use and capital medical devices, implants and regenerative matrices sold to hospitals
+- Value chain position: OEM / manufacturer: manufactures devices and tissue-based products from purchased materials, sold to hospitals and surgeons; brand owner: markets branded surgical product portfolios
+- Geography served: global: United States, Europe, Asia-Pacific and other international markets
+- Product specialization: related lines: specialty neurosurgery and tissue technologies, both serving surgeons and hospitals
+- Distribution channels: direct sales: company sales force selling to hospitals and surgeons; distributors / dealers: independent distributors in international markets
+- Regulatory exposure: high: medical devices and tissue products requiring FDA clearance or approval and EU MDR compliance
+- Sub-sector: neurosurgery devices; regenerative tissue and wound reconstruction; surgical instruments
+
+C5: Merit Medical Systems, Inc. (www.merit.com)
+- Core offering: Develops, manufactures and sells single-use medical devices used in interventional, diagnostic and therapeutic procedures. Customers are hospitals, physicians and other healthcare providers, plus OEM partners. Products are made in company plants and sold through direct sales forces and distributors.
+- Primary products: angiography and interventional catheters; guidewires and introducers; inflation devices and syringes; embolotherapy and drainage products; biopsy and endoscopy devices
+- Primary services: none
+- Customer segment: B2B: hospitals, interventional physicians, outpatient centers, and OEM customers
+- End markets: cardiology; radiology; oncology; critical care; endoscopy; peripheral vascular intervention
+- Revenue model: product sales: single-use medical devices and kits sold to hospitals, physicians and OEM customers
+- Value chain position: OEM / manufacturer: manufactures devices from purchased materials and components, sold to hospitals, clinicians and OEMs
+- Geography served: global: United States, Europe, Asia-Pacific and other international markets
+- Product specialization: related lines: cardiology, radiology, oncology and endoscopy device lines sharing hospital customers and channels
+- Distribution channels: direct sales: own sales force selling to hospitals and physicians; distributors / dealers: international distributors in markets without direct presence; partners / resellers: OEM customers incorporating its components into their products
+- Regulatory exposure: high: medical devices needing FDA clearance or approval, EU MDR CE marking, and quality system rules
+- Sub-sector: disposable interventional and cardiovascular medical devices; dialysis access; endoscopy
+
+C6: Revvity, Inc. (www.revvity.com)
+- Core offering: Develops and manufactures diagnostic tests, instruments, reagents and software for life science research, drug discovery and clinical diagnostics. Sells to pharmaceutical and biotech companies, academic labs, hospitals and diagnostic labs. Also provides related services such as service contracts and testing.
+- Primary products: diagnostic assays and reagents; imaging and detection instruments; newborn and reproductive health screening tests; immunodiagnostic kits; lab software and informatics
+- Primary services: instrument maintenance and service contracts; clinical testing services; laboratory informatics and analytics; custom assay development
+- Customer segment: B2B: pharmaceutical and biotech companies, academic and research labs, diagnostic laboratories, hospitals; B2G: public health agencies and government-funded newborn screening programs
+- End markets: life science research; drug discovery; clinical diagnostics; newborn and reproductive health; biopharma
+- Revenue model: product sales: instruments, consumable reagents, assay kits; service fees: instrument service contracts, testing and lab services; subscription: software and informatics platform subscriptions
+- Value chain position: OEM / manufacturer: makes instruments, reagents and diagnostic kits, sold to labs, researchers and healthcare providers; software / platform: analytics and informatics software for research and diagnostic labs; service provider: clinical testing and instrument servicing for labs and clinics
+- Geography served: global: Americas, Europe, Asia-Pacific including China, and other regions
+- Product specialization: related lines: diagnostics and life science research tools: assays, reagents, instruments and software
+- Distribution channels: direct sales: sales force selling to pharma, biotech, academic and clinical labs; distributors / dealers: regional distributors in markets without direct presence; online: e-commerce ordering of reagents and consumables
+- Regulatory exposure: high: in vitro diagnostics need FDA clearance, CE marking and similar approvals, clinical labs under CLIA
+- Sub-sector: life science research instruments and reagents; diagnostic testing kits; preclinical CRO services
+
+C7: Solventum Corporation (www.solventum.com)
+- Core offering: Develops and manufactures medical-surgical, dental and orthodontic, health information software, and purification and filtration products. Sells to hospitals, clinicians, dental practices, and payers. Spun off from 3M in 2024.
+- Primary products: wound care and infection prevention products; dental and orthodontic products; health information software; filtration and purification products; ostomy and skin health products
+- Primary services: health information software and coding services; technical support and consulting
+- Customer segment: B2B: hospitals, dental practices and labs, orthodontists, health systems, payers, food and beverage processors; B2G: government and public hospitals and health agencies
+- End markets: hospitals and healthcare; dental and orthodontics; health information management; food and beverage filtration
+- Revenue model: product sales: medical, dental and filtration products and consumables; subscription: health information software and coding platforms; service fees: software support and professional services
+- Value chain position: OEM / manufacturer: manufactures medical, dental and filtration products sold to providers and distributors; software / platform: health information systems sold to hospitals and payers
+- Geography served: global: North America, Europe, Asia-Pacific and other regions worldwide
+- Product specialization: related lines: medical-surgical, dental solutions, health information systems, purification and filtration
+- Distribution channels: direct sales: sales teams to hospitals, dental practices and health systems; distributors / dealers: medical and dental distributors
+- Regulatory exposure: high: medical devices requiring FDA clearance and EU MDR approval, health data privacy rules such as HIPAA
+- Sub-sector: medical surgical and wound care products; dental and orthodontic solutions; health information software; purification and filtration
+
+C8: Sotera Health Company (soterahealth.com)
+- Core offering: Provides outsourced sterilization services (gamma irradiation, electron beam, ethylene oxide) for medical devices, pharmaceuticals and other products, plus lab testing and advisory services for medical device and pharma makers. Also supplies cobalt-60 and ethylene oxide. Customers are medical device manufacturers, pharmaceutical firms and other industrial companies.
+- Primary products: cobalt-60 isotopes; ethylene oxide
+- Primary services: contract sterilization (gamma, e-beam, ethylene oxide); microbiological and analytical lab testing; medical device and pharma advisory and consulting
+- Customer segment: B2B: medical device makers, pharmaceutical and biotech companies, food safety and other industrial manufacturers
+- End markets: medical devices; pharmaceuticals; biotechnology; food safety; consumer and industrial products
+- Revenue model: service fees: per-load sterilization and lab testing and advisory fees; product sales: cobalt-60 and ethylene oxide sold to irradiator operators and sterilizers; project or contract: long-term sterilization and supply contracts with major customers
+- Value chain position: service provider: sterilizes and tests customer products at its own facilities for device and pharma manufacturers; asset operator: owns and runs gamma, e-beam and EO sterilization plants and labs; raw materials: supplies cobalt-60 sourced from reactors and ethylene oxide to sterilizers and processors
+- Geography served: global: United States, Canada, Europe, Asia, Latin America and other regions via facilities in about a dozen countries
+- Product specialization: related lines: sterilization services, lab testing and advisory, and isotope and gas supply for healthcare and industrial customers
+- Distribution channels: direct sales: sales teams selling to device, pharma and industrial manufacturers; own locations: customers ship products to company sterilization and testing facilities
+- Regulatory exposure: high: ethylene oxide emissions regulated by EPA and state agencies, nuclear materials by NRC, FDA and ISO quality standards
+- Sub-sector: outsourced medical device sterilization; life science lab testing; cobalt-60 supply
+
+C9: Teleflex Incorporated (www.teleflex.com)
+- Core offering: Designs, manufactures and sells single-use medical devices for hospitals and healthcare providers. Products support vascular access, interventional cardiology and urology, surgical, anesthesia and respiratory care. Sold mainly to hospitals through direct sales forces and distributors.
+- Primary products: vascular access catheters; interventional cardiology and peripheral devices; surgical ligation and closure devices; urology catheters and devices; anesthesia and respiratory products
+- Primary services: none
+- Customer segment: B2B: hospitals, clinics, ambulatory surgery centers and healthcare providers, group purchasing organizations; B2G: government and public hospitals, military health systems
+- End markets: healthcare; hospitals; interventional cardiology; urology; surgery; critical care
+- Revenue model: product sales: single-use and disposable medical devices sold to hospitals and healthcare providers
+- Value chain position: OEM / manufacturer: manufactures medical devices from purchased materials and components, sold to hospitals and distributors; brand owner: owns branded medical device product lines marketed to clinicians
+- Geography served: global: North America, Europe, Middle East, Africa, Asia-Pacific and Latin America
+- Product specialization: related lines: vascular access, interventional, surgical, urology, anesthesia and respiratory devices sharing hospital customers
+- Distribution channels: direct sales: sales force selling to hospitals and group purchasing organizations; distributors / dealers: medical product distributors, especially in international markets
+- Regulatory exposure: high: medical devices requiring FDA clearance or approval, EU MDR and other national regulators
+- Sub-sector: vascular access and interventional devices; surgical and anesthesia devices; urology devices

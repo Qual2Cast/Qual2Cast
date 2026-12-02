@@ -1,0 +1,15 @@
+{
+ "created_at": "20261202T112829Z",
+ "holdout_targets": 160,
+ "holdout_list_pairs": 1092,
+ "holdout_targets_with_list": 160,
+ "direct_peer_targets": 20,
+ "direct_peer_candidates": 162,
+ "training_lists_match_pinned": true,
+ "b3": {
+  "variant": "Sonnet + Fiona sub-sector",
+  "split_run": "20261027T204930Z",
+  "facets_version": "2026-10-25k"
+ },
+ "declared": "(PROJECT_STATE.md, 2026-12-02):\n  part 1  Barbara's 24 named direct-peer pairs (20 holdout targets; 19 Yes, 5 No; No is not a 0). Holdout companies\n          are never in the comp pool, so each named peer is added to its (training) target's B3 list as one more candidate\n          (alphabetical order hides it). Reported per setup: Yes pairs kept (of 19), No pairs kept (of 5). The\n          selectors run 3 times on these 20 lists; the agent grades the 24 pairs once.\n  part 2  the 160 holdout targets' B3 lists (pool: the 373 training firms). One run per selector setup; the agent on\n          every list pair. Valuation (08_valuation/valuation.py, against \"no matching\"): B3 median and B3\n          similarity-weighted (as final_check.py holdout), and each setup's kept comps (median of their multiples),\n          kept-only and with the B3 median for a target where nothing is kept. Plus coverage."
+}

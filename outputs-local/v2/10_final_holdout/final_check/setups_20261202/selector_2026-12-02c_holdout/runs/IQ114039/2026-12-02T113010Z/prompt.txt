@@ -1,0 +1,177 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: DexCom, Inc. (www.dexcom.com)
+- Core offering: Designs, manufactures and sells continuous glucose monitoring (CGM) systems for people with diabetes. Systems combine a wearable sensor, transmitter and app or receiver, sold to patients via pharmacies and distributors and supported by clinicians and payers.
+- Primary products: continuous glucose monitoring sensors; transmitters; receivers; mobile apps and data software
+- Primary services: none
+- Customer segment: B2C: people with type 1 and type 2 diabetes using CGM; B2B: pharmacies, distributors, healthcare providers and insurers/payers; B2G: government health programs such as Medicare and Medicaid, and public health systems
+- End markets: diabetes care; healthcare; medical devices
+- Revenue model: product sales: CGM sensors, transmitters and receivers sold through distributors, pharmacies and directly; healthcare reimbursement: payments from insurers and government programs covering CGM supplies
+- Value chain position: OEM / manufacturer: manufactures CGM sensors and devices from purchased components, sold to distributors, pharmacies and patients; software / platform: companion apps and cloud data platforms for patients and clinicians
+- Geography served: global: United States, Europe, Canada, Asia-Pacific and other international markets
+- Product specialization: niche specialist: continuous glucose monitoring devices and related software
+- Distribution channels: distributors / dealers: large medical supply distributors serving patients and payers; third-party retail: retail pharmacy chains dispensing CGM supplies; direct sales: sales to clinicians and prescribers, direct-to-patient and international sales; online: online ordering and over-the-counter sales
+- Regulatory exposure: high: medical devices needing FDA clearance and international approvals, reimbursement rules and health data privacy laws
+- Sub-sector: continuous glucose monitoring systems
+
+Candidates:
+
+C1: Masimo Corporation (www.masimo.com)
+- Core offering: Develops and manufactures noninvasive patient monitoring technologies, including pulse oximetry, brain function and hemodynamic monitors, and connected sensors. Sells to hospitals, clinicians and emergency medical services, and to consumers through wearable and connected devices. Products are made in-house and sold with recurring disposable sensors.
+- Primary products: pulse oximeters; patient monitors; disposable and reusable sensors; brain function monitors; telehealth and connectivity systems
+- Primary services: monitoring software and connectivity services; technical support and training
+- Customer segment: B2B: hospitals, clinicians, emergency medical services, OEM monitor makers, home care providers; B2C: consumers buying wearable health devices and home monitors; B2G: government and military healthcare facilities
+- End markets: hospital care; emergency medicine; home healthcare; consumer health
+- Revenue model: product sales: monitors, instruments and recurring disposable sensors; licensing or royalties: technology licensing and royalties from OEM partners; service fees: software, connectivity and support services
+- Value chain position: OEM / manufacturer: builds monitoring devices and sensors from purchased components, sold to hospitals and OEMs; brand owner: markets branded consumer health devices to individuals
+- Geography served: global: United States, Europe, Asia and other international markets
+- Product specialization: related lines: pulse oximetry, patient monitoring, sensors, brain monitoring and connectivity software
+- Distribution channels: direct sales: sales force selling to hospitals and health systems; distributors / dealers: international and regional medical distributors; partners / resellers: OEM partners embedding its technology in their monitors; online: consumer devices sold online
+- Regulatory exposure: high: medical devices needing FDA clearance and CE marking, quality system and foreign regulators
+- Sub-sector: noninvasive patient monitoring; pulse oximetry sensors; brain function monitoring
+
+C2: ResMed Inc. (www.resmed.com)
+- Core offering: Designs and manufactures CPAP and bi-level devices, masks and accessories for sleep apnea and chronic respiratory disease, sold to home medical equipment providers, distributors and patients. Also provides cloud-connected care management software for home health and senior living providers.
+- Primary products: CPAP and bi-level flow generators; sleep apnea masks and accessories; ventilators; oxygen concentrators
+- Primary services: cloud-based patient monitoring software; care management software for home health and senior living; remote patient engagement platforms
+- Customer segment: B2B: home medical equipment providers, distributors, hospitals, physicians, home health and senior living operators; B2C: patients buying masks and supplies online; B2G: government health programs and public hospital tenders
+- End markets: healthcare; sleep medicine; respiratory care; home health; senior living
+- Revenue model: product sales: devices, masks and accessories sold to providers, distributors and patients; subscription: software-as-a-service for care management and patient monitoring
+- Value chain position: OEM / manufacturer: manufactures respiratory devices and masks from purchased components, sold to providers and distributors; software / platform: cloud and care software sold to home health, senior living and sleep providers
+- Geography served: global: North America, Europe, Asia-Pacific and other markets in over 140 countries
+- Product specialization: related lines: sleep and respiratory devices, masks, and connected care software for the same providers and patients
+- Distribution channels: distributors / dealers: home medical equipment providers and distributors; direct sales: hospitals, health systems and software customers; online: direct-to-patient mask and supply sales
+- Regulatory exposure: high: medical devices requiring FDA clearance and equivalent approvals abroad, reimbursement and data privacy rules
+- Sub-sector: sleep apnea CPAP devices and masks; respiratory ventilators; out-of-hospital care software
+
+C3: Tactile Systems Technology, Inc. (tactilemedical.com)
+- Core offering: Develops and sells medical devices, mainly pneumatic compression pumps and garments for lymphedema and chronic venous insufficiency, plus a respiratory airway clearance vest and a wearable for Parkinson's symptoms. Sells to patients through durable medical equipment channels and directly, with clinical support and reimbursement services.
+- Primary products: advanced pneumatic compression devices; lymphedema compression garments; airway clearance vests; wearable neuromodulation devices for Parkinson's
+- Primary services: reimbursement and insurance claims support; patient clinical education and training; device fitting and home setup
+- Customer segment: B2C: patients with lymphedema, venous disease, chronic lung conditions or Parkinson's using devices at home; B2G: Veterans Affairs and Medicare programs as payers and purchasers; B2B: durable medical equipment providers and clinics
+- End markets: healthcare; home medical equipment; lymphatic care; respiratory care; neurology
+- Revenue model: product sales: compression pumps, garments and vests sold to patients, providers and the VA; healthcare reimbursement: payments from Medicare, Medicaid and commercial insurers for devices
+- Value chain position: OEM / manufacturer: designs and makes therapy devices and garments, sold to patients, DME providers and the VA; service provider: provides patient support and billing to insurers
+- Geography served: US national: Patients across the United States
+- Product specialization: related lines: lymphedema and venous compression, airway clearance and Parkinson's wearable devices for home use
+- Distribution channels: direct sales: own sales reps selling to clinicians, patients and the VA; distributors / dealers: durable medical equipment suppliers
+- Regulatory exposure: high: medical devices needing FDA clearance, Medicare and insurer reimbursement rules, HIPAA and fraud and abuse laws
+- Sub-sector: at-home pneumatic compression devices for lymphedema; airway clearance therapy

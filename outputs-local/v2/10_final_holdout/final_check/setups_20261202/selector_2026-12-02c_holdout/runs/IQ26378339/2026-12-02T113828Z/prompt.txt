@@ -1,0 +1,177 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Byrna Technologies Inc. (www.byrna.com)
+- Core offering: Designs, manufactures and sells less-lethal personal security devices, mainly CO2-powered launchers that fire kinetic and chemical irritant projectiles, plus ammunition and accessories. Sells to consumers, law enforcement and international customers through online, retail and dealer channels.
+- Primary products: less-lethal launchers; projectile ammunition; CO2 cartridges; holsters and accessories; bear spray
+- Primary services: none
+- Customer segment: B2C: individual consumers seeking home and personal defense; B2B: dealers, distributors and retailers, private security; B2G: law enforcement and security agencies
+- End markets: personal self-defense; law enforcement; private security; outdoor safety
+- Revenue model: product sales: launchers, ammunition and accessories sold to consumers, dealers and agencies
+- Value chain position: OEM / manufacturer: designs and assembles launchers and ammunition from components, sold to consumers, dealers and agencies; brand owner: markets own branded security products directly and through retailers
+- Geography served: global: United States primary, plus Europe, Canada, Latin America and other international markets where legal
+- Product specialization: related lines: launchers, projectile ammunition, accessories and related personal security items
+- Distribution channels: online: direct-to-consumer website sales; third-party retail: big-box and sporting goods retailers; distributors / dealers: firearms dealers and international distributors; direct sales: law enforcement and government agencies
+- Regulatory exposure: medium: weapons rules, state and local restrictions, export controls, and foreign laws limiting launcher sales and shipping
+- Sub-sector: less-lethal personal security launchers and ammunition
+
+Candidates:
+
+C1: MSA Safety Incorporated (www.msasafety.com)
+- Core offering: Designs and manufactures safety products that protect workers and facilities, including self-contained breathing apparatus, gas detection instruments, fixed gas and flame detection systems, head protection, fall protection and firefighter protective gear. Sells to industrial companies, fire services, military and government agencies through distributors and direct sales.
+- Primary products: self-contained breathing apparatus; portable and fixed gas detectors; flame detectors; firefighter helmets and protective clothing; fall protection equipment; industrial head protection
+- Primary services: equipment servicing and calibration; connected safety software; training
+- Customer segment: B2B: industrial, construction, oil and gas, utilities and mining companies; B2G: fire departments, emergency responders, military and public safety agencies
+- End markets: fire service; oil and gas; construction; utilities; chemicals; mining; manufacturing; military
+- Revenue model: product sales: safety equipment, detectors, breathing apparatus and protective gear; service fees: calibration, maintenance, repair and connected software services
+- Value chain position: OEM / manufacturer: builds safety equipment from purchased components, sold to industrial users, fire services and distributors
+- Geography served: global: North America, Europe, Asia Pacific, Latin America, Middle East and Africa
+- Product specialization: related lines: breathing apparatus, gas detection, fire service gear, fall protection and head protection
+- Distribution channels: distributors / dealers: safety equipment distributors serving industrial customers; direct sales: fire departments, government agencies and large industrial accounts; online: e-commerce orders and web store
+- Regulatory exposure: medium: safety equipment certification such as NIOSH, NFPA, ATEX and OSHA-related standards
+- Sub-sector: personal protective and fixed gas detection safety equipment; SCBA and firefighter protection; fall protection
+
+C2: Olin Corporation (www.olin.com)
+- Core offering: Manufactures chlorine, caustic soda, vinyl and related chemicals, epoxy resins and intermediates, and sporting and military ammunition. Sells to industrial manufacturers, water treatment and chemical processors, distributors, retailers, and government customers. Produces at its own plants in the US and abroad.
+- Primary products: caustic soda; chlorine; epoxy resins; ethylene dichloride and vinyl intermediates; sporting and military ammunition
+- Primary services: none
+- Customer segment: B2B: chemical processors, vinyl and epoxy producers, water treatment, pulp and paper, alumina, coatings and composites makers, distributors; B2C: hunters and sport shooters buying ammunition through retailers; B2G: US military and law enforcement agencies buying ammunition
+- End markets: chemicals; water treatment; construction; pulp and paper; aerospace and coatings; sporting goods and defense
+- Revenue model: product sales: chemicals, epoxy materials and ammunition sold to industrial, retail and government buyers; project or contract: military and law enforcement ammunition contracts
+- Value chain position: OEM / manufacturer: turns salt, electricity, ethylene, benzene, metals and propellants into chemicals, resins and ammunition; raw materials: chlorine, caustic soda and intermediates supplied to downstream chemical producers; brand owner: Winchester ammunition sold under its own brand to retail and government buyers
+- Geography served: global: US-centered production with sales across North America, Europe, Asia and Latin America
+- Product specialization: related lines: chlor alkali products, epoxy and Winchester ammunition, chemicals share production processes, ammunition is separate
+- Distribution channels: direct sales: industrial chemical customers and government ammunition buyers; distributors / dealers: chemical distributors and ammunition distributors; third-party retail: sporting goods and outdoor retailers selling ammunition
+- Regulatory exposure: high: hazardous chemicals under EPA, OSHA and DOT rules, ammunition under ATF and export controls
+- Sub-sector: chlor alkali and vinyls; epoxy materials; small caliber ammunition
+
+C3: The Eastern Company (www.easterncompany.com)
+- Core offering: Designs and manufactures engineered industrial hardware, security products and metal castings. Sells to OEMs in transportation, utility, marine and industrial markets, and to security and lock customers. Products are made in North American and Asian plants.
+- Primary products: industrial hardware (latches, hinges, handles); security products (locks, keys, access control); metal castings; custom engineered components; marine hardware
+- Primary services: none
+- Customer segment: B2B: OEMs in truck, trailer, bus, utility, marine and industrial equipment, security product distributors; B2G: government and institutional users of security locks, such as postal and correctional
+- End markets: transportation and heavy trucks; utilities; marine; security and government; industrial equipment
+- Revenue model: product sales: hardware, locks and castings sold to OEMs and distributors
+- Value chain position: OEM / manufacturer: manufactures hardware and security products from purchased metals and components, sold to OEMs and distributors; component supplier: supplies engineered latches, hinges and castings into customer equipment
+- Geography served: global: United States, Canada, Mexico, Taiwan, China and other export markets
+- Product specialization: related lines: industrial hardware, security products and metal castings
+- Distribution channels: direct sales: sales to OEM manufacturers and large accounts; distributors / dealers: locksmith and security product distributors
+- Regulatory exposure: medium: manufacturing environmental and safety rules, trade tariffs, and product standards for security and marine hardware
+- Sub-sector: custom access and security hardware; returnable packaging and blow mold tools; truck vision systems

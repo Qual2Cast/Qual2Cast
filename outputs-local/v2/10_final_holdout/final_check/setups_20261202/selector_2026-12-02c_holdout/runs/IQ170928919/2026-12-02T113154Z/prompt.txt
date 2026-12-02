@@ -1,0 +1,233 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: TransUnion (www.transunion.com)
+- Core offering: Provides credit reporting, risk and fraud analytics, identity verification, and marketing data to lenders, insurers, retailers, telecoms and other businesses, and credit monitoring to consumers. It builds products from large consumer data assets and delivers them through data feeds, APIs and software platforms.
+- Primary products: credit reports and scores; risk and fraud analytics software; identity verification solutions; marketing and audience data; consumer credit monitoring subscriptions
+- Primary services: credit reporting; fraud and identity verification; consumer credit monitoring; analytics and consulting; marketing data services
+- Customer segment: B2B: banks, lenders, insurers, retailers, telecoms, healthcare providers, landlords, marketers; B2C: consumers buying credit reports, scores and monitoring; B2G: government agencies using identity and fraud solutions
+- End markets: financial services; insurance; healthcare; telecommunications; retail; government
+- Revenue model: transaction or usage fees: per-inquiry fees for credit reports, scores and verification queries; subscription: consumer credit monitoring and business platform subscriptions; service fees: analytics, consulting and marketing data services
+- Value chain position: software / platform: aggregates consumer data from lenders and others, sells analytics and platforms to businesses; service provider: credit bureau services sold to businesses and consumers
+- Geography served: global: United States, Canada, Latin America, Africa, India, UK and Asia Pacific
+- Product specialization: related lines: credit reporting, fraud and identity, marketing solutions and consumer services built on shared data
+- Distribution channels: direct sales: sales teams serving lenders, insurers and enterprise accounts; online: direct-to-consumer website and app for credit monitoring; partners / resellers: resellers and integration partners using APIs
+- Regulatory exposure: high: consumer reporting agency regulated under FCRA, CFPB, FTC, and data privacy laws such as GDPR and GLBA
+- Sub-sector: credit reporting bureau; risk and fraud analytics; consumer credit monitoring
+
+Candidates:
+
+C1: Encore Capital Group, Inc. (www.encorecapital.com)
+- Core offering: Purchases defaulted consumer receivables, mainly charged-off credit card debt, at a discount from banks and other creditors. Collects on them through legal, call-center and digital channels, and also provides related servicing and portfolio management. Operates mainly through Midland Credit Management in the US and Cabot Credit Management in Europe.
+- Primary products: purchased defaulted consumer receivable portfolios; charged-off credit card debt
+- Primary services: debt collection; receivables recovery; portfolio management; debt servicing
+- Customer segment: B2B: banks, credit card issuers and other creditors selling defaulted receivables; B2C: consumers with defaulted debt who make repayments
+- End markets: consumer banking; consumer credit; financial services; telecommunications; utilities
+- Revenue model: other: collections on purchased receivable portfolios, recognized as revenue over time; service fees: fees for servicing and collecting receivables for third parties
+- Value chain position: financial intermediary: buys defaulted receivables from creditors and recovers payments from consumers; service provider: collection and servicing of receivables
+- Geography served: global: United States, United Kingdom and Europe, plus Latin America and other markets
+- Product specialization: niche specialist: purchase and collection of defaulted consumer receivables
+- Distribution channels: direct sales: direct portfolio purchases from banks and creditors, plus direct consumer outreach; other: collection through call centers, legal channels and digital payment platforms
+- Regulatory exposure: high: debt collection regulated by the CFPB, FDCPA, FTC, state licensing and UK FCA rules
+- Sub-sector: defaulted consumer debt purchasing; collections and receivables servicing
+
+C2: Gen Digital Inc. (www.gendigital.com)
+- Core offering: Sells consumer cyber safety software and services covering antivirus, online privacy, identity protection and financial wellness. Customers are mainly individual consumers, who subscribe through direct online channels and partners. The company develops the software and runs the subscription services itself.
+- Primary products: antivirus and security software; VPN software; identity theft protection; password manager; PC performance optimization software
+- Primary services: identity restoration and monitoring; credit monitoring; online privacy services
+- Customer segment: B2C: individual consumers and families subscribing to security, privacy and identity protection; B2B: partners such as telecom carriers, banks and employers that bundle or resell offerings
+- End markets: consumer cybersecurity; online privacy; identity protection; consumer financial wellness
+- Revenue model: subscription: recurring subscriptions to security, privacy and identity protection plans; licensing or royalties: partner and OEM licensing of security technology
+- Value chain position: software / platform: develops and operates security software and identity protection platforms sold to consumers; brand owner: owns consumer security brands marketed directly to individuals
+- Geography served: global: United States, Europe, Asia-Pacific and other regions, large US customer base
+- Product specialization: related lines: antivirus, VPN, identity protection, privacy tools and financial wellness for consumers
+- Distribution channels: online: direct websites and app stores with subscription sales; partners / resellers: telecom carriers, device makers, retailers and financial institutions bundling offerings; third-party retail: boxed and card licenses at consumer electronics retailers
+- Regulatory exposure: medium: data privacy and consumer protection rules such as GDPR, CCPA and FTC, credit monitoring under FCRA
+- Sub-sector: consumer cybersecurity and identity protection; consumer financial wellness
+
+C3: Intuit Inc. (www.intuit.com)
+- Core offering: Provides cloud-based financial software for consumers, small businesses and accountants, covering tax preparation, accounting, payroll, payments, marketing and personal finance. Sells mainly through subscriptions, usage fees and assisted tax services, delivered through its own online platform.
+- Primary products: small business accounting software; tax preparation software; payroll and payments software; email marketing software; personal finance app
+- Primary services: assisted tax preparation; payment processing; bookkeeping services; credit monitoring and loan referral marketplace
+- Customer segment: B2C: individual taxpayers and consumers using tax and personal finance products; B2B: small and mid-market businesses, accountants and bookkeepers, and financial partners advertising on its platform
+- End markets: small business accounting; consumer tax preparation; payments; personal finance; accounting profession
+- Revenue model: subscription: accounting, payroll and tax software subscriptions; transaction or usage fees: payment processing, payroll and per-return tax filing fees; service fees: assisted tax preparation and bookkeeping services; advertising: referral and marketing fees from financial product partners
+- Value chain position: software / platform: develops cloud software and AI platform, sold directly to consumers, small businesses and accountants; financial intermediary: payments processing and lending and credit marketplace connecting customers with financial partners
+- Geography served: global: Primarily US, with operations in Canada, UK, Australia and other countries
+- Product specialization: related lines: small business software, consumer tax, credit and marketing platforms sharing financial data and customers
+- Distribution channels: online: websites and mobile apps for direct downloads and subscriptions; direct sales: sales teams for mid-market and accountant customers; partners / resellers: accountants and retail partners selling software
+- Regulatory exposure: medium: data privacy and security rules, IRS e-file requirements, payments and lending regulation from FTC, CFPB and state regulators
+- Sub-sector: small business accounting software; consumer tax preparation; personal finance and marketing
+
+C4: Mitek Systems, Inc. (www.miteksystems.com)
+- Core offering: Develops software for mobile check deposit, identity verification, and fraud prevention. Sells to banks, financial institutions, and other businesses that need to onboard and authenticate customers digitally. Delivered as SDKs and cloud-based services.
+- Primary products: mobile check deposit software; identity verification software; fraud detection software; biometric authentication software
+- Primary services: check fraud detection services; identity verification services; software maintenance and support
+- Customer segment: B2B: banks, credit unions, fintechs, payment providers, marketplaces and other online businesses
+- End markets: banking; financial services; fintech; payments; online marketplaces
+- Revenue model: subscription: software-as-a-service access to verification and deposit platforms; transaction or usage fees: per-transaction fees for identity verification and deposits; licensing or royalties: software licenses for mobile deposit SDKs; service fees: maintenance, support and professional services
+- Value chain position: software / platform: develops and hosts software sold to banks and online businesses
+- Geography served: global: United States, Europe, Latin America and Asia-Pacific
+- Product specialization: related lines: mobile deposit, identity verification and fraud detection software for financial institutions
+- Distribution channels: direct sales: sales team selling to banks and enterprises; partners / resellers: digital banking platform providers and technology partners
+- Regulatory exposure: medium: customers are regulated by KYC/AML rules, data privacy laws such as GDPR and biometric privacy laws apply
+- Sub-sector: digital identity verification and fraud prevention software; mobile check deposit capture
+
+C5: Morningstar, Inc. (www.morningstar.com)
+- Core offering: Provides independent investment research, ratings, data and analytics on funds, stocks and other securities to individual investors, financial advisors, asset managers and institutions. Also manages investment portfolios for advisors and sells credit ratings and indexes. Delivered mainly through subscription software platforms and data feeds.
+- Primary products: investment research and data subscriptions; wealth and portfolio software platforms; market indexes; credit ratings data
+- Primary services: credit ratings; investment management and advisory; research and consulting; retirement plan advisory
+- Customer segment: B2B: asset managers, financial advisors, wealth managers, banks, insurers, issuers and institutional investors; B2C: individual investors subscribing to research and tools
+- End markets: asset management; wealth management; banking and capital markets; retirement plans; individual investing
+- Revenue model: subscription: licenses for research, data and software platforms; commissions or management fees: asset-based fees for managed portfolios and retirement advice; service fees: credit ratings fees paid by issuers; licensing or royalties: index and data licensing
+- Value chain position: software / platform: data and analytics platforms sold to financial firms and investors; service provider: research, credit ratings and investment management for institutions and advisors
+- Geography served: global: North America, Europe, Asia-Pacific and other international markets
+- Product specialization: related lines: research and data, indexes, credit ratings, wealth software and investment management for the financial community
+- Distribution channels: direct sales: sales teams to institutions, advisors and enterprises; online: website subscriptions for individual investors
+- Regulatory exposure: medium: registered investment advisor rules from SEC and credit rating agency oversight, European regulators, data privacy rules
+- Sub-sector: investment research, ratings and data; index and credit ratings; managed investment solutions
+
+C6: Omnicom Group Inc. (www.omc.com)
+- Core offering: Provides advertising, media planning and buying, public relations, customer engagement, data and commerce marketing services to corporations and brands. Delivers through a network of agency brands staffed by creative, media and analytics teams, and with proprietary data and technology platforms.
+- Primary products: none
+- Primary services: advertising and creative services; media planning and buying; public relations; customer relationship and commerce marketing; marketing data analytics and technology
+- Customer segment: B2B: large multinational corporations and brands across consumer and business sectors
+- End markets: consumer goods; technology; healthcare and pharmaceuticals; financial services; automotive; retail
+- Revenue model: service fees: fees and retainers for advertising, creative, PR and marketing services; commissions or management fees: media buying commissions and fees based on client media spend; project or contract: campaign and project-based marketing engagements
+- Value chain position: service provider: buys media space and creative production inputs, sells integrated marketing services to advertisers
+- Geography served: global: North America, Europe, Asia-Pacific, Latin America, Middle East and Africa
+- Product specialization: related lines: advertising, media, public relations, precision marketing and commerce, and healthcare marketing
+- Distribution channels: direct sales: agency networks sell directly to corporate clients through relationships and pitches
+- Regulatory exposure: medium: advertising standards, data privacy rules such as GDPR and FTC rules on advertising claims
+- Sub-sector: global advertising and marketing holding company; media agencies; precision marketing data
+
+C7: Pagaya Technologies Ltd. (pagaya.com)
+- Core offering: Pagaya runs an AI-powered network that connects consumer credit demand with institutional capital. It uses machine learning to evaluate loan applications from lending partners such as banks, credit unions and fintechs, and funds or sells the resulting loans and asset-backed securities to institutional investors.
+- Primary products: personal loans; auto loans; credit card receivables; point-of-sale financing; asset-backed securities
+- Primary services: AI credit decisioning for lending partners; loan origination support; asset management for institutional investors
+- Customer segment: B2B: Banks, credit unions, auto lenders, fintechs and institutional investors such as asset managers and insurers; B2C: Consumers applying for loans and credit cards through partner lenders
+- End markets: consumer finance; personal lending; auto lending; credit cards; point-of-sale financing; capital markets
+- Revenue model: transaction or usage fees: Fees from lending partners per loan originated through the network; commissions or management fees: Asset management and performance fees from funds and investor vehicles; interest or premiums: Interest and investment income on loans and securities held on balance sheet
+- Value chain position: financial intermediary: Matches loan applications from partner lenders with institutional capital, sells loans and securities to investors; software / platform: AI underwriting platform integrated with lending partners' origination systems
+- Geography served: US national: Operates primarily in the United States, with R&D and offices in Israel
+- Product specialization: related lines: Personal loans, auto, credit cards and point-of-sale financing on one AI lending network
+- Distribution channels: partners / resellers: Lending partners' channels: banks, credit unions, auto lenders and fintechs; direct sales: Direct relationships with institutional investors buying loans and securities; online: Consumer-facing loan and credit card applications via partners' sites
+- Regulatory exposure: high: Consumer lending and securities rules: CFPB, SEC, state lending licenses, fair lending and bank partner oversight
+- Sub-sector: AI lending network for lenders; consumer credit ABS issuance

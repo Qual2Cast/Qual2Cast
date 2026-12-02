@@ -1,0 +1,219 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Exponent, Inc. (www.exponent.com)
+- Core offering: Provides science and engineering consulting, including failure analysis, accident investigation, and product and regulatory risk assessment. Serves corporations, insurers, law firms and government agencies. Delivers work through multidisciplinary teams of scientists, engineers, physicians and regulatory specialists, plus test facilities.
+- Primary products: none
+- Primary services: engineering and scientific consulting; failure analysis and accident reconstruction; product safety and regulatory consulting; health sciences and environmental consulting; human factors and cyber/technology consulting
+- Customer segment: B2B: corporations, insurers, law firms, manufacturers, technology and healthcare companies; B2G: federal and state agencies, including safety and regulatory bodies
+- End markets: consumer products; automotive and transportation; construction and buildings; healthcare and life sciences; energy and chemicals
+- Revenue model: service fees: hourly billed consulting, investigation and expert testimony; project or contract: fixed-scope studies, testing and government contracts
+- Value chain position: service provider: uses staff experts and test labs to deliver analysis to corporate, legal, insurer and government clients
+- Geography served: global: US offices nationwide plus offices in Europe, Asia and Australia
+- Product specialization: related lines: engineering, scientific, health, environmental and technology consulting practices sharing clients and expertise
+- Distribution channels: direct sales: consultants directly engaged by clients and repeat relationships with law firms and insurers
+- Regulatory exposure: low: professional consulting under normal business rules, some professional engineering licensing and expert-witness standards
+- Sub-sector: scientific and engineering consulting; failure analysis
+
+Candidates:
+
+C1: CRA International, Inc. (www.crai.com)
+- Core offering: Provides economic, financial and management consulting and expert testimony to law firms, corporations and governments. Services cover litigation and regulatory support, antitrust and competition, mergers and acquisitions, and business strategy. Delivered by teams of economists, finance experts and consultants.
+- Primary products: none
+- Primary services: economic and litigation consulting; expert testimony; antitrust and competition advisory; management consulting; financial and regulatory consulting
+- Customer segment: B2B: law firms, corporations, financial institutions, life sciences and energy companies; B2G: government agencies and regulators
+- End markets: legal; life sciences; energy and utilities; financial services; technology; government
+- Revenue model: service fees: hourly and time-based consulting and expert fees; project or contract: fixed-fee and project engagements
+- Value chain position: service provider: expert consultants delivering analysis and testimony to law firms, corporations and governments
+- Geography served: global: North America, Europe, Middle East, Asia-Pacific offices
+- Product specialization: related lines: economic litigation consulting, competition economics, and management consulting
+- Distribution channels: direct sales: relationship-based sales by senior experts and consultants to law firms and corporate clients
+- Regulatory exposure: low: Normal business rules, professional standards for expert testimony
+- Sub-sector: economic litigation consulting; management consulting
+
+C2: Grid Dynamics Holdings, Inc. (www.griddynamics.com)
+- Core offering: Provides digital transformation consulting, data and AI engineering, cloud, and software development services to large enterprises. Delivers projects through engineering teams in the US, Europe and offshore centers.
+- Primary products: none
+- Primary services: digital engineering; data and AI consulting; cloud and platform modernization; software development; managed engineering services
+- Customer segment: B2B: large enterprises in retail, consumer goods, finance, technology and media
+- End markets: retail and consumer goods; financial services; technology, media and telecom; manufacturing and automotive; healthcare
+- Revenue model: service fees: time-and-materials engineering and consulting work billed by hours; project or contract: fixed-price projects and long-term engagements
+- Value chain position: service provider: uses engineering talent to build digital solutions for enterprise clients
+- Geography served: global: US clients mainly, plus Europe, delivery centers in Eastern Europe, Serbia, Poland, India, Mexico and others
+- Product specialization: related lines: data/AI, cloud, and software engineering consulting sharing enterprise clients and teams
+- Distribution channels: direct sales: direct sales to enterprise clients with long-term relationships
+- Regulatory exposure: low: normal business and data privacy rules, some client-driven compliance in finance and healthcare
+- Sub-sector: AI-focused digital engineering and IT consulting services
+
+C3: Information Services Group, Inc. (www.isg-one.com)
+- Core offering: Global technology research and advisory firm that provides sourcing advisory, managed services, digital transformation and cloud consulting, and research to large enterprises and public-sector organizations. It delivers through consultants and analysts, and sells subscription research and market data.
+- Primary products: subscription research and market intelligence reports; sourcing data and benchmarking tools
+- Primary services: technology sourcing advisory; digital transformation consulting; cloud and network advisory; managed governance and risk services; research and events
+- Customer segment: B2B: large corporations, technology and service providers, and private institutions; B2G: public-sector agencies and government bodies
+- End markets: banking and financial services; manufacturing; healthcare; energy and utilities; public sector; telecommunications
+- Revenue model: service fees: advisory and consulting engagements billed by time or fixed fee; subscription: research and market intelligence subscriptions; project or contract: managed services and multi-month transformation projects; other: event and conference fees
+- Value chain position: service provider: consultants and analysts advise enterprises and governments on technology sourcing and transformation
+- Geography served: global: Americas, Europe, Asia-Pacific and Middle East, with offices in many countries
+- Product specialization: related lines: sourcing advisory, digital transformation consulting, managed services and research sharing technology buyers
+- Distribution channels: direct sales: consultants and account teams selling to enterprise and government clients; online: research subscription portal and digital events
+- Regulatory exposure: low: normal business rules, data privacy and government procurement rules apply
+- Sub-sector: IT sourcing advisory; technology research and benchmarking; AI strategy consulting
+
+C4: Jacobs Solutions Inc. (www.jacobs.com)
+- Core offering: Provides consulting, engineering, design, project and program management, and construction management services. Clients are governments and private companies in infrastructure, water, environmental, advanced facilities and energy sectors. Delivered by project teams of engineers, scientists and technologists.
+- Primary products: none
+- Primary services: engineering and design; project and program management; construction management; environmental and water consulting; advisory and technology consulting
+- Customer segment: B2G: federal, state and local agencies, transportation authorities, defense and space agencies, municipal water utilities; B2B: semiconductor, life sciences, energy, industrial and utility companies
+- End markets: transportation infrastructure; water; environmental; advanced manufacturing (semiconductors, life sciences); energy and power; defense and space
+- Revenue model: service fees: professional services billed on time-and-materials or cost-plus bases; project or contract: fixed-price and long-term contracts for design, program and construction management
+- Value chain position: service provider: engineering and project delivery expertise sold to public agencies and private corporations
+- Geography served: global: United States, United Kingdom, Europe, Australia, Middle East, Asia and Canada
+- Product specialization: related lines: infrastructure and advanced facilities, water, environmental, and energy consulting and engineering services
+- Distribution channels: direct sales: competitive bids, framework contracts and long-term relationships with government and corporate clients
+- Regulatory exposure: medium: government contracting rules, professional engineering licensing, and safety and environmental standards
+- Sub-sector: infrastructure engineering and design; advanced manufacturing facility design; water and environmental consulting
+
+C5: Tetra Tech, Inc. (www.tetratech.com)
+- Core offering: Provides consulting, engineering, program management and technical services focused on water, environment, sustainable infrastructure, renewable energy and international development. Clients are government agencies and commercial businesses. Work is delivered by technical staff through project-based and contract engagements.
+- Primary products: none
+- Primary services: water resources engineering; environmental consulting and remediation; infrastructure design; program and construction management; renewable energy and international development consulting
+- Customer segment: B2G: US federal agencies (EPA, DoD, USAID), state and local governments, municipal utilities; B2B: commercial clients in utilities, energy, mining, and industrial sectors
+- End markets: water; environment; infrastructure; energy and renewables; government and defense; international development
+- Revenue model: service fees: time-and-materials and cost-plus consulting and engineering work; project or contract: fixed-price and long-term government contracts for design, management and remediation
+- Value chain position: service provider: uses professional staff and subcontractors to deliver engineering and consulting to government and commercial clients
+- Geography served: global: United States, Canada, Australia, United Kingdom, and other international markets
+- Product specialization: related lines: water, environment, infrastructure, energy and international development consulting and engineering
+- Distribution channels: direct sales: direct bidding and contracts with government agencies and commercial clients
+- Regulatory exposure: medium: environmental and engineering services subject to EPA rules, professional licensing and government contracting regulations (FAR)
+- Sub-sector: water and environmental engineering consulting; government technical services; sustainable infrastructure design
+
+C6: TIC Solutions, Inc. (tics.com)
+- Core offering: Provides tech-enabled testing, inspection, certification and compliance services plus engineering and design services for critical assets and infrastructure. Serves industrial, energy, utility, infrastructure and commercial building clients across the asset lifecycle, delivered by field technicians, engineers and labs.
+- Primary products: proprietary software
+- Primary services: nondestructive testing and inspection; engineering design; building systems commissioning; materials engineering and lab testing; rope access and drone geospatial analytics
+- Customer segment: B2B: industrial, energy, midstream, renewables, data center and commercial facility owners; B2G: public infrastructure and public sector facility owners
+- End markets: industrials; energy and midstream; utilities; infrastructure; data centers and commercial buildings
+- Revenue model: service fees: inspection, testing, certification and compliance work billed to asset owners; project or contract: engineering design, commissioning and project management engagements
+- Value chain position: service provider: takes in technician and engineering labor and technology, sells inspection and engineering services to asset owners
+- Geography served: global: Global reach with local offices, parent of Acuren and NV5, principally North America
+- Product specialization: related lines: testing and inspection, certification and compliance, and engineering and design services for assets
+- Distribution channels: direct sales: direct engagements with asset owners and operators through local offices
+- Regulatory exposure: medium: inspection and certification work under safety, building code and industrial standards, professional engineering licensing
+- Sub-sector: testing, inspection, certification; infrastructure engineering consulting

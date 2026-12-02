@@ -1,0 +1,205 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Spanish Broadcasting System, Inc. (www.spanishbroadcasting.com)
+- Core offering: Owns and operates Spanish-language radio stations in major US Hispanic markets such as New York, Los Angeles, Miami, Chicago and Puerto Rico. Sells advertising airtime to businesses and runs digital, streaming and live event offerings that reach Hispanic audiences.
+- Primary products: none
+- Primary services: radio broadcasting; advertising airtime; digital and streaming media; live entertainment events
+- Customer segment: B2B: national and local advertisers and advertising agencies targeting Hispanic audiences
+- End markets: advertising; media and entertainment; Hispanic consumer marketing
+- Revenue model: advertising: on-air spots, digital advertising and sponsorships sold to advertisers; other: event ticketing and sponsorship revenue from live concerts and promotions
+- Value chain position: asset operator: owns and operates FM radio stations and licenses, broadcasting content to listeners and selling airtime to advertisers
+- Geography served: US regional: Major Hispanic markets including New York, Los Angeles, Miami, Chicago, San Francisco and Puerto Rico
+- Product specialization: related lines: Spanish-language radio, digital streaming and live events aimed at Hispanic audiences
+- Distribution channels: own locations: over-the-air radio stations owned and operated; online: streaming, websites and mobile apps; direct sales: in-house sales staff selling airtime to advertisers and agencies
+- Regulatory exposure: high: broadcast licenses and ownership rules regulated by the FCC
+- Sub-sector: Spanish-language Hispanic radio broadcasting; live concerts and events; Hispanic digital audio
+
+Candidates:
+
+C1: AMC Global Media Inc. (www.amcnetworks.com)
+- Core offering: Operates cable television networks and subscription streaming services featuring scripted series, films and genre content. It also produces and licenses original programming to third-party distributors and platforms. Customers are pay-TV distributors, advertisers, streaming subscribers and content licensees.
+- Primary products: cable television channels; subscription streaming services; original series and films; licensed content
+- Primary services: television programming distribution; advertising sales; content production and licensing; film distribution
+- Customer segment: B2B: cable, satellite and virtual pay-TV distributors, advertisers, streaming platforms licensing content; B2C: streaming subscribers paying for genre-focused services
+- End markets: television; streaming entertainment; advertising; film distribution
+- Revenue model: service fees: carriage fees paid by pay-TV distributors for networks; advertising: ad sales on cable networks and streaming services; subscription: direct-to-consumer streaming subscriptions; licensing or royalties: licensing of original content to other distributors and platforms
+- Value chain position: brand owner: owns networks and streaming brands, programming sold to distributors, advertisers and viewers; service provider: produces and licenses original content to third-party platforms
+- Geography served: global: US primary market, plus streaming and networks in UK, Europe and other international markets
+- Product specialization: related lines: cable networks, genre streaming services and content studio/licensing
+- Distribution channels: partners / resellers: cable, satellite and virtual pay-TV operators carrying networks, streaming bundles and app marketplaces; online: direct-to-consumer streaming apps and websites; direct sales: advertising sales to brands and agencies, content licensing deals
+- Regulatory exposure: medium: broadcast content, advertising and data privacy rules including FCC-related carriage rules and FTC
+- Sub-sector: cable networks and niche streaming services; original content studio
+
+C2: Live Nation Entertainment, Inc. (www.livenationentertainment.com)
+- Core offering: Promotes and produces live music concerts and festivals, operates venues, and sells tickets through its ticketing platform. It also sells sponsorships and advertising to brands. Customers are fans, artists, venues and corporate sponsors.
+- Primary products: concert and festival tickets; ticketing software; sponsorship packages; venue food, beverage and merchandise
+- Primary services: concert promotion and production; ticketing services; venue operation and management; artist management; sponsorship and advertising sales
+- Customer segment: B2C: concert and festival attendees buying tickets and venue concessions; B2B: artists, event organizers, venue owners using ticketing, and corporate sponsors and advertisers
+- End markets: live music; entertainment; sports and theater ticketing; advertising and sponsorship
+- Revenue model: service fees: concert promotion revenue from ticket sales, venue rentals and artist show costs; transaction or usage fees: ticketing service fees per ticket sold; other: sponsorship and advertising fees from brands; product sales: food, beverage and merchandise at venues and festivals
+- Value chain position: service provider: books artists, promotes and produces shows, sold to fans; asset operator: owns and operates amphitheaters, clubs and theaters hosting events; software / platform: ticketing marketplace serving venues and promoters, selling to fans
+- Geography served: global: North America, Europe, Latin America, Asia-Pacific and other markets in dozens of countries
+- Product specialization: related lines: concerts, ticketing, and sponsorship and advertising, all around live events
+- Distribution channels: online: ticketing websites and mobile apps selling tickets to fans; own locations: owned and operated amphitheaters, theaters and clubs; direct sales: sponsorship sales teams and ticketing sales to venues
+- Regulatory exposure: medium: antitrust scrutiny by DOJ and FTC, consumer ticketing and fee rules, venue safety and liquor licensing
+- Sub-sector: live concert promotion; ticketing platform; music sponsorship
+
+C3: Madison Square Garden Entertainment Corp. (www.msgentertainment.com)
+- Core offering: Owns and operates live entertainment venues in New York and Chicago, including Madison Square Garden, Radio City Music Hall and several theaters. It earns money from ticketed events, venue rentals, sponsorships, food and beverage sales, and a hospitality business of restaurants, nightclubs and day clubs. It also produces live shows such as the Christmas Spectacular.
+- Primary products: event tickets; food and beverage; merchandise; sponsorship and signage packages
+- Primary services: live event hosting; venue licensing to sports teams and promoters; restaurant and nightclub operation; live show production
+- Customer segment: B2C: concertgoers, sports fans, theater audiences, restaurant and nightlife patrons; B2B: sports teams, concert promoters, corporate sponsors and advertisers, event renters
+- End markets: live entertainment; sports; hospitality and nightlife; advertising and sponsorship
+- Revenue model: transaction or usage fees: ticket sales and venue license fees from events and sports teams; product sales: food, beverage and merchandise sold at venues and restaurants; other: sponsorship, signage and suite and club rights fees
+- Value chain position: asset operator: owns and runs arenas and theaters, hosting events for fans, promoters and teams; service provider: operates restaurants, nightclubs and day clubs for consumers; brand owner: produces and markets live shows sold to audiences
+- Geography served: US regional: New York City and Chicago venues, hospitality venues in several US cities, plus a few international locations
+- Product specialization: related lines: live entertainment venues, show production and hospitality venues sharing audiences and brands
+- Distribution channels: own locations: owned venues, restaurants, nightclubs and day clubs; online: ticket sales through its own sites and ticketing platforms; direct sales: sponsorship, suite and corporate hospitality sales
+- Regulatory exposure: medium: liquor licensing, building safety and occupancy rules, labor rules, and local permits for venues and nightlife
+- Sub-sector: live entertainment venues; sports and concert events
+
+C4: OUTFRONT Media Inc. (www.outfrontmedia.com)
+- Core offering: Owns and operates out-of-home advertising displays, including billboards, transit displays and digital screens. Sells advertising space to brands and agencies in the US and Canada. Displays sit on leased or franchised sites such as roadsides, subways, buses and rail stations.
+- Primary products: none
+- Primary services: billboard advertising; transit advertising; digital display advertising; sponsorship and experiential advertising
+- Customer segment: B2B: advertisers, brands and advertising agencies
+- End markets: advertising; media; retail; entertainment; consumer brands
+- Revenue model: advertising: fees from advertisers for display space on billboards, transit and digital displays
+- Value chain position: asset operator: owns and operates billboards and transit displays on leased land and transit franchises, selling space to advertisers
+- Geography served: North America: United States, including major markets like New York, and Canada
+- Product specialization: related lines: billboards, transit advertising and digital displays
+- Distribution channels: direct sales: in-house sales teams selling to advertisers and agencies; agents / brokers: advertising agencies and media buyers; online: programmatic platforms for digital displays
+- Regulatory exposure: medium: billboard zoning and permitting by local and state governments, federal highway advertising rules
+- Sub-sector: out-of-home advertising; billboards, transit and digital media
+
+C5: Urban One, Inc. (www.urban1.com)
+- Core offering: Urban One is a media company targeting Black Americans and urban audiences. It operates radio stations, the TV One and CLEO TV cable networks, and digital media properties, earning money mainly from advertising and distribution fees.
+- Primary products: radio programming; cable television networks; digital content; podcasts
+- Primary services: radio broadcasting; advertising sales; digital marketing; event production
+- Customer segment: B2B: advertisers and agencies, cable and satellite distributors; B2C: radio listeners, TV viewers and digital audiences
+- End markets: advertising; broadcast media; cable television; digital media
+- Revenue model: transaction or usage fees: carriage fees from cable and satellite operators; other: advertising spots and sponsorships on radio, TV and digital
+- Value chain position: asset operator: owns and operates radio stations, TV networks and digital properties, selling airtime to advertisers; service provider: produces and licenses content for audiences and distributors
+- Geography served: US national: Radio in major urban US markets, TV One distributed nationally
+- Product specialization: related lines: radio, cable TV and digital media, all aimed at Black audiences
+- Distribution channels: own locations: owned radio stations broadcasting in urban markets; partners / resellers: cable and satellite operators carrying TV One and CLEO TV; online: streaming, websites, apps and podcasts
+- Regulatory exposure: high: FCC licensing and rules for radio broadcasting
+- Sub-sector: urban radio broadcasting; Black-targeted cable TV; digital media

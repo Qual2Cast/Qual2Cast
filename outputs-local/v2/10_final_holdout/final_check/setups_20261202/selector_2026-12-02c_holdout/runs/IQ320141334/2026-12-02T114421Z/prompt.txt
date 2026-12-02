@@ -1,0 +1,247 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Herc Holdings Inc. (hercrentals.com)
+- Core offering: Rents construction, industrial and infrastructure equipment to contractors, industrial firms, municipalities and event organizers. Also sells used equipment, parts and supplies, and provides engineered equipment solutions. Delivers through a network of branches and a company-owned rental fleet.
+- Primary products: used rental equipment; contractor supplies; parts and accessories
+- Primary services: aerial work platform rental; earthmoving equipment rental; specialty equipment rental (power, climate control, pumps); engineered equipment solutions; safety services
+- Customer segment: B2B: construction contractors, industrial and manufacturing firms, facility operators, event and entertainment companies; B2G: municipalities and government infrastructure projects
+- End markets: construction; infrastructure; industrial and manufacturing; energy and petrochemical; events and entertainment
+- Revenue model: rental or leasing: equipment rental fees for aerial lifts, earthmoving, power and specialty equipment; product sales: sales of used rental equipment, parts, supplies and merchandise; service fees: delivery, fuel, damage waivers and engineered solutions services
+- Value chain position: asset operator: owns and operates a rental fleet bought from equipment manufacturers, rented to contractors and industrial customers; distributor: resells used equipment, parts and supplies to customers and dealers
+- Geography served: North America: United States and Canada, with branches across both countries
+- Product specialization: related lines: general construction equipment rental, specialty rental, engineered solutions and used equipment sales
+- Distribution channels: own locations: company-operated rental branches and specialty locations; direct sales: national and key account sales teams; online: website and app for rentals and account management
+- Regulatory exposure: medium: equipment safety, emissions and transport rules from OSHA, EPA and DOT, environmental rules on fuel and fleet
+- Sub-sector: general and specialty equipment rental; entertainment equipment rental
+
+Candidates:
+
+C1: Astec Industries, Inc. (www.astecindustries.com)
+- Core offering: Designs and manufactures equipment for road building, aggregate crushing and screening, asphalt plants, and related infrastructure work, plus specialty equipment such as horizontal directional drills and wood processing machines. Sells mainly to contractors, quarry and mining operators and government agencies through dealers and direct sales. Also supplies replacement parts.
+- Primary products: asphalt plants; aggregate crushing and screening equipment; pavers and road-building machines; horizontal directional drills; wood chippers and grinders; replacement parts
+- Primary services: none
+- Customer segment: B2B: road contractors, quarries, aggregate producers, mining operators, utility and tree-care contractors; B2G: government agencies and municipalities buying road maintenance and infrastructure equipment
+- End markets: road construction; infrastructure; aggregates and mining; utilities; forestry and biomass
+- Revenue model: product sales: new equipment sold to contractors and producers, plus replacement parts
+- Value chain position: OEM / manufacturer: builds heavy equipment from purchased steel and components, sold to contractors, producers and dealers
+- Geography served: global: North America primarily, plus Europe, Latin America, Middle East, Africa, Asia and Australia
+- Product specialization: related lines: infrastructure equipment: asphalt, aggregate processing, road building, underground drilling and wood processing
+- Distribution channels: distributors / dealers: independent dealer network for equipment and parts; direct sales: sales to large contractors, quarry operators and government customers
+- Regulatory exposure: medium: equipment emissions and safety standards such as EPA engine rules and OSHA, trade and tariff rules
+- Sub-sector: asphalt plants; aggregate processing and road construction equipment
+
+C2: Cactus, Inc. (www.cactuswhd.com)
+- Core offering: Designs and manufactures wellheads and well completion equipment, notably the SafeDrill wellhead and frac-related pressure control equipment, for oil and gas operators and pressure pumpers. Also rents and services spoolable pipe and surface equipment at the well site. Manufactures in company-owned facilities.
+- Primary products: wellheads; frac pressure control equipment; spoolable pipe; spare parts
+- Primary services: equipment rental; field service and repair; wellsite installation support
+- Customer segment: B2B: oil and gas exploration and production operators, pressure pumping service companies
+- End markets: oil and gas exploration and production; hydraulic fracturing; well completions
+- Revenue model: rental or leasing: rental of wellhead and pressure control equipment per job; product sales: wellheads and spoolable pipe sold to operators; service fees: field service, installation, and repair
+- Value chain position: OEM / manufacturer: builds wellheads and pressure control equipment from purchased steel and components, sold to operators and pressure pumpers; asset operator: owns rental fleet of wellheads and spoolable pipe deployed at customer well sites
+- Geography served: North America: US basins such as Permian, plus Canada and some Australia operations
+- Product specialization: related lines: wellheads, spoolable pipe, and related rental and service for well completions
+- Distribution channels: direct sales: direct sales and field service teams serving operators and pressure pumpers
+- Regulatory exposure: medium: oilfield equipment standards such as API specifications, plus environmental and workplace safety rules
+- Sub-sector: oil and gas wellheads and pressure control equipment; wellhead rental and field service
+
+C3: Deere & Company (www.deere.com/en)
+- Core offering: Designs and manufactures agricultural machinery, construction and forestry equipment, and turf and compact utility equipment. Sells mainly through independent dealers to farmers, contractors and consumers, and offers precision technology and financing.
+- Primary products: agricultural tractors and combines; construction and forestry equipment; compact utility tractors and turf mowers; precision agriculture technology; replacement parts
+- Primary services: equipment financing; precision technology and fleet data subscriptions; equipment leasing and insurance
+- Customer segment: B2B: farmers, agricultural producers, construction contractors, forestry operators, landscapers; B2C: homeowners and rural landowners buying compact tractors and mowers; B2G: municipalities and public works agencies buying construction and turf equipment
+- End markets: agriculture; construction; forestry; turf care and landscaping; infrastructure
+- Revenue model: product sales: new equipment and parts sold to dealers and customers; interest or premiums: financing interest on retail and wholesale equipment loans and leases; subscription: precision agriculture and connectivity software services
+- Value chain position: OEM / manufacturer: builds machinery from purchased steel, components and engines, sold via dealers to farmers and contractors; financial intermediary: captive finance arm lending to dealers and customers; brand owner: owns the equipment brand and technology platforms
+- Geography served: global: North America, South America, Europe, Asia, Africa and Australia
+- Product specialization: related lines: agricultural, construction and forestry, turf equipment, plus captive financing
+- Distribution channels: distributors / dealers: independent dealer network selling equipment and parts; direct sales: large-account and some government sales; online: online parts ordering and some consumer products; third-party retail: home improvement retailers selling some residential turf products
+- Regulatory exposure: medium: engine emissions rules (EPA, EU), equipment safety standards, trade rules, and financial services regulation for its finance arm
+- Sub-sector: agricultural machinery; construction and forestry equipment; turf equipment
+
+C4: Drilling Tools International Corporation (www.drillingtools.com)
+- Core offering: Rents and sells downhole drilling tools and related equipment to oil and gas exploration and production companies and directional drilling service providers. It also provides inspection, repair and directional drilling tool services from a network of service locations.
+- Primary products: downhole drilling tools; drill pipe and drill string components; directional drilling tools; used and new tool sales
+- Primary services: drilling tool rental; tool inspection and repair; directional drilling services; fishing and wellbore services
+- Customer segment: B2B: oil and gas operators, drilling contractors and directional drilling service companies
+- End markets: oil and gas exploration and production; directional and horizontal drilling; geothermal
+- Revenue model: rental or leasing: rental of downhole drilling tools to drillers and operators; product sales: sales of new and used drilling tools; service fees: inspection, repair and directional drilling services
+- Value chain position: asset operator: owns and rents a fleet of drilling tools to drillers and operators; service provider: inspects, repairs and supports tools and wellbore operations for oilfield customers; OEM / manufacturer: manufactures some proprietary tools sold or rented to oilfield customers
+- Geography served: global: United States shale basins plus Canada, Latin America, Europe, Middle East and other international markets
+- Product specialization: related lines: tool rentals, tool sales and directional drilling services for drilling operations
+- Distribution channels: direct sales: sales and rental staff serving operators and drilling contractors; own locations: service and rental facilities in oil-producing regions
+- Regulatory exposure: medium: oilfield operations subject to environmental, safety (OSHA) and international trade rules
+- Sub-sector: oilfield downhole tool rental and inspection services
+
+C5: DXP Enterprises, Inc. (www.dxpe.com)
+- Core offering: Distributes maintenance, repair and operating (MRO) products and provides related services to industrial customers. Also sells pumps, water and wastewater systems, and supply chain services. Sells through branches, service centers and direct sales teams.
+- Primary products: industrial MRO supplies; pumps and pump packages; bearings and power transmission products; safety products; water and wastewater equipment
+- Primary services: pump repair and fabrication; safety services; supply chain and inventory management; equipment maintenance and technical support
+- Customer segment: B2B: industrial, energy, construction, food and beverage and manufacturing customers; B2G: municipal water and wastewater utilities
+- End markets: oil and gas; general industrial manufacturing; water and wastewater; food and beverage; construction; chemicals
+- Revenue model: product sales: MRO supplies, pumps, bearings, safety products and water equipment; service fees: repair, maintenance, safety services and supply chain management; project or contract: engineered pump packages and water system projects
+- Value chain position: distributor: buys MRO products from manufacturers, sells to industrial end users; service provider: repairs and maintains pumps and equipment, provides safety services; OEM / manufacturer: fabricates and packages pump systems from purchased components
+- Geography served: North America: United States and Canada, with some operations in other regions
+- Product specialization: related lines: MRO distribution, pumps and water systems, and supply chain services, all for industrial customers
+- Distribution channels: own locations: branches and service centers; direct sales: field sales teams and national accounts; online: e-commerce and procurement platforms
+- Regulatory exposure: medium: workplace safety (OSHA), environmental rules, and trade and transport regulations
+- Sub-sector: MRO industrial distribution; pumps and rotating equipment; supply chain services
+
+C6: Federal Signal Corporation (www.federalsignal.com)
+- Core offering: Designs and manufactures street sweepers, sewer cleaners, hydro-excavation trucks, vacuum trucks, dump truck bodies, and safety and signaling equipment. Sells mainly to municipalities, contractors and industrial customers through dealers and direct sales, and supplies aftermarket parts and service.
+- Primary products: street sweepers; sewer cleaning and hydro-excavation trucks; industrial vacuum loaders; dump truck bodies and trailers; warning lights, sirens and public safety equipment
+- Primary services: aftermarket parts and repair service; equipment rental; used equipment sales
+- Customer segment: B2G: municipalities, airports, police, fire and emergency agencies; B2B: contractors, industrial operators, utilities, rental firms
+- End markets: municipal infrastructure; construction; industrial cleaning; public safety; utilities
+- Revenue model: product sales: specialty vehicles, bodies and safety equipment; service fees: aftermarket parts, repair and maintenance; rental or leasing: equipment rentals
+- Value chain position: OEM / manufacturer: builds vehicles and equipment from chassis and purchased components, sold to governments and contractors; service provider: parts, repair and rental support for installed equipment
+- Geography served: global: United States and Canada primarily, plus Europe and other international markets
+- Product specialization: related lines: environmental solutions vehicles, safety and security systems, and specialty vehicles sharing municipal customers
+- Distribution channels: distributors / dealers: independent dealer network for sweepers, trucks and safety products; direct sales: sales to large municipal and industrial accounts; own locations: company-owned service and rental centers
+- Regulatory exposure: medium: vehicle emissions and safety standards (EPA, CARB, DOT), plus public procurement rules
+- Sub-sector: municipal sewer cleaners and street sweepers; truck bodies; safety signaling
+
+C7: Solaris Energy Infrastructure, Inc. (www.solaris-energy.com)
+- Core offering: Provides mobile gas-turbine and reciprocating power generation fleets, rented on contract to data centers, utilities and industrial customers. Also manufactures and rents proppant-handling equipment (mobile storage and conveyance systems) to oil and gas well completion operators. Equipment is built at its own facilities and deployed and serviced by company crews.
+- Primary products: mobile power generation units; proppant storage and handling systems
+- Primary services: on-site power generation; equipment rental and field logistics; equipment maintenance and operation
+- Customer segment: B2B: data center developers, utilities, industrial users, oil and gas exploration and production and pressure pumping companies
+- End markets: data centers; electric power; oil and gas; industrial
+- Revenue model: rental or leasing: contracted monthly fees for power generation fleets and proppant-handling systems; service fees: field services, logistics and operating support; product sales: occasional sales of manufactured equipment
+- Value chain position: asset operator: owns and operates mobile power fleets and proppant systems rented to data center, utility and energy customers; OEM / manufacturer: assembles proppant handling equipment using purchased components
+- Geography served: US national: Permian Basin and other US shale basins, data center and power sites across the United States
+- Product specialization: related lines: mobile power generation and proppant handling equipment, both rented to energy-related customers
+- Distribution channels: direct sales: long-term contracts directly with data center, utility and oilfield customers
+- Regulatory exposure: medium: air emissions permitting for power generation turbines (EPA, state agencies), workplace safety and oilfield rules
+- Sub-sector: owned behind-the-meter power generation for data centers; oilfield power and logistics equipment rental
+
+C8: UniFirst Corporation (www.unifirst.com)
+- Core offering: Designs, manufactures, rents and sells work uniforms, protective clothing, floor mats, towels and restroom supplies to businesses. Garments are laundered, repaired and delivered to customers on a weekly route-based service from its own plants and branches.
+- Primary products: work uniforms; protective and flame-resistant clothing; floor mats; towels and linens; restroom supplies
+- Primary services: uniform rental and laundering; floor mat and linen service; restroom and facility supplies service; first aid and safety supplies; cleanroom garment services
+- Customer segment: B2B: manufacturers, auto services, food processors, healthcare, hospitality, retailers, and cleanroom customers
+- End markets: manufacturing; automotive services; food processing; healthcare; hospitality and retail
+- Revenue model: rental or leasing: recurring weekly rental of uniforms, mats and linens under multi-year contracts; product sales: direct sale of garments and cleanroom products; service fees: laundering, repair, and replacement of rental items
+- Value chain position: service provider: launders, delivers and services rented garments and mats for business customers; OEM / manufacturer: makes garments in own and contracted plants for rental programs and sale; asset operator: owns rental garment inventory, laundry plants and delivery fleets serving businesses
+- Geography served: North America: United States and Canada, plus Europe, manufacturing in Mexico and Central America
+- Product specialization: related lines: uniform rental, mats and linens, restroom supplies, first aid, and cleanroom garments
+- Distribution channels: direct sales: employed route sales and service representatives selling to business customers; own locations: company-operated laundry plants and customer service centers
+- Regulatory exposure: medium: environmental wastewater rules, OSHA workplace safety standards, and garment flame-resistance standards
+- Sub-sector: uniform rental; facility services supplies; workwear and safety products

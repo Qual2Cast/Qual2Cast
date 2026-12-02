@@ -1,0 +1,205 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Jerash Holdings (US), Inc. (www.jerashholdings.com)
+- Core offering: Manufactures sportswear and outerwear garments, mainly knit and woven activewear, for large international apparel brands and retailers. Production is done in its own factories in Jordan, with additional capacity in Vietnam and Bangladesh through other facilities, and delivered to customers worldwide.
+- Primary products: athletic apparel; outerwear; jackets; pants and shorts; knit tops
+- Primary services: none
+- Customer segment: B2B: large global apparel brands and retailers, such as VF Corporation, Columbia, Hanesbrands and Skechers
+- End markets: sportswear; outdoor apparel; fashion retail
+- Revenue model: product sales: garments made to order for brand and retail customers, priced per unit
+- Value chain position: OEM / manufacturer: buys fabric and trims and cuts and sews garments in own factories, selling to apparel brands and retailers
+- Geography served: global: Production in Jordan, Vietnam and Bangladesh, sales mainly to the US, plus Europe and Asia
+- Product specialization: related lines: knit and woven activewear, outerwear and other casual garments
+- Distribution channels: direct sales: sold directly to apparel brand and retailer customers under supply contracts and purchase orders
+- Regulatory exposure: medium: Trade and tariff rules, the US-Jordan free trade agreement, labor and customs compliance, and environmental rules
+- Sub-sector: contract manufacturing of sportswear and outerwear apparel
+
+Candidates:
+
+C1: Carter's, Inc. (www.carters.com)
+- Core offering: Designs, sources and markets apparel, sleepwear, bedding and accessories for babies and young children under its own brands. Sells through its own retail stores and websites, wholesale customers and licensees. Products are made by third-party contract manufacturers.
+- Primary products: baby and children's apparel; sleepwear; playwear; bedding and accessories; layette and gifts
+- Primary services: none
+- Customer segment: B2C: parents and gift-givers buying baby and children's clothing; B2B: department stores, mass-market retailers and international wholesale partners
+- End markets: children's apparel; baby products; retail
+- Revenue model: product sales: apparel sold in own stores, online and to wholesale customers; licensing or royalties: royalties from licensees for brand-name products
+- Value chain position: brand owner: designs and markets brands, sourcing from contract manufacturers, sold to consumers and retailers; retailer: operates branded retail stores and e-commerce sites selling to consumers
+- Geography served: global: United States, Canada, Mexico, plus international wholesale and licensing partners
+- Product specialization: related lines: baby, toddler and kids apparel and accessories across several brands
+- Distribution channels: own locations: company-operated branded retail stores; online: carters.com and brand e-commerce sites; third-party retail: department stores, mass-market and specialty retailers; partners / resellers: international wholesale and licensing partners
+- Regulatory exposure: medium: children's product safety rules (CPSC, CPSIA), flammability and labeling standards, customs and trade tariffs
+- Sub-sector: baby and children's apparel; baby gear and accessories
+
+C2: Deckers Outdoor Corporation (www.deckers.com)
+- Core offering: Designs, markets and sells footwear, apparel and accessories under brands such as UGG and HOKA, plus Teva and others. Products are made by third-party contract manufacturers and sold to consumers through wholesale partners, own stores and e-commerce.
+- Primary products: casual and sheepskin footwear; performance running and trail footwear; sandals; apparel and accessories
+- Primary services: none
+- Customer segment: B2C: individual consumers buying footwear and apparel via own stores and websites; B2B: wholesale retailers, department stores, specialty and sporting goods stores, international distributors
+- End markets: footwear; fashion apparel; running and outdoor athletics; consumer retail
+- Revenue model: product sales: footwear and apparel sold wholesale to retailers and distributors, and direct to consumers through own stores and e-commerce
+- Value chain position: brand owner: designs and markets branded footwear made by contract manufacturers, sold to retailers and consumers; retailer: operates own retail stores and e-commerce sites selling its brands to consumers
+- Geography served: global: United States, Europe, Asia Pacific, and other international markets via distributors
+- Product specialization: related lines: footwear brands (UGG, HOKA, Teva and others) with related apparel and accessories
+- Distribution channels: third-party retail: department stores, specialty footwear and sporting goods retailers; own locations: company-operated brand retail stores and outlets; online: brand e-commerce websites; distributors / dealers: international distributors in markets without direct operations
+- Regulatory exposure: medium: import tariffs and customs rules, product safety and chemical rules, labor standards in sourcing, data privacy laws
+- Sub-sector: branded lifestyle and performance footwear
+
+C3: Englewood Lab, Inc. (www.englewoodlab.com)
+- Core offering: Develops and manufactures cosmetic products for beauty brand clients, offering formulation R&D and production at its Totowa, New Jersey factory. Works with customers on product development, manufacturing and handling.
+- Primary products: private-label cosmetics; color cosmetics; skin care products; cosmetic formulations
+- Primary services: cosmetics R&D and formulation; contract manufacturing; product development; quality testing
+- Customer segment: B2B: cosmetics and beauty brand companies seeking development and manufacturing partners
+- End markets: cosmetics; beauty and personal care
+- Revenue model: product sales: manufactured cosmetic products made to client specifications; project or contract: product development and R&D projects for clients
+- Value chain position: OEM / manufacturer: buys raw materials and packaging, formulates and manufactures cosmetics for brand clients
+- Geography served: global: US and Asian markets, with Totowa NJ factory and Korean affiliate R&D labs
+- Product specialization: related lines: cosmetic R&D, formulation and contract manufacturing across product categories
+- Distribution channels: direct sales: sold directly to brand clients under contract
+- Regulatory exposure: medium: cosmetics manufacturing subject to FDA rules and global regulatory compliance
+- Sub-sector: contract cosmetics R&D and manufacturing (private label)
+
+C4: G-III Apparel Group, Ltd. (www.giii.com)
+- Core offering: Designs, sources and markets apparel and accessories under licensed and owned brands, mainly to department stores, specialty retailers and off-price chains. It also sells through its own retail stores and e-commerce sites. Products are made by third-party contract manufacturers.
+- Primary products: men's and women's outerwear; dresses; sportswear; suits; footwear, handbags and accessories
+- Primary services: none
+- Customer segment: B2B: department stores, specialty retailers, off-price retailers, and mass merchants buying wholesale; B2C: shoppers buying through company-operated stores and e-commerce sites
+- End markets: apparel; fashion accessories; footwear; sports and lifestyle licensed merchandise
+- Revenue model: product sales: wholesale apparel and accessories sold to retailers; product sales: direct-to-consumer sales through own stores and websites
+- Value chain position: brand owner: designs and markets owned and licensed brands, using third-party manufacturers, selling to retailers and consumers; retailer: operates outlet and brand stores and e-commerce sites selling to consumers
+- Geography served: global: Primarily United States, with sales in Canada, Europe and other international markets
+- Product specialization: related lines: apparel, footwear and accessories across owned and licensed brands
+- Distribution channels: third-party retail: department stores, specialty stores, off-price and mass retailers; own locations: company-operated outlet and brand stores; online: company-owned brand e-commerce sites
+- Regulatory exposure: medium: Customs and import tariffs, product safety and labeling rules, and labor standards in sourcing
+- Sub-sector: branded fashion apparel; licensed and owned brand portfolio; outerwear
+
+C5: Vince Holding Corp. (www.vince.com)
+- Core offering: Designs and sells contemporary luxury apparel and accessories for women and men under the Vince brand. Products are made by third-party manufacturers and sold to department and specialty stores, and directly to consumers through own stores and e-commerce.
+- Primary products: women's apparel; men's apparel; cashmere knitwear; handbags and accessories; footwear
+- Primary services: none
+- Customer segment: B2C: individual consumers buying through own stores and e-commerce; B2B: department stores and specialty retailers buying wholesale
+- End markets: premium and luxury fashion apparel; accessories
+- Revenue model: product sales: wholesale sales of apparel to department and specialty stores; product sales: direct-to-consumer sales via retail stores and e-commerce; licensing or royalties: brand licensing for categories such as footwear and fragrance
+- Value chain position: brand owner: designs and markets apparel made by third-party contract manufacturers, sold to retailers and consumers; retailer: operates own branded stores and e-commerce sites selling to consumers
+- Geography served: global: Primarily United States, with international wholesale and licensing partners in Europe and Asia
+- Product specialization: related lines: women's and men's apparel, knitwear and accessories under one brand
+- Distribution channels: third-party retail: department stores and specialty retailers; own locations: company-operated branded retail stores; online: brand e-commerce website
+- Regulatory exposure: low: General consumer product, textile labeling, customs and import trade rules
+- Sub-sector: contemporary luxury apparel and accessories
