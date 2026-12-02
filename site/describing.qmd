@@ -11,56 +11,79 @@ from facts import ch3_describing as f
 Results as of `{python} F.AS_OF`.
 :::
 
-::: {.prose-todo}
-**To write** · draft owner: Richard; checked by Fiona (assignments are open, see `site/README.md`)
+To find comps for a target, every company first has to be described in the same terms. We build two descriptions for each company in the universe (@sec-data), both from its name and website: a profile of `{python} f.n_facets` business-model facets, and a set of yes/no questions that we call tags and traits. The facets are what the method compares when it looks for comps (@sec-finding). The tags and traits are newer, and are used to study what makes two companies peers.
 
-Scope: the 12 business-model facets and the economic traits E1-E10, how they are filled and checked.
+## The facets
 
-Facts available:
+A facet is one characteristic of a business model. Together, the `{python} f.n_facets` facets record what a company sells and to whom, how it earns money, where it operates, how its products reach customers, and how much regulation shapes the business (@tbl-facets). Some are short free text, such as the core offering and the end markets. The others choose from a fixed list of categories, such as the revenue model.
 
-- `f.n_facets` = `{python} f.n_facets`: general facets per company
-- `f.facet_names` = `{python} f.facet_names`: their names, F1 to F12
-- `f.facet_share_model` = `{python} f.facet_share_model`: facet values from model knowledge (of values with a recorded source)
-- `f.n_facet_values_web` = `{python} f.n_facet_values_web`: facet values citing the website
-- `f.n_facet_web_companies` = `{python} f.n_facet_web_companies`: companies with at least one website-sourced value
-- `f.n_facet_unknown` = `{python} f.n_facet_unknown`: facet values left unknown
-- `f.n_tags` = `{python} f.n_tags`: tags (T1-T4)
-- `f.n_traits` = `{python} f.n_traits`: economic traits (E1-E10)
-- `f.n_traits_filled` = `{python} f.n_traits_filled`: companies with both trait rounds filled
-- `f.trait_unknown_max` = `{python} f.trait_unknown_max`: highest unknown share of any trait (full fill)
-- `f.n_trait_known` = `{python} f.n_trait_known`: companies the model said it knew (round 1)
-- `f.n_trait_pages` = `{python} f.n_trait_pages`: companies whose trait prompt had saved page text (a page title counts)
-- `f.trait_test_n` = `{python} f.trait_test_n`: companies in the double-fill test
-- `f.trait_flips_max` = `{python} f.trait_flips_max`: most flips of any question between the two test fills
-- `f.trait_flip_share` = `{python} f.trait_flip_share`: flips over all answers compared (tags and traits, both rounds)
-- `f.trait_test_unknown_max` = `{python} f.trait_test_unknown_max`: most unknowns of any question in a test fill
-- `f.trait_keep_flip_max` = `{python} f.trait_keep_flip_max`, `f.trait_keep_unknown_max` = `{python} f.trait_keep_unknown_max`: keep rule (a question above either is reworded or dropped)
+The list came from the team. Sub-teams each drafted a set of facets from the fields that financial databases use to describe companies, and we kept the ones the drafts had in common.
 
-Figures available:
-
-- @tbl-facets: the twelve facets (02 notebook, section 3.1)
-- @fig-trait-rates: yes / unknown / no share per trait, full fill
-- @tbl-traits: every tag and trait, its question, answers and test flips
-:::
+All of the facets are filled for every company, but not all of them are used to find comps: company size is left out, and a sub-sector facet is added. Both choices are part of how comps are found (@sec-finding).
 
 ```{python}
 #| label: tbl-facets
-#| tbl-cap: "CAPTION TODO"
+#| tbl-cap: "The business-model facets: what each captures, example values, and the categories it chooses from where it has them."
 Markdown(f.facets_table().to_markdown(index=False))
+```
+
+## How the facets are filled
+
+A language model, Claude Sonnet, fills the facets, one company at a time. It never sees industry codes, tickers or financial fields, and it is told not to write financial figures. Each company goes through up to three steps.
+
+1. **Answer from knowledge.** The model is given only the company's name and website address. It first says whether it knows the company. If it does, it fills each facet from what it knows. If it does not, every facet is set to unknown, so that nothing is guessed from the name.
+2. **Fill gaps from the website.** A company with any unknown facet gets a second call that includes the website text we saved (@sec-data). Every line of that text carries a label, and the model must cite the lines it used. Only the facets that were unknown are taken from this call, so page text fills gaps and never replaces what the model knew. For a company the model does not know, the pages are all it may use.
+3. **Check the business split.** A company that runs unrelated businesses gets one profile per business. For these companies a third call checks each business against the saved pages, because what the model knows about a company's structure can be out of date. A business the pages do not show is removed.
+
+Every value records its source. `{python} f.facet_share_model` of the values with a recorded source come from the model's own knowledge. `{python} f.n_facet_values_web` values, spread over `{python} f.n_facet_web_companies` companies, cite the website. `{python} f.n_facet_unknown` values remain unknown, which the model may answer only when it does not know and the pages do not say. The prompt and the raw answer of every call are kept.
+
+## Checking the facets by hand
+
+A filled facet is not necessarily a correct one, so we checked a sample by hand. The steps were:
+
+1. **Sample.** We took a sample of companies and the facet values a model had filled for them.
+2. **Look up.** For each value, a reviewer read the company's website and, where the site did not settle the question, other public sources.
+3. **Label.** The reviewer gave the value one of these labels: correct, partly correct, outdated, wrong, or can't tell.
+4. **Build a benchmark.** The labelled sheet was converted into a file that scores any automated checker with one command. It reports how many facets the checker could rule on, how often it agreed with the reviewers, how many real problems it caught, and how many false alarms it raised.
+
+Three of us did the labelling. Our 10/28 note, quoted at the end of this chapter, reports what we found. Company size had the most errors. The labels describe an earlier fill by a smaller model, so they show where facets tend to go wrong and not how accurate the current fills are.
+
+## What evidence beyond the website adds
+
+Hand checking does not scale to every company, so we also built an automated checker and tested how much it gains from evidence outside the saved pages. It gathers three kinds of evidence: the saved pages, more pages from the company's own site, and web search results. Sources that a private company would not have, such as investor-relations pages, regulatory filings and market-data sites, are dropped, and so are lines with financial or headcount figures. A model then judges each facet against this evidence and must cite the lines behind each verdict. A verdict without a citation does not count.
+
+Search evidence is used to check the facets, not to write them. It helped in two ways. First, it let the checker rule on more facets and catch more out-of-date values. Most of those were businesses a company had already sold, which the saved pages reveal only when they happen to mention the sale. Second, it led to a dedicated check for sold businesses. For every company, lines about a sale are collected from its pages and from targeted searches, and a correction is applied only when the sale is completed, dated and cited. The corrected profiles are kept as a separate table. The profiles the method uses by default are the uncorrected ones.
+
+The checker still misses most of the problems the reviewers found, so it supports the hand check and does not replace it. Its measured performance is in the quoted note.
+
+## Tags and traits
+
+The second description is a set of questions with three possible answers: yes, no or unknown. `{python} f.n_tags` of them are tags and `{python} f.n_traits` are traits (@tbl-traits).
+
+Tags say what kind of company it is: whether products or services are among its main offerings, and whether consumers or organizations are among its main buyers. We use them to look at results for one kind of company at a time. Traits describe a company's economics, for example whether most of its revenue recurs, whether its main customers are large, and whether customers would find it costly to switch away.
+
+The traits were written in two rounds. The second followed from the first: the model's reasons for one first-round question, on cyclical demand, kept turning on two more specific facts, so the second round asks about those directly and adds two traits that matter to private-equity buyers.
+
+The same model answers these questions in separate calls, from the company's name, its website address and an excerpt of the saved website text. It may also use what it knows. A company with several businesses answers for the larger one, and unknown is used only when the answer cannot be told. All `{python} f.n_traits_filled` companies have answers for both rounds. The model said it knew `{python} f.n_trait_known` of them, and `{python} f.n_trait_pages` of the prompts included text from the company's saved pages. No trait is unknown for more than `{python} f.trait_unknown_max` of companies (@fig-trait-rates).
+
+Tags and traits are not used to find comps. They are tested as explanations of what makes a good comp, and @sec-results reports what that test found.
+
+```{python}
+#| label: tbl-traits
+#| tbl-cap: "Every tag and trait: the question the model reads, its answers across all companies, and how often its answer flipped between the two test fills."
+Markdown(f.traits_table().to_markdown(index=False))
 ```
 
 ```{python}
 #| label: fig-trait-rates
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
+#| fig-cap: "Share of companies answering yes, unknown and no to each trait."
+#| fig-alt: "Horizontal stacked bar chart with one bar per trait. Recurring revenue has the highest yes share, about three quarters of companies. Cyclical demand, large customers, mission-critical and asset-heavy are each around two fifths. Big-ticket and people-delivered are a little over a tenth, and maintenance-led, publicly funded and serial acquirer are each about one in twenty. The unknown segment is barely visible on any bar."
 fig = f.trait_rates_figure()
 ```
 
-```{python}
-#| label: tbl-traits
-#| tbl-cap: "CAPTION TODO"
-Markdown(f.traits_table().to_markdown(index=False))
-```
+## Checking the tags and traits
+
+The tags and traits were checked for stability. Before they were filled for every company, each round was tried on `{python} f.trait_test_n` companies, filled twice. A question is useful only if the model gives the same answer both times, so we set a rule before the full fill: a question whose answer flips for more than `{python} f.trait_keep_flip_max` of companies, or is unknown for more than `{python} f.trait_keep_unknown_max`, is reworded or dropped. Every question passed. The most any question flipped was `{python} f.trait_flips_max` of the `{python} f.trait_test_n` companies, and across all questions `{python} f.trait_flip_share` of the answers compared differed between the two fills. No question had more than `{python} f.trait_test_unknown_max` unknown. This test shows that the answers are stable. It does not show that they are correct.
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), sections 2, 3, 5
      and 8; Figure 5.1 is the note's own image. Not edited: the wording and numbers are the note's own, so check.py does
