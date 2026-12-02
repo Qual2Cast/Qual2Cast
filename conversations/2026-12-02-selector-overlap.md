@@ -94,6 +94,10 @@ A, prompt `2026-12-02c` (the agent's rubric guide in one
   targets have no direct comp on their list; a tier-2 fill reaches full coverage only by B3 rank 1, about 4 adjacent
   and 3 not-a-peer of 7 fills. Whether any of these gets the second checking-half look is Michael's call.
 
+## Second look: `2026-12-02c` on the checking half
+
+Criterion fixed and pushed before the runs (mean direct F1 above the unchanged mean 0.776; ledger rows marked SECOND LOOK). **Result:** direct F1 0.808 / 0.817 / 0.821, mean 0.815 against 0.776: **passes** (a second look; all three runs above the unchanged mean, the mean at the top of the unchanged range 0.745-0.821). Precision 77-79% (unchanged 79-85%, agent 92%), recall 85-86% (unchanged 70-80%, agent 85%), peer recall 56-57%, coverage 91-94% (unchanged 82-88%, agent 76%), unlabelled keeps 4-5%. All 67 targets: F1 0.858 (0.853-0.863) against 0.834 for `04a` and `02b`. `02c` carries the agent's recall at one call per target, not its precision.
+
 ## Open issues
 
 - **Protocol slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent
@@ -109,7 +113,8 @@ A, prompt `2026-12-02c` (the agent's rubric guide in one
 
 ## Next steps
 
-1. A (Michael, 2026-12-02): list-wise prompt `2026-12-02c`, the agent's four questions per candidate with the
+1. Done: A, B, C and the second look (`02c` passes). Team call: pin `2026-12-02c` in `current.toml`, or
+   the agent, or keep `04a`. Was: A (Michael, 2026-12-02): list-wise prompt `2026-12-02c`, the agent's four questions per candidate with the
    overall call deciding, one call per target; 3 runs on the 34 tuning targets against the band and `02b`.
 2. B: cascade rules for the agent's cost (the agent only on the selector's drops, or on the top B3 ranks), scored
    from the existing verdicts.

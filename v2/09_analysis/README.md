@@ -126,7 +126,8 @@ variant. Commands `runs`, `baseline`, `rules`, `votes`, `errors`, `agent` (tunin
 
 Checking half (ledger, `v3_r4_list`): unchanged five runs 0.745-0.821 (mean 0.776); the pick, `02b`, 0.749-0.767
 (mean 0.758): not better, `04a` stays pinned; Fiona's agent re-scored 0.886 (precision 0.922, recall 0.852, coverage
-0.758). Both halves together, `02b` and `04a` both average 0.834.
+0.758). Both halves together, `02b` and `04a` both average 0.834. Second look (criterion fixed before the runs):
+`02c` 0.808-0.821 (mean 0.815, recall 0.85, precision 0.78): passes; all 67 targets 0.858.
 
 The unchanged prompt scores F1 0.745-0.821 on the checking half (ledger), so compare within a half. On the tuning
 half 11 of 15 disagreements are direct peers the selector rejects over niche, channel or region.

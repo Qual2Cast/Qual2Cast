@@ -1,0 +1,233 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: NVR, Inc. (www.nvrinc.com)
+- Core offering: Builds and sells single-family detached homes, townhomes and condominiums to homebuyers under the Ryan Homes, NVHomes and Heartland Homes names. Also originates mortgage loans for its homebuyers through a mortgage banking subsidiary. Homes are built on lots acquired mostly through option contracts, with construction done by subcontractors.
+- Primary products: single-family detached homes; townhomes; condominium homes
+- Primary services: mortgage origination; title services
+- Customer segment: B2C: individual homebuyers, including first-time and move-up buyers
+- End markets: residential housing; new home construction; mortgage finance
+- Revenue model: product sales: sales of newly built homes to buyers; commissions or management fees: mortgage origination fees and gains on sale of loans to investors; service fees: title and settlement services
+- Value chain position: OEM / manufacturer: builds homes on acquired lots using subcontracted labor and purchased materials, sold to homebuyers; financial intermediary: originates mortgage loans for buyers and sells them to investors
+- Geography served: US national: Mid-Atlantic, North East, Mid East, South East and Southwest metropolitan areas across many eastern and some western states
+- Product specialization: related lines: homebuilding with supporting mortgage banking and title services
+- Distribution channels: direct sales: company sales staff at model homes in its communities; own locations: model homes and sales centers in communities; online: website lead generation and home browsing
+- Regulatory exposure: medium: building codes, zoning and land use, environmental rules, mortgage lending regulated by CFPB, HUD and state regulators
+- Sub-sector: production homebuilding; mortgage banking; building components manufacturing
+
+Candidates:
+
+C1: Century Communities, Inc. (www.centurycommunities.com)
+- Core offering: Designs, builds and sells single-family homes, townhomes and condominiums, mainly to entry-level, first-time and first move-up buyers. Also provides mortgage, title and insurance services to its homebuyers through financial services subsidiaries.
+- Primary products: single-family detached homes; townhomes; condominiums; residential lots
+- Primary services: mortgage financing; title services; insurance agency services
+- Customer segment: B2C: entry-level, first-time and move-up homebuyers, plus active adult buyers
+- End markets: residential housing; entry-level and move-up homes; active adult housing
+- Revenue model: product sales: sale of newly built homes and some lots to buyers; service fees: mortgage origination, title and insurance fees from homebuyers
+- Value chain position: OEM / manufacturer: acquires land and builds homes using subcontractors and purchased materials, sold to homebuyers; financial intermediary: mortgage origination and title services for its homebuyers
+- Geography served: US national: Western, Mountain, Texas, Southeast and Midwest states, including Colorado, Texas, Florida, Georgia, Arizona and Washington
+- Product specialization: related lines: homebuilding with affiliated mortgage, title and insurance services
+- Distribution channels: direct sales: on-site sales staff at community model homes; agents / brokers: third-party real estate brokers representing buyers; online: website and digital lead generation for home sales
+- Regulatory exposure: medium: land use, zoning, environmental and building codes, mortgage lending rules such as CFPB and RESPA
+- Sub-sector: US production homebuilding; entry-level and first-time homes; mortgage and title services
+
+C2: D.R. Horton, Inc. (www.drhorton.com)
+- Core offering: Builds and sells single-family detached and attached homes, mainly to individual homebuyers, across many US markets. Also develops residential lots, builds rental communities, and offers mortgage and title services through subsidiaries.
+- Primary products: single-family homes; townhomes; residential lots; multi-family and single-family rental communities
+- Primary services: mortgage financing; title insurance and closing services; residential land development
+- Customer segment: B2C: individual homebuyers, including entry-level and move-up buyers; B2B: lot buyers, builders and institutional investors in rental communities
+- End markets: residential construction; housing; residential real estate
+- Revenue model: product sales: homes and lots sold to buyers; service fees: mortgage origination and title/closing fees; interest or premiums: title insurance premiums and mortgage-related income; rental or leasing: rental community operations
+- Value chain position: OEM / manufacturer: builds homes using purchased land, materials and subcontracted labor, sold to homebuyers; asset operator: develops land and lots and owns rental communities; financial intermediary: originates mortgages and provides title services to its homebuyers
+- Geography served: US national: Homebuilding markets across many states in the East, Midwest, South Central, Southwest and West US
+- Product specialization: related lines: homebuilding, lot development, rental communities, mortgage and title services
+- Distribution channels: direct sales: in-house sales staff at model homes and community sales offices; online: website and online home search and sales; agents / brokers: outside real estate brokers representing buyers
+- Regulatory exposure: medium: land use, zoning, building codes, environmental rules, mortgage subsidiary under CFPB and state lending rules
+- Sub-sector: single-family homebuilding; mortgage and title services; build-to-rent homes
+
+C3: Dream Finders Homes, Inc. (www.dreamfindershomes.com)
+- Core offering: Builds and sells single-family homes, townhomes and condominiums, mainly entry-level and first-time and move-up buyers. Homes are built on land it acquires through lot option and land purchase arrangements, using subcontractors. It also offers mortgage, title and insurance services through affiliated businesses.
+- Primary products: single-family homes; townhomes; condominiums
+- Primary services: mortgage financing; title services; homeowners insurance services
+- Customer segment: B2C: first-time, first move-up and active adult homebuyers
+- End markets: residential housing; new home construction
+- Revenue model: product sales: closings of newly built homes to buyers; service fees: mortgage origination, title and insurance fees
+- Value chain position: OEM / manufacturer: acquires land and lots, builds homes with subcontracted labor and materials, sells to homebuyers; financial intermediary: mortgage, title and insurance services for its homebuyers
+- Geography served: US national: Southeast, Mid-Atlantic, Midwest, Southwest, Mountain West and Texas markets, including Florida, Georgia, Carolinas, Texas, Arizona, Colorado
+- Product specialization: related lines: homebuilding plus affiliated mortgage, title and insurance services
+- Distribution channels: direct sales: on-community sales agents and model homes selling to buyers; online: website lead generation and virtual home shopping; agents / brokers: third-party real estate brokers bringing buyers
+- Regulatory exposure: medium: zoning, land use, environmental and building codes, mortgage lending rules (CFPB, RESPA) for financing affiliates
+- Sub-sector: production homebuilding of new single-family homes
+
+C4: Forestar Group Inc. (www.forestar.com)
+- Core offering: Acquires raw land and develops it into finished residential lots by installing utilities, roads and other infrastructure. Sells the finished lots mainly to homebuilders, with a large share going to D.R. Horton, its majority owner.
+- Primary products: finished residential lots; developed land parcels
+- Primary services: none
+- Customer segment: B2B: homebuilders, principally D.R. Horton, and other national and regional builders
+- End markets: residential housing; single-family homebuilding; land development
+- Revenue model: product sales: sales of finished single-family residential lots and some undeveloped tracts to homebuilders
+- Value chain position: other: land developer buying raw land, entitling and developing it, selling finished lots to homebuilders
+- Geography served: US national: Growth markets across Sunbelt and other US states, including Texas, Southeast, Mid-Atlantic, Midwest and West
+- Product specialization: niche specialist: single line: residential lot development for homebuilders
+- Distribution channels: direct sales: lot sales contracts directly with homebuilders, mainly D.R. Horton
+- Regulatory exposure: medium: land use, zoning, entitlement and environmental rules from local and state governments and stormwater requirements
+- Sub-sector: residential lot development for single-family homebuilders
+
+C5: Green Brick Partners, Inc. (www.greenbrickpartners.com)
+- Core offering: Designs, builds and sells single-family homes through its builder subsidiaries, mainly to individual homebuyers. It also acquires and develops residential land for its own use and for sale to others, and offers affiliated mortgage, title and home-related services.
+- Primary products: single-family homes; townhomes; residential lots
+- Primary services: residential land development; mortgage financing; title services
+- Customer segment: B2C: individual homebuyers, including entry-level, move-up and luxury buyers; B2B: third-party homebuilders buying finished lots
+- End markets: residential housing; land development
+- Revenue model: product sales: sales of newly built homes and developed lots; service fees: mortgage origination and title and closing services
+- Value chain position: OEM / manufacturer: builds homes using purchased land and subcontracted labor and materials, sold to homebuyers; service provider: develops land into lots, offers mortgage and title services to buyers
+- Geography served: US regional: Texas (Dallas-Fort Worth, Houston, Austin) and Georgia (Atlanta), plus Florida and other Sunbelt markets
+- Product specialization: related lines: homebuilding, land development, mortgage and title services sharing the same homebuyers
+- Distribution channels: direct sales: in-house sales staff at model homes and communities; agents / brokers: third-party real estate agents bringing buyers; online: builder brand websites for lead generation
+- Regulatory exposure: medium: building codes, zoning, land use and environmental rules, mortgage lending rules such as RESPA and CFPB
+- Sub-sector: residential homebuilding and land development; mortgage, title and insurance services
+
+C6: KB Home (www.kbhome.com)
+- Core offering: Designs, builds and sells single-family homes, townhomes and condominiums, mainly to first-time, move-up and active adult buyers. Homes are built on company-acquired land using subcontracted trades, and customers can personalize them at design studios. Also offers mortgage and title services through affiliates.
+- Primary products: single-family detached homes; townhomes; condominiums
+- Primary services: mortgage financing (via joint venture); title services; home design personalization
+- Customer segment: B2C: first-time, move-up and active adult homebuyers
+- End markets: residential housing; new home construction
+- Revenue model: product sales: new homes and lots sold to homebuyers; service fees: mortgage and title services income from affiliates
+- Value chain position: OEM / manufacturer: acquires land, entitles and builds homes using subcontractors and purchased materials, sold to homebuyers
+- Geography served: US national: Western, Southwest, Central and Southeast states, including California, Texas, Arizona, Florida and the Carolinas
+- Product specialization: related lines: home building with related mortgage and title services
+- Distribution channels: direct sales: sales staff at community model homes and design studios; online: website and online home search and purchase tools; agents / brokers: outside real estate brokers who bring buyers
+- Regulatory exposure: medium: land use, zoning, environmental and building codes, mortgage lending rules such as CFPB, warranty and construction defect laws
+- Sub-sector: US single-family homebuilding; built-to-order homes; affiliated mortgage lending
+
+C7: Security National Financial Corporation (www.securitynational.com)
+- Core offering: Operates three segments: life insurance and pre-need funeral products, title insurance and escrow settlement services, and residential mortgage origination. Sells to consumers, funeral homes, home buyers, real estate professionals and lenders through agents, offices and loan officers.
+- Primary products: final expense life insurance; annuities; pre-need funeral insurance; title insurance policies; residential mortgage loans
+- Primary services: title and escrow settlement; mortgage origination and servicing; loan processing
+- Customer segment: B2C: home buyers, borrowers and individual life insurance and annuity policyholders; B2B: real estate agents, lenders, funeral homes and title agents
+- End markets: residential real estate; life insurance; funeral services; mortgage finance
+- Revenue model: interest or premiums: life insurance premiums, annuity deposits and investment income; service fees: title insurance premiums, escrow and settlement fees; transaction or usage fees: mortgage origination fees and gains on sale of loans
+- Value chain position: financial intermediary: underwrites life and title insurance and originates mortgages sold to investors; service provider: escrow and settlement services for real estate transactions
+- Geography served: US national: Mainly western US states, with mortgage lending and insurance across many states
+- Product specialization: diversified: life insurance and cemetery/mortuary, title and escrow, and mortgage lending
+- Distribution channels: agents / brokers: independent life insurance agents and title agents; own locations: title offices and retail mortgage branches; direct sales: loan officers and funeral home pre-need sales
+- Regulatory exposure: high: state insurance regulators, CFPB, HUD and state mortgage licensing rules
+- Sub-sector: end-of-life life insurance; funeral and cemetery services; residential mortgage lending

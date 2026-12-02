@@ -66,6 +66,7 @@ _2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch
   targets (`..._2026-12-02c_..._checking_run1-3`), recorded as 3 ledger rows on `v3_r4_list` / `checking_half.txt`
   with "second look" in `change`. It counts as better when its mean direct F1 is above the unchanged runs' mean
   (0.776); shown next to `02b` (0.758) and Fiona's agent (0.886). The cascade (B) gets no checking look.
+  **Result:** direct F1 0.808 / 0.817 / 0.821, mean 0.815 against 0.776: **passes** (a second look; all three runs above the unchanged mean, the mean at the top of the unchanged range 0.745-0.821). Precision 77-79% (unchanged 79-85%, agent 92%), recall 85-86% (unchanged 70-80%, agent 85%), peer recall 56-57%, coverage 91-94% (unchanged 82-88%, agent 76%), unlabelled keeps 4-5%. All 67 targets: F1 0.858 (0.853-0.863) against 0.834 for `04a` and `02b`. `02c` carries the agent's recall at one call per target, not its precision. Pinning it in `current.toml` is a team call; `04a` is still pinned.
 - **Slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent combinations before
   a variant was chosen. The table is now tuning-only (regenerated), the both-halves `agent.csv` was deleted, and the
   pick rested on tuning numbers only. The checking half has now been used once (the `02b` record plus the agent

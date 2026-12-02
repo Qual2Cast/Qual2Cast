@@ -98,9 +98,13 @@ mean, 0.776), and Fiona's agent re-scored on the same labels:
 | prompt 2026-12-02b, checking run2 | 72 | 78.3% / 73.4% | 0.758 |
 | prompt 2026-12-02b, checking run3 | 71 | 76.4% / 73.4% | 0.749 |
 | Fiona's agent, overall call (`agent_overall`, prompt 2026-11-29b) | 76 | 92.2% / 85.2% | 0.886 |
+| SECOND LOOK: prompt 2026-12-02c, checking run1 | 76 | 77.1% / 84.8% | 0.808 |
+| SECOND LOOK: prompt 2026-12-02c, checking run2 | 76 | 78.2% / 85.6% | 0.817 |
+| SECOND LOOK: prompt 2026-12-02c, checking run3 | 75 | 78.9% / 85.6% | 0.821 |
 
 `2026-12-02b` averages 0.758: not better than the unchanged prompt, which stays pinned. The checking half has now
-been used once; a later variant recorded here is a second look and its `change` text says so.
+been used once; a later variant recorded here is a second look and its `change` text says so. `2026-12-02c` is
+that second look: mean 0.815, above 0.776 (criterion pushed before the runs).
 
 ## For the website
 

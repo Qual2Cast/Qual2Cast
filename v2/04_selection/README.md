@@ -54,9 +54,11 @@ Results (`v2/09_analysis/scripts/selector_overlap.py variants`; direct, pairs on
 | `2026-11-04a` (5 runs) | 0.90-0.93 / 0.82-0.88 / 0.872-0.906 (mean 0.893) | F1 0.745-0.821, mean 0.776 |
 | `2026-12-02a` | 0.98-1.00 / 0.61-0.70 / 0.751-0.820 (mean 0.792): one "no" rejects; dropped | not run |
 | `2026-12-02b` | 0.90-0.93 / 0.90-0.91 / 0.902-0.919 (mean 0.912) | 3 runs (`..._checking_run1`-`3`): F1 0.749-0.767, mean 0.758 |
+| `2026-12-02c` (the agent's rubric guide in one call; overall call decides) | 0.88-0.92 / 0.90-0.93 / 0.901-0.910 (mean 0.905) | second look, 3 runs: F1 0.808-0.821, mean 0.815 (precision 0.78, recall 0.85) |
 
 `2026-12-02b` was the pick (Michael) and does not beat the unchanged mean on the checking half (criterion fixed
-before scoring); on all 67 targets both average F1 0.834. `2026-11-04a` stays the pinned prompt. Two more unchanged reruns on the 67 targets
+before scoring); on all 67 targets both average F1 0.834. `2026-12-02c` passes the same criterion on a second look
+(mean 0.815; all 67 targets 0.858). `2026-11-04a` stays pinned until the team decides. Two more unchanged reruns on the 67 targets
 were added for that band (`..._2026-11-04a_..._repeat3`, `_repeat4`: kept 132 and 131 of 443, 0 answer issues).
 
 **Running the selector on B3's lists:** pass `--b3` (without it the script screens v0's z >= 2 shortlist; a run made
