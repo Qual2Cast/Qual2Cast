@@ -3,17 +3,53 @@
 ```{python}
 #| include: false
 from facts import common as F
+from facts import ch7_limits as f
 ```
 
 ::: {.as-of}
 Results as of `{python} F.AS_OF`.
 :::
 
-::: {.prose-todo}
-**To write** · draft owner: Eric (assignments are open, see `site/README.md`)
+This chapter says what the results do not show, and what we will do next. Every number comes from the same result files as the rest of the book.
 
-Scope: what the results do not show, and what the team would do next.
-:::
+## What the results do not show
+
+**The labels are the judgment of two people.** Every comp result in this book is scored against target-comp pairs that reviewers graded by hand. Two reviewers graded `{python} f.agree_pairs` pairs with rubric v3 (@sec-judging). Their agreement on the direct-peer question is kappa `{python} f.agree_direct_kappa`, and on the overall call it is `{python} f.agree_overall_kappa`. Kappa is an agreement score, where chance scores zero and perfect agreement scores one.
+
+Agreement is lower on the two questions that define a peer. Same product scores `{python} f.agree_product_kappa`, and same customers scores `{python} f.agree_customers_kappa`. Where the reviewers split, a language-model judge broke the tie. So a pipeline that matches these labels matches two trained readers of company websites, not a market.
+
+Before rubric v3, the same two reviewers used different forms and agreed at kappa `{python} f.bm_kappa_peer`. The rubric closed most of that gap.
+
+**The pool is small, so some targets have no right answer.** Comps come from the `{python} f.n_training` training companies. Of the `{python} f.labelled_split_targets` labelled targets, `{python} f.no_direct_targets` have no direct peer on their candidate list. For these targets, the correct output is an empty list. On the checking half, `{python} f.checking_no_direct` of the `{python} f.checking_targets` targets have no direct peer to find, so coverage is capped at `{python} f.checking_reachable`.
+
+A tool that covers more than that is keeping comps the reviewers reject. The universe holds a few hundred public companies, and a private target in a thin industry will hit this limit more often.
+
+**The test halves are small, and the selector is noisy.** We tuned on `{python} f.tuning_targets` targets and checked on `{python} f.checking_targets`. On the checking half, `{python} f.pinned_runs` runs of the unchanged selector prompt gave direct precision between `{python} f.pinned_precision_lo` and `{python} f.pinned_precision_hi`, and recall between `{python} f.pinned_recall_lo` and `{python} f.pinned_recall_hi`. A single run lands somewhere in that band, so a change must beat the whole band, not one run.
+
+The second-look prompt scored `{python} f.second_precision` precision and `{python} f.second_recall` recall, the mean of `{python} f.second_runs` runs. The agent scored `{python} f.agent_precision` and `{python} f.agent_recall` in one run. Each was scored on the checking half once, so that half has now been used twice and is no longer an untouched test.
+
+**The final check shows no valuation gain.** The `{python} f.n_holdout` holdout targets were never in the comp pool, and nothing in v2 was tuned on them. We ran three setups once on their `{python} f.holdout_pairs` candidate pairs. On Barbara's named direct-peer pairs, both selectors kept all `{python} f.named_yes` Yes pairs in every run. They kept `{python} f.named_no_kept_lo` to `{python} f.named_no_kept_hi` of the `{python} f.named_no` No pairs. The agent kept `{python} f.agent_named_yes_kept` Yes pairs and `{python} f.agent_named_no_kept` No pairs.
+
+On valuation, no matching is off by `{python} f.holdout_err_no_matching`, measured as the median absolute error on the EV/EBITDA multiple. The plain B3 median is off by `{python} f.holdout_err_b3`, a gain of `{python} f.holdout_gain_b3` with an interval of `{python} f.holdout_gain_b3_ci`. The second-look selector is off by `{python} f.holdout_err_second`, with a gain interval of `{python} f.holdout_gain_second_ci`. The agent is off by `{python} f.holdout_err_agent`, with a gain interval of `{python} f.holdout_gain_agent_ci`.
+
+Every interval includes zero, so better comps by the reviewers' standard did not give a better multiple on this sample. The selectors keep a comp for `{python} f.holdout_cov_pinned` and `{python} f.holdout_cov_second` of the `{python} f.holdout_targets` targets, and the agent for `{python} f.holdout_cov_agent`. Where a setup keeps nothing, the B3 median stands in.
+
+Two cautions apply. The holdout targets were scored several times in v0 and v1 for earlier reports, so this is not a first look at them. The agent also stopped early on some pairs at its tool's turn limit, so those pairs count as not kept.
+
+**The traits did not hold.** The first X-learner run found lift for several economic traits on the labels of one reviewer. When we redid the labels with rubric v3 and two reviewers, the findings did not repeat, and a trait line added to the selector prompt moved nothing beyond rerun noise (@sec-results). We cannot yet say which economic traits make two companies peers.
+
+**Public companies stand in for private ones.** Every company here has a website and a known multiple. A private target has a website and no known multiple, and its website is often thinner. We did not run the method on a private company.
+
+## Next steps
+
+- **Pick the setup to ship.** The pinned selector, the second-look prompt and the agent trade precision, recall and cost differently. The team has not pinned one yet. The agent costs about one model call per candidate pair, and the selectors cost one call per target.
+- **Put the labels on one wording.** Some pairs were answered before the rubric rulings and some after. We will answer the early pairs again under the final wording, and add a third reviewer on the product and customers questions, where agreement is lowest.
+- **Widen the pool.** We will add more public companies, and the private companies that Rational AI has in mind, so that fewer targets have no direct peer to find. This limit caps every tool above.
+- **Keep a clean test.** The holdout has been used, so we will score the shipped setup once on companies that nobody used, and report that number.
+- **Cut the cost of the agent.** We will run it only on the top of each candidate list, or only on the rejects of the selector. On the tuning half, this kept its accuracy at about half the calls.
+- **Fill empty targets on purpose.** Where no direct peer exists, we will offer labelled adjacent comps as a marked second tier.
+- **Fix the small things.** We will let the agent answer at its turn limit instead of failing, and we will re-scrape the companies with no saved website text.
+- **Then valuation.** Nothing was tuned on EV/EBITDA, by design. When the comp set is trusted, we will test weighting schemes on the multiple, and every table will show the no-matching baseline and its interval.
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), sections 10 and 11
      (the questions the team put to Aziz then). Not edited: the wording and numbers are the note's own, so check.py
