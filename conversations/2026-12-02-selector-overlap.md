@@ -111,11 +111,27 @@ Declared before any holdout run (PROJECT_STATE.md). Part 1, Barbara's 24 named p
 | Selector `04a` (pinned), runs 1-3 | 19 / 19 / 19 | 4 / 3 / 2 |
 | Selector `02c`, runs 1-3 | 19 / 19 / 19 | 4 / 4 / 4 |
 | Fiona's agent | 17 | 0 |
+| Fiona's agent, failed pairs re-run with the turn-cap fix (supplementary) | 19 | 0 |
 
 The agent's 2 missing Yes pairs and 1 No pair stopped at the CLI turn limit in all 6 attempts (counted as not kept);
-on the 21 it graded it is 17/17 Yes, 0/4 No. Part 2 (160 holdout targets, valuation and coverage): both selectors
-done; the agent's 1,092 list pairs were still running at 17:44Z (plan usage limit about 12:20-15:20Z, session ended
-once). How it was run: `v2/10_final_holdout/README.md`.
+on the 21 it graded it is 17/17 Yes, 0/4 No. Cause: the model takes the CLI's "Structured output provided
+successfully" for the result of the search it asked for and asks again until `--max-turns 3`; mostly where one
+company has no saved-website lines (12 of 485 companies). Fix, opt-in: `agent_loop.py --first-answer-at-turn-cap`.
+
+Part 2 (160 holdout targets, 1,092 list pairs; `results_20261203T051054Z/`):
+
+| Setup | Targets with a kept comp | Kept pairs | Median abs % error, kept comps | Gain on "no matching" (95% interval) |
+|---|---|---|---|---|
+| B3 median (all 160) | 160 | 1,092 | 33.1 | +6.9 (-2.1 to 12.6) |
+| Selector `04a` | 113 | 214 | 37.4 | +2.7 (-10.8 to 11.9) |
+| Selector `02c` | 127 | 287 | 33.9 | +1.5 (-8.3 to 13.1) |
+| Fiona's agent | 96 | 200 | 33.5 | +0.5 (-9.2 to 12.4) |
+| Agent, turn-cap fix (supplementary) | 97 | 205 | 32.2 | +1.8 (-8.5 to 13.3) |
+
+With the B3 median where nothing is kept (all 160): `04a` 36.6, `02c` 34.1, agent 34.5, agent with the fix 33.5. No
+interval clears 0. Agent status: 1,042 ok, 21 invalid, 29 turn cap; the 29 with the fix: 19 ok, 10 invalid. The run
+hit the plan's usage limit several times and finished 2026-12-03 05:11Z outside Claude Code (`final_overnight.sh`).
+How it was run: `v2/10_final_holdout/README.md`.
 
 ## Open issues
 
@@ -140,7 +156,10 @@ once). How it was run: `v2/10_final_holdout/README.md`.
 3. C: a labelled adjacent fill tier for targets with no direct comp (the agent's peer answers, then the selector,
    then B3 rank 1), scored apart from direct precision.
 4. At most one winner checked on the checking half, marked as a second look; `final_holdout_24` stays locked.
-5. Final check, overnight 2026-12-02 (started 20:43Z, 512 of 1,092 holdout pairs saved): to save plan usage the
+5. Done 2026-12-03 05:11Z (results above; PR #50). Team calls left: which setup to pin in `current.toml` (`02c`,
+   the agent, or keep `04a`); whether to turn on `--first-answer-at-turn-cap` by default and re-scrape the 12
+   companies with no saved website lines. Record of the overnight run:
+   Final check, overnight 2026-12-02 (started 20:43Z, 512 of 1,092 holdout pairs saved): to save plan usage the
    rest runs outside Claude Code (`v2/10_final_holdout/scripts/final_overnight.sh`, launched through WMI): the
    agent's remaining pairs (`agent_runner.sh`, 5 workers, waits out the usage limit, stops after the main pass and
    one retry), its cli_error/timeout pairs re-run with `--first-answer-at-turn-cap` into

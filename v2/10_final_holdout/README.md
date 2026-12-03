@@ -48,7 +48,12 @@ Declared in PROJECT_STATE.md before any holdout run. Setups: the pinned selector
   with `agent_loop.py --first-answer-at-turn-cap` (05_agent_grading README) into `agent_v3_direct_peers_turncap/` and
   `agent_v3_holdout_turncap/`, pair files `agent_pairs_*_turncap.csv`. `score` adds them as a separate setup ("failed
   pairs re-run with the turn-cap fix (supplementary)"); the official rows are unchanged. Part 1: the 3 pairs finish
-  (ED-BKH yes, IMKT.A-WMK yes, FOR-JOE no), so 19 of 19 Yes and 0 of 5 No.
+  (ED-BKH yes, IMKT.A-WMK yes, FOR-JOE no), so 19 of 19 Yes and 0 of 5 No. Part 2: 29 pairs re-run, 19 ok, 10 invalid.
+- The agent's holdout run finished outside Claude Code: `scripts/final_overnight.sh` (the agent through
+  `scripts/agent_runner.sh`, which waits out the plan's usage limit and stops after the main pass and one retry; the
+  turn-cap re-run; `score`; the notebook rebuilt by `v2/09_analysis/scripts/build_selector_overlap_nb.py` and run).
+  Log: `setups_20261202/logs/final_overnight.log`. Results: `setups_20261202/results_20261203T051054Z/`; summary in
+  PROJECT_STATE.md and `conversations/2026-12-02-selector-overlap.md`.
 - `score --final-check`: `results_<stamp>/` with `part1_direct_peers.csv` (Yes kept of 19, No kept of 5, per setup
   and run), `part2_valuation_summary.csv`, `part2_valuation_bootstrap.csv` (against "no matching") and
   `part2_coverage.csv`. Shown in `v2/09_analysis/selector_overlap.ipynb`, section 9.

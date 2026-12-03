@@ -1,0 +1,108 @@
+{
+ "row": {
+  "target": "IQ255902",
+  "target_ticker": "BKH",
+  "comp": "IQ100918",
+  "comp_ticker": "AVA",
+  "similarity": null,
+  "rank": null,
+  "status": "invalid",
+  "score": null,
+  "verdict": null,
+  "reason_if_0": "",
+  "reason": "Black Hills and Avista are both regulated US electric-and-gas utility holding companies. They offer the same products (electricity and natural gas), to the same customer segments (residential, commercial/industrial, wholesale, municipal), via the same revenue model (regulated tariffs plus wholesale sales), at the same chain step (asset operator selling to end users). All four questions are yes; Avista is a direct peer for Black Hills. This mirrors the ED/AVA anchor example in the rubric.",
+  "offering_fit": null,
+  "customer_fit": null,
+  "business_model_fit": null,
+  "missing_evidence": "",
+  "steps": 2,
+  "lookups": 1,
+  "web_searches": 0,
+  "site_searches": 1,
+  "target_citations": "[]",
+  "comp_citations": "[]",
+  "error": "'T facet: primary_products: electricity; natural gas' is not a shown target (same_product) evidence label.",
+  "overall_call": null,
+  "same_product": null,
+  "same_customers": null,
+  "same_revenue_model": null,
+  "same_chain_step": null,
+  "business_graded": null,
+  "unsure": null,
+  "insufficient_evidence": null,
+  "v3_answers": null,
+  "seconds": 67.2
+ },
+ "result": {
+  "status": "invalid",
+  "error": "'T facet: primary_products: electricity; natural gas' is not a shown target (same_product) evidence label.",
+  "steps": 2,
+  "answer": {
+   "action": "final",
+   "side": null,
+   "query": null,
+   "why": "Both companies are regulated US electric and natural gas utilities. They generate, transmit and distribute electricity and distribute natural gas to residential, commercial, industrial and wholesale customers under state-regulated tariffs. The facet summaries are consistent and detailed enough to settle all four questions without further lookups — the pair closely mirrors the ED/AVA anchor in the rubric.",
+   "overall_call": "yes",
+   "same_product": {
+    "answer": "yes",
+    "target_citations": [
+     "T facet: primary_products: electricity; natural gas",
+     "T facet: offering_description: Utility holding company that generates, transmits and distributes electricity and distributes natural gas to residential, commercial, industrial and wholesale customers"
+    ],
+    "comp_citations": [
+     "C facet: primary_products: electricity; natural gas",
+     "C facet: offering_description: Generates, transmits and distributes electricity and distributes natural gas to residential, commercial and industrial customers in the Pacific Northwest"
+    ],
+    "reason": "A residential or commercial customer of Black Hills buying electricity and natural gas could place the same order with Avista, whose main business is exactly electric and natural gas utility service. Both lead with the same two products delivered over owned networks."
+   },
+   "same_customers": {
+    "answer": "yes",
+    "target_citations": [
+     "T facet: customer_segment: B2C: residential electric and gas customers; B2B: commercial and industrial customers, wholesale power buyers, cooperatives; B2G: municipal and government accounts"
+    ],
+    "comp_citations": [
+     "C facet: customer_segment: B2C: residential electric and natural gas customers; B2B: commercial and industrial customers, wholesale power purchasers and utilities; B2G: municipal and public facilities customers"
+    ],
+    "reason": "Both utilities serve the same buyer types in the same role: residential households buying energy for home use, commercial and industrial businesses buying electricity and gas for operations, and municipalities/governments — identical segments in identical buying roles."
+   },
+   "same_revenue_model": {
+    "answer": "yes",
+    "target_citations": [
+     "T facet: revenue_model: transaction or usage fees: regulated rates for electricity and gas delivered to customers; product sales: wholesale power and gas sales under contracts"
+    ],
+    "comp_citations": [
+     "C facet: revenue_model: service fees: regulated retail rates for electricity and natural gas delivery and supply; product sales: wholesale electricity and natural gas sales into energy markets"
+    ],
+    "reason": "Both earn most revenue through regulator-set tariffs billed to retail customers (the regulated utility model), with secondary wholesale sales — directly matching the ED/AVA anchor ruling of 'both are regulated utilities billing customers at regulator-set tariffs.'"
+   },
+   "same_chain_step": {
+    "answer": "yes",
+    "target_citations": [
+     "T facet: value_chain_position: asset operator: owns and runs generation plants, transmission lines and gas distribution networks serving end customers"
+    ],
+    "comp_citations": [
+     "C facet: value_chain_position: asset operator: owns and operates generation plants, transmission lines and distribution networks, selling to retail and wholesale customers"
+    ],
+    "reason": "Both sit at the same chain step: they own and operate generation, transmission and distribution assets and sell directly to end users — not manufacturers supplying a utility or distributors reselling another's supply."
+   },
+   "business_graded": "whole company",
+   "unsure": [],
+   "insufficient_evidence": false,
+   "missing_evidence": "",
+   "reason": "Black Hills and Avista are both regulated US electric-and-gas utility holding companies. They offer the same products (electricity and natural gas), to the same customer segments (residential, commercial/industrial, wholesale, municipal), via the same revenue model (regulated tariffs plus wholesale sales), at the same chain step (asset operator selling to end users). All four questions are yes; Avista is a direct peer for Black Hills. This mirrors the ED/AVA anchor example in the rubric."
+  }
+ },
+ "lookups": [
+  {
+   "step": 1,
+   "action": "search_site",
+   "side": "comp",
+   "query": "Avista Corporation electric gas utility regulated rates customers",
+   "why": "Need citable evidence lines from the comp to support answers on product, customers, revenue model and chain step.",
+   "added": [],
+   "dropped": []
+  }
+ ],
+ "shown": {},
+ "fingerprint": "aa72248eeff98d7618ce975880c4818f19443c6d83a0ee21b3abc324ffdc09c7"
+}

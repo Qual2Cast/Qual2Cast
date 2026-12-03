@@ -1,0 +1,215 @@
+{
+ "row": {
+  "target": "IQ243685856",
+  "target_ticker": "OGS",
+  "comp": "IQ100918",
+  "comp_ticker": "AVA",
+  "similarity": null,
+  "rank": null,
+  "status": "invalid",
+  "score": null,
+  "verdict": null,
+  "reason_if_0": "",
+  "reason": "Q1 = no, Q2 = no → score 0 (not a peer). Avista's main business is electricity generation and distribution, not natural gas distribution; and its service territory (Pacific Northwest) has no overlap with ONE Gas's (OK/KS/TX), so the same customers do not buy from both. Revenue model is yes (both regulated tariff utilities), but with no to both Q1 and Q2 the pair cannot rise above 0 regardless.",
+  "offering_fit": null,
+  "customer_fit": null,
+  "business_model_fit": null,
+  "missing_evidence": "",
+  "steps": 2,
+  "lookups": 1,
+  "web_searches": 0,
+  "site_searches": 1,
+  "target_citations": "[]",
+  "comp_citations": "[]",
+  "error": "same_product: needs at least one cited label from EACH company.",
+  "overall_call": null,
+  "same_product": null,
+  "same_customers": null,
+  "same_revenue_model": null,
+  "same_chain_step": null,
+  "business_graded": null,
+  "unsure": null,
+  "insufficient_evidence": null,
+  "v3_answers": null,
+  "seconds": 299.8
+ },
+ "result": {
+  "status": "invalid",
+  "error": "same_product: needs at least one cited label from EACH company.",
+  "steps": 2,
+  "answer": {
+   "action": "final",
+   "side": null,
+   "query": null,
+   "why": "The target is ONE Gas, a pure-play natural gas local distribution company (LDC) in Oklahoma, Kansas, and Texas. The comp is Avista, a combination electric-and-gas utility in the Pacific Northwest. The prior search of Avista's site returned zero new lines, but the facet summary and evidence lines are sufficient to settle all four questions: Avista's offering description leads with electricity generation, transmission and distribution, with natural gas distribution as a secondary line; it serves a wholly different geography (WA/ID/OR vs OK/KS/TX).",
+   "overall_call": "no",
+   "same_product": {
+    "answer": "no",
+    "target_citations": [
+     "T:P2.2",
+     "T:P2.3"
+    ],
+    "comp_citations": [],
+    "reason": "ONE Gas's customers receive natural gas distribution service. Avista's description leads with electricity generation, transmission and distribution — that is its main business. Natural gas distribution is a secondary line for Avista, and a smaller line is no under the rubric. ONE Gas customers cannot receive natural gas delivery from Avista's main business."
+   },
+   "same_customers": {
+    "answer": "no",
+    "target_citations": [
+     "T:P2.4",
+     "T:P3.4",
+     "T:P3.8",
+     "T:P3.12"
+    ],
+    "comp_citations": [],
+    "reason": "ONE Gas serves millions of residential, commercial and industrial customers in Oklahoma, Kansas and Texas. Avista serves customers in Eastern Washington, northern Idaho and parts of Oregon — a completely non-overlapping geography. Regulated utilities hold exclusive service territories, so no individual customer of ONE Gas can also buy from Avista. 'Both serve residential and industrial customers' is the same-segment/same-payer shortcut the rubric disallows as a basis for yes."
+   },
+   "same_revenue_model": {
+    "answer": "yes",
+    "target_citations": [
+     "T:P2.2",
+     "T:P2.4"
+    ],
+    "comp_citations": [],
+    "reason": "Both earn revenue through regulated retail tariffs (volumetric delivery charges and customer fees) set by state utility commissions — the same 'service fees at regulator-set rates' model. The Q3 anchor (ED vs AVA) confirms Avista is a clear yes on this dimension for regulated utility pairs."
+   },
+   "same_chain_step": {
+    "answer": "no",
+    "target_citations": [
+     "T:P2.2",
+     "T:P3.3",
+     "T:P3.7",
+     "T:P3.11"
+    ],
+    "comp_citations": [],
+    "reason": "ONE Gas is a pure distribution utility — it owns pipelines and delivers gas to end users but does not generate anything. Avista's main business is vertically integrated electric: it generates (makes it), transmits, and distributes electricity. Generation is a different and upstream chain step from distribution-only. ONE Gas sits only at the 'distributes/sells to end user' step; Avista's main business spans 'makes it' through 'sells to end user'."
+   },
+   "business_graded": "whole company",
+   "unsure": [],
+   "insufficient_evidence": false,
+   "missing_evidence": "",
+   "reason": "Q1 = no, Q2 = no → score 0 (not a peer). Avista's main business is electricity generation and distribution, not natural gas distribution; and its service territory (Pacific Northwest) has no overlap with ONE Gas's (OK/KS/TX), so the same customers do not buy from both. Revenue model is yes (both regulated tariff utilities), but with no to both Q1 and Q2 the pair cannot rise above 0 regardless."
+  }
+ },
+ "lookups": [
+  {
+   "step": 1,
+   "action": "search_site",
+   "side": "comp",
+   "query": "Avista Corporation main business natural gas electricity distribution",
+   "why": "I need citable evidence lines from Avista's saved website to satisfy the requirement of at least one cited label from each company in each answer. I need to confirm Avista's main business (electricity vs. natural gas), customer types, revenue model, and chain step.",
+   "added": [],
+   "dropped": []
+  }
+ ],
+ "shown": {
+  "T:P1.1": {
+   "company_id": "IQ243685856",
+   "text": "ONE Gas - Home",
+   "url": "https://www.onegas.com/home/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P2.1": {
+   "company_id": "IQ243685856",
+   "text": "ONE Gas - About ONE Gas",
+   "url": "https://www.onegas.com/about-one-gas/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P2.2": {
+   "company_id": "IQ243685856",
+   "text": "We provide natural gas distribution services to multiple million customers in Kansas, Oklahoma and Texas.",
+   "url": "https://www.onegas.com/about-one-gas/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P2.3": {
+   "company_id": "IQ243685856",
+   "text": "We are headquartered in Tulsa, Oklahoma. Our divisions include Kansas Gas Service, the largest natural gas distributor in Kansas; Oklahoma Natural Gas, the largest in the state, and Texas Gas Service, the third largest in the state in terms of customers.",
+   "url": "https://www.onegas.com/about-one-gas/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P2.4": {
+   "company_id": "IQ243685856",
+   "text": "Our largest natural gas distribution markets by customer count are Oklahoma City and Tulsa, Oklahoma; Kansas City, Wichita and Topeka, Kansas; and Austin and El Paso, Texas. We serve residential, commercial, industrial, transportation and wholesale customers in all three states.",
+   "url": "https://www.onegas.com/about-one-gas/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.1": {
+   "company_id": "IQ243685856",
+   "text": "ONE Gas - About ONE Gas - Our Companies",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.2": {
+   "company_id": "IQ243685856",
+   "text": "Kansas Gas Service was. It has been known under a variety of names – Gas Service Company, Kansas Gas and Electric Company, KPL and KPL Gas Service - with a 100-year tradition of utility service to customers in Kansas, western Missouri and northeastern Oklahoma. ONEOK purchased natural gas assets from Western Resources, forming the new company named Kansas Gas Service.",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.3": {
+   "company_id": "IQ243685856",
+   "text": "Miles of distribution mains and transmission pipelines – 13,400",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.4": {
+   "company_id": "IQ243685856",
+   "text": "Average number of customers – 653,000",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.5": {
+   "company_id": "IQ243685856",
+   "text": "Number of employees – 1,000",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.6": {
+   "company_id": "IQ243685856",
+   "text": "Oklahoma Natural Gas Company is the cornerstone of one of the oldest corporations in Oklahoma. The history of Oklahoma Natural Gas is closely aligned with the history of the state.",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.7": {
+   "company_id": "IQ243685856",
+   "text": "Miles of distribution mains and transmission pipelines – 20,400",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.8": {
+   "company_id": "IQ243685856",
+   "text": "Average number of customers – 931,000",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.9": {
+   "company_id": "IQ243685856",
+   "text": "Number of employees – 2,000",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.10": {
+   "company_id": "IQ243685856",
+   "text": "Texas Gas Service was when ONEOK purchased the Texas assets of Southern Union Gas. Southern Union Gas was created in far-west Texas and had since acquired properties in El Paso, Austin, the Rio Grande Valley and other regions of Texas now part of today’s Texas Gas Service territory. Texas Gas Service has a 100-plus-year tradition of utility service to customers throughout Texas.",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.11": {
+   "company_id": "IQ243685856",
+   "text": "Miles of distribution mains and transmission pipelines – 11,600",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.12": {
+   "company_id": "IQ243685856",
+   "text": "Average number of customers – 711,000",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  },
+  "T:P3.13": {
+   "company_id": "IQ243685856",
+   "text": "Note: Approximate totals, as of.",
+   "url": "https://www.onegas.com/about-one-gas/our-companies/default.aspx",
+   "source": "saved_site"
+  }
+ },
+ "fingerprint": "70dde7cb39740e76f843b834a2719b4bfe246ab4ae350bc1f89b5489a8d96469"
+}
