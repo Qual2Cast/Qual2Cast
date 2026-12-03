@@ -25,6 +25,29 @@ How well the selector's kept comps match the reviewer labels, and what moves it.
 | Tuning | tuning half only (34 targets); a no-call rule counts only if it beats each unchanged run |
 | Checking half | scored once (33 targets): the unchanged runs and the one chosen variant, in the ledger |
 """)
+md("""
+### The setups compared
+
+Every setup screens the same B3 list per target (`current.toml [retrieval]`: facet similarity, mutual top 10,
+topped up to 3) and decides which candidates to keep. Model: Claude Sonnet through the CLI. Prompt texts:
+`v2/04_selection/scripts/cosine_then_llm.py` (`INSTRUCTIONS`, `INSTRUCTIONS_RUBRIC`, `INSTRUCTIONS_ALLOW`,
+`instructions_overall`) and `v2/05_agent_grading/scripts/agent_loop.py` (`INSTRUCTIONS_V3`); versions in
+`v2/04_selection/PROMPT_VERSIONS.md`.
+
+| Setup | Calls | What the model reads | What decides the keep | Where it ran |
+|---|---|---|---|---|
+| B3 list | none | | every candidate kept | the list every setup screens |
+| Selector `2026-11-04a` | 1 per target | the target and all its candidates: name, website, facet description; may use what it knows | one good/bad call per candidate. Good: "in the same business as the target, so its multiple says something about the target's". Bad: "a different business, even if it shares an industry label, customers or a technology" | pinned in `current.toml [selection]`; 5 runs; tuning, checking, final check |
+| `2026-12-02a` | 1 per target | as `04a` | the good/bad test replaced by the four rubric v3 questions (product, customers, revenue model, chain step); good = yes to all four, bad = no to any. Without the rubric guide's rulings and worked examples | tuning half only (3 runs) |
+| `2026-12-02b` | 1 per target | as `04a` | `04a` plus one line after "bad": "A candidate is still good when it differs from the target only in niche, sub-segment, sales channel, region or size." (from the tuning-half error review, section 8) | tuning, checking (3 runs each) |
+| `2026-12-02c` | 1 per target | as `04a`, plus the full rubric v3 guide (the four questions, the 11-27 rulings, the worked examples) | per candidate: the overall call first ("would you put this candidate in the target's comp set?", not changed after), then the four questions; the overall call decides | tuning, checking as a second look (3 runs each), final check |
+| Fiona's agent (`2026-11-29b`) | 1 conversation per pair (about 6.8 per target), up to 4 steps | the same rubric v3 guide; evidence lines from both companies' saved websites; may search the saved site or the web; cites its evidence; no remembered facts | the overall call first, then the four questions; the overall call decides | tuning, checking (1 run each), final check |
+
+`2026-12-02a` and `2026-12-02c` both ask the four questions. In `02a` the four answers decide, so one "no" rejects;
+in `02c` the overall call decides, made after the guide's rulings and examples. The agent showed the same split on
+2026-11-30 (checking half, labels `v3_final`): keeping on yes to all four, direct precision 100%, recall 74%; keeping on the overall
+call, 88% and 91%.
+""")
 code("""
 import sys
 from pathlib import Path
