@@ -1,7 +1,46 @@
 # How to reproduce {#sec-reproduce}
 
-::: {.prose-todo}
-**To write** · draft owner: Eric (assignments are open, see `site/README.md`)
+Everything behind this book is in one public repository: [github.com/Qual2Cast/Qual2Cast](https://github.com/Qual2Cast/Qual2Cast). It holds the code, the saved model answers, the reviewer sheets, the result tables, and this site. This page says where each thing is and how to rebuild it.
 
-Scope: where the code, notebooks and saved runs are, and how to rebuild this site.
-:::
+## Where things are
+
+The current method is in the `v2/` folder. It has ten components, numbered in pipeline order: the universe, the company profiles, B3 retrieval, the selector, agent grading, the labels, the tie-break judge, valuation, analysis and the final holdout. Each component folder has a README, one notebook named after the component, a `scripts/` folder and tests. Start with `v2/EVAL_METHOD.md`, which says how the rubric, the labels, the facets and the X-learner fit together, and then read `v2/00_overview.ipynb`.
+
+Earlier rounds are records, and nobody edits them: `v0/` and `v1/` hold the first two methods, `v1a/` is v1 reorganized by component, and `pre-v0/` holds the exploratory work from before the first method. The book quotes v0 from the team's note of late October and covers v2, so v1 has no chapter of its own (@sec-intro).
+
+The company list from Rational AI is in `data-local/snapshots/`. `data_manifest.json` lists every version of the list and the script that made it. Code reads the snapshot that this file names, and nobody edits a snapshot by hand.
+
+Every result is in `outputs-local/`. From v2 on, the whole output folder is committed, with the raw model answers, the logs and the caches. Nothing needs to be rerun to check a number. Earlier versions commit their tables only. A replaced file moves to a `history/` folder, and no file is overwritten.
+
+`v2/current.toml` names the run that each number comes from. To make a new run current, change its line there and add a dated note to the component's changelog. No script hard-codes a run.
+
+`PROJECT_STATE.md` is the running summary of what was done and decided, newest first. `conversations/` holds a dated handoff for each working session.
+
+## Set up
+
+The project uses `uv` for its Python environment. From the root of the repository, run:
+
+```bash
+uv sync
+uv run pytest v2 -q
+```
+
+Model calls go through the Claude Code or Codex command-line tools with a subscription, and no API key is in the repository. Before you run anything that calls a model, get the approval of the team, because every call costs money and every saved answer is committed.
+
+## Rerun a component
+
+Open the component's notebook in `v2/<component>/` and run it from top to bottom. Each notebook has the same sections: what the component does, its current setting, its inputs with their hashes, its results, and a check against the saved numbers. The check tells you whether your rerun matches the committed numbers. A notebook that only reads results runs on any machine, but a notebook that calls the selector or the agent needs the command-line tool and the approval above.
+
+The final holdout is locked: its scripts refuse to run without a flag, and the notebook runs them only when a constant at its top is set. The team ran it once, on the second and third of December, and its outputs and its log are committed.
+
+## Rebuild this site
+
+The site is a Quarto book in `site/`. Every number in its text is a named fact in `site/facts/`, computed from files pinned with their hash in `site/pins/`. If a pinned file changes, the build stops until someone re-pins it on purpose, so a number on this site cannot drift from its file. After each render, every fact is written to `facts.csv` next to the site, for anyone who copies numbers into slides.
+
+```bash
+uv sync
+cd site
+uv run quarto preview
+```
+
+The checks in `site/scripts/check.py` run before every build. They make sure that every pin is present and matches, count every placeholder, and list any digit typed into prose. `site/README.md` has the rules of the site and the commands that build it the way the workflow does. The workflow in `.github/workflows/site.yml` renders the book and publishes it to GitHub Pages on every push to the main branch that touches the site or its sources.
