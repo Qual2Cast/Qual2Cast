@@ -485,6 +485,11 @@ def coverage_table(rs: dict, labs: dict) -> pd.DataFrame:
                 kept_t = set(d.loc[d["keep"], "target_id"])
                 empty = set(has_direct.index) - kept_t
                 on_nd = d[d["keep"] & d["target_id"].isin(nd)]
+                # direct precision (target means) over every target with a keep, and over the targets with a direct
+                # peer only: a keep on a no-direct target scores precision 0 and never touches recall
+                pt = progress.per_target(d, 2)
+                p_all, r_all = progress.target_means(pt)
+                p_wd, _ = progress.target_means(pt[~pt.index.isin(nd)])
                 rows.append({"half": half, "setup": name, "run": i + 1, "targets": len(has_direct),
                              "targets_with_direct": len(has_direct) - len(nd),
                              "achievable_coverage": (len(has_direct) - len(nd)) / len(has_direct),
@@ -492,7 +497,10 @@ def coverage_table(rs: dict, labs: dict) -> pd.DataFrame:
                              "empty_no_direct_to_find": len(empty & nd), "empty_missed_direct": len(empty - nd),
                              "keeps_on_no_direct_targets": len(on_nd),
                              "of_which_adjacent": int(on_nd["score"].eq(1).sum()),
-                             "of_which_not_a_peer": int(on_nd["score"].eq(0).sum())})
+                             "of_which_not_a_peer": int(on_nd["score"].eq(0).sum()),
+                             "no_direct_targets": len(nd), "no_direct_targets_with_a_keep": len(kept_t & nd),
+                             "direct_precision": p_all, "direct_precision_targets_with_direct": p_wd,
+                             "direct_recall": r_all})
     return pd.DataFrame(rows)
 
 
@@ -505,6 +513,20 @@ def coverage_summary(t: pd.DataFrame) -> pd.DataFrame:
                  keeps_on_no_direct_targets=("keeps_on_no_direct_targets", "mean"),
                  of_which_adjacent=("of_which_adjacent", "mean"),
                  of_which_not_a_peer=("of_which_not_a_peer", "mean")).reset_index()
+
+
+def coverage_split_summary(t: pd.DataFrame) -> pd.DataFrame:
+    """Per half and setup (run means): direct precision over every target with a keep and over the targets with a
+    direct peer only, recall, coverage, and how many no-direct targets got a keep. Its own table, so
+    coverage_summary.csv (pinned by the site's ch7) keeps its columns."""
+    g = t.groupby(["half", "setup"], sort=False)
+    return g.agg(runs=("run", "size"), targets=("targets", "first"), targets_with_direct=("targets_with_direct", "first"),
+                 no_direct_targets=("no_direct_targets", "first"),
+                 no_direct_targets_with_a_keep=("no_direct_targets_with_a_keep", "mean"),
+                 empty_missed_direct=("empty_missed_direct", "mean"), coverage=("coverage", "mean"),
+                 direct_precision=("direct_precision", "mean"),
+                 direct_precision_targets_with_direct=("direct_precision_targets_with_direct", "mean"),
+                 direct_recall=("direct_recall", "mean")).reset_index()
 
 
 # ---------------------------------------------------------------- CLI
@@ -558,9 +580,10 @@ def main(argv: list[str] | None = None) -> None:
             t = fill_table(rs, labs)
             written["fill.csv"] = save("fill.csv", t)
         elif cmd == "coverage":
-            t = coverage_table(rs, labs)
-            written["coverage.csv"] = save("coverage.csv", t)
-            t = coverage_summary(t)
+            full = coverage_table(rs, labs)
+            written["coverage.csv"] = save("coverage.csv", full)
+            written["coverage_split.csv"] = save("coverage_split.csv", coverage_split_summary(full))
+            t = coverage_summary(full)
             written["coverage_summary.csv"] = save("coverage_summary.csv", t)
         print(f"== {cmd}")
         print(t.round(3).to_string(index=False, max_rows=60))

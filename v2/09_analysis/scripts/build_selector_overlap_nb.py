@@ -334,7 +334,8 @@ display(both.groupby("prompt")[["direct_precision", "direct_recall", "direct_f1"
 
 md("### 7c. Coverage: targets with a direct peer to find")
 code("""
-cov = so.coverage_summary(so.coverage_table(rs, labs))
+cov_runs = so.coverage_table(rs, labs)
+cov = so.coverage_summary(cov_runs)
 display(cov.round(2))
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.4), sharey=True)
 for ax, half in zip(axes, ["tuning", "checking"]):
@@ -354,6 +355,20 @@ for ax, half in zip(axes, ["tuning", "checking"]):
 fig.suptitle("Coverage against the share of targets that have a direct peer on their list (dashed)", x=0.01, ha="left",
              fontsize=10, color=INK2)
 plt.tight_layout(); plt.show()
+""")
+md("""
+Direct precision is a mean over the targets with at least one keep; recall is a mean over the targets with a direct
+peer. A keep on a target with no direct peer on its list therefore scores that target's precision 0 and never touches
+recall. Below: precision over every target with a keep, and over the targets with a direct peer only (run means).
+""")
+code("""
+split = so.coverage_split_summary(cov_runs)[[
+    "half", "setup", "runs", "targets", "no_direct_targets", "no_direct_targets_with_a_keep",
+    "direct_precision", "direct_precision_targets_with_direct", "direct_recall", "coverage"]].rename(columns={
+    "no_direct_targets": "no-direct targets", "no_direct_targets_with_a_keep": "no-direct targets with a keep",
+    "direct_precision": "precision: all targets", "direct_precision_targets_with_direct": "precision: targets with a direct peer",
+    "direct_recall": "recall"})
+display(split.round(3))
 """)
 
 md("## 8. Tuning-half disagreements (majority of the 5 unchanged runs vs the direct label)")

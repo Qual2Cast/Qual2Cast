@@ -10,6 +10,9 @@
    selector kept a comp, median absolute % error of the median comp EV/EBITDA vs the actual multiple, with "no
    matching" (median of every other training firm) as the reference. Functions below are copied from
    v2/08_valuation/scripts/valuation.py (which imports the v2 path setup, so it is not imported here).
+4. Coverage and precision (v2/09_analysis/selector_overlap.ipynb section 7c, coverage_split.csv): direct precision
+   over every target with a keep and over the targets with a direct peer only, recall, coverage, and how many
+   targets with no direct peer on their B3 list got a keep, per half, for the three setups of the final check.
 """
 
 from __future__ import annotations
@@ -211,3 +214,53 @@ val_training_targets = fact("val_training_targets", len(_training), _n(len(_trai
 val_err_no_matching_all = fact("val_err_no_matching_all", float(_all.loc["no matching", "median abs % error"]),
                                f"{_all.loc['no matching', 'median abs % error']:.1f}%",
                                source="val_financials+val_split")
+
+
+# ---------------------------------------------------------------- 4. coverage and precision (targets with no direct peer)
+# v2/09_analysis/selector_overlap.ipynb section 7c (selector_overlap.py coverage -> coverage_split.csv), labels v3_r4,
+# pairs on the B3 list. Direct precision is a mean over targets with at least one keep; recall a mean over targets
+# with a direct peer. A keep on a target with no direct peer on its list scores that target's precision 0 and never
+# touches recall. Each setup's numbers are run means (selectors: 3-5 runs; the agent: 1).
+_cs = pd.read_csv(pinned("coverage_split"), encoding="utf-8-sig").set_index(["half", "setup"])
+COV_HALVES = {"chk": "checking", "tun": "tuning"}
+COV_SETUPS = {"agent": "Fiona's agent", "sel04a": "selector 2026-11-04a", "sel02c": "selector 2026-12-02c"}
+
+
+def _count(x: float) -> str:
+    """A run-mean count: 4.4, 5.3, 1 (one decimal, no trailing zero)."""
+    return f"{x:.1f}".rstrip("0").rstrip(".")
+
+
+_COV_FACTS = {}
+for _h, _half in COV_HALVES.items():
+    _hrow = _cs.loc[_half].iloc[0]
+    for _key, _col in (("targets", "targets"), ("with_direct", "targets_with_direct"), ("no_direct", "no_direct_targets")):
+        _COV_FACTS[f"cov_{_h}_{_key}"] = fact(f"cov_{_h}_{_key}", int(_hrow[_col]), _n(_hrow[_col]), source="coverage_split")
+    for _s, _setup in COV_SETUPS.items():
+        _r = _cs.loc[(_half, _setup)]
+        _b = f"cov_{_h}_{_s}"
+        _COV_FACTS[f"{_b}_runs"] = fact(f"{_b}_runs", int(_r["runs"]), str(int(_r["runs"])), source="coverage_split")
+        for _key, _col in (("coverage", "coverage"), ("precision", "direct_precision"),
+                           ("precision_with_direct", "direct_precision_targets_with_direct"), ("recall", "direct_recall")):
+            _COV_FACTS[f"{_b}_{_key}"] = fact(f"{_b}_{_key}", float(_r[_col]), _pct(_r[_col]), source="coverage_split")
+        for _key, _col in (("no_direct_kept", "no_direct_targets_with_a_keep"), ("missed", "empty_missed_direct")):
+            _COV_FACTS[f"{_b}_{_key}"] = fact(f"{_b}_{_key}", float(_r[_col]), _count(_r[_col]), source="coverage_split")
+globals().update(_COV_FACTS)
+
+
+def tbl_coverage_split() -> pd.DataFrame:
+    """selector_overlap.ipynb section 7c's split, the three setups of the final check, both halves (run means)."""
+    rows = []
+    for _half in ("checking", "tuning"):
+        for _setup in COV_SETUPS.values():
+            r = _cs.loc[(_half, _setup)]
+            rows.append({
+                "half": _half, "setup": _setup, "runs": int(r["runs"]),
+                "targets with a direct peer": f"{int(r['targets_with_direct'])} of {int(r['targets'])}",
+                "no-direct targets with a keep": f"{_count(r['no_direct_targets_with_a_keep'])} of {int(r['no_direct_targets'])}",
+                "direct precision: all targets": _pct(r["direct_precision"]),
+                "direct precision: targets with a direct peer": _pct(r["direct_precision_targets_with_direct"]),
+                "direct recall": _pct(r["direct_recall"]),
+                "coverage": _pct(r["coverage"]),
+            })
+    return pd.DataFrame(rows)

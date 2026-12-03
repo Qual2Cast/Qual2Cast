@@ -77,3 +77,32 @@ f.img_trait_lift_r1()
 #| fig-alt: "ALT TODO"
 f.img_trait_lift_r2()
 ```
+
+::: {.prose-todo}
+**To write** · draft owners: Kethan and Michael · coverage and precision on targets with no direct peer on their list
+(`v2/09_analysis/selector_overlap.ipynb` section 7c)
+
+How the numbers are counted: direct precision is a mean over the targets with at least one keep (`_precision`: every
+such target; `_precision_with_direct`: only the targets with a direct peer on their list); recall is a mean over the
+targets with a direct peer; `_no_direct_kept` is how many targets with no direct peer got a keep, and `_missed` how
+many targets with a direct peer were left empty (run means). Labels `v3_r4`, pairs on the B3 list.
+
+Facts available:
+
+- checking half: `f.cov_chk_targets` = `{python} f.cov_chk_targets` targets, `f.cov_chk_with_direct` = `{python} f.cov_chk_with_direct` with a direct peer on their B3 list, `f.cov_chk_no_direct` = `{python} f.cov_chk_no_direct` without
+    - Fiona's agent: `f.cov_chk_agent_precision` = `{python} f.cov_chk_agent_precision`, `f.cov_chk_agent_precision_with_direct` = `{python} f.cov_chk_agent_precision_with_direct`, `f.cov_chk_agent_recall` = `{python} f.cov_chk_agent_recall`, `f.cov_chk_agent_coverage` = `{python} f.cov_chk_agent_coverage`, `f.cov_chk_agent_no_direct_kept` = `{python} f.cov_chk_agent_no_direct_kept`, `f.cov_chk_agent_missed` = `{python} f.cov_chk_agent_missed`, `f.cov_chk_agent_runs` = `{python} f.cov_chk_agent_runs`
+    - selector 04a (baseline): `f.cov_chk_sel04a_precision` = `{python} f.cov_chk_sel04a_precision`, `f.cov_chk_sel04a_precision_with_direct` = `{python} f.cov_chk_sel04a_precision_with_direct`, `f.cov_chk_sel04a_recall` = `{python} f.cov_chk_sel04a_recall`, `f.cov_chk_sel04a_coverage` = `{python} f.cov_chk_sel04a_coverage`, `f.cov_chk_sel04a_no_direct_kept` = `{python} f.cov_chk_sel04a_no_direct_kept`, `f.cov_chk_sel04a_missed` = `{python} f.cov_chk_sel04a_missed`, `f.cov_chk_sel04a_runs` = `{python} f.cov_chk_sel04a_runs`
+    - selector 02c: `f.cov_chk_sel02c_precision` = `{python} f.cov_chk_sel02c_precision`, `f.cov_chk_sel02c_precision_with_direct` = `{python} f.cov_chk_sel02c_precision_with_direct`, `f.cov_chk_sel02c_recall` = `{python} f.cov_chk_sel02c_recall`, `f.cov_chk_sel02c_coverage` = `{python} f.cov_chk_sel02c_coverage`, `f.cov_chk_sel02c_no_direct_kept` = `{python} f.cov_chk_sel02c_no_direct_kept`, `f.cov_chk_sel02c_missed` = `{python} f.cov_chk_sel02c_missed`, `f.cov_chk_sel02c_runs` = `{python} f.cov_chk_sel02c_runs`
+- tuning half: `f.cov_tun_targets` = `{python} f.cov_tun_targets` targets, `f.cov_tun_with_direct` = `{python} f.cov_tun_with_direct` with a direct peer on their B3 list, `f.cov_tun_no_direct` = `{python} f.cov_tun_no_direct` without
+    - Fiona's agent: `f.cov_tun_agent_precision` = `{python} f.cov_tun_agent_precision`, `f.cov_tun_agent_precision_with_direct` = `{python} f.cov_tun_agent_precision_with_direct`, `f.cov_tun_agent_recall` = `{python} f.cov_tun_agent_recall`, `f.cov_tun_agent_coverage` = `{python} f.cov_tun_agent_coverage`, `f.cov_tun_agent_no_direct_kept` = `{python} f.cov_tun_agent_no_direct_kept`, `f.cov_tun_agent_missed` = `{python} f.cov_tun_agent_missed`, `f.cov_tun_agent_runs` = `{python} f.cov_tun_agent_runs`
+    - selector 04a (baseline): `f.cov_tun_sel04a_precision` = `{python} f.cov_tun_sel04a_precision`, `f.cov_tun_sel04a_precision_with_direct` = `{python} f.cov_tun_sel04a_precision_with_direct`, `f.cov_tun_sel04a_recall` = `{python} f.cov_tun_sel04a_recall`, `f.cov_tun_sel04a_coverage` = `{python} f.cov_tun_sel04a_coverage`, `f.cov_tun_sel04a_no_direct_kept` = `{python} f.cov_tun_sel04a_no_direct_kept`, `f.cov_tun_sel04a_missed` = `{python} f.cov_tun_sel04a_missed`, `f.cov_tun_sel04a_runs` = `{python} f.cov_tun_sel04a_runs`
+    - selector 02c: `f.cov_tun_sel02c_precision` = `{python} f.cov_tun_sel02c_precision`, `f.cov_tun_sel02c_precision_with_direct` = `{python} f.cov_tun_sel02c_precision_with_direct`, `f.cov_tun_sel02c_recall` = `{python} f.cov_tun_sel02c_recall`, `f.cov_tun_sel02c_coverage` = `{python} f.cov_tun_sel02c_coverage`, `f.cov_tun_sel02c_no_direct_kept` = `{python} f.cov_tun_sel02c_no_direct_kept`, `f.cov_tun_sel02c_missed` = `{python} f.cov_tun_sel02c_missed`, `f.cov_tun_sel02c_runs` = `{python} f.cov_tun_sel02c_runs`
+
+Table available: @tbl-coverage-split
+:::
+
+```{python}
+#| label: tbl-coverage-split
+#| tbl-cap: "CAPTION TODO"
+Markdown(f.tbl_coverage_split().to_markdown(index=False))
+```
