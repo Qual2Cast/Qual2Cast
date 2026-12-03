@@ -636,12 +636,14 @@ def check_final(raw: dict, state: PairState) -> dict:
 Model = Callable[[str, Path, dict], dict]   # (prompt, call dir, schema) -> {"llm_status", "text", ...}
 
 
-def cli_model(backend: str, model: str | None, effort: str | None, rubric: str = "v2") -> Model:
+def cli_model(backend: str, model: str | None, effort: str | None, rubric: str = "v2",
+              first_answer_at_turn_cap: bool = False) -> Model:
     instructions = instructions_for(rubric)
 
     def call(text: str, run_dir: Path, schema: dict) -> dict:
         return call_cli(text, run_dir, schema, backend, model=model, effort=effort,
-                        instructions_len=len(instructions) if backend == "claude-cli" else 0)
+                        instructions_len=len(instructions) if backend == "claude-cli" else 0,
+                        first_answer_at_turn_cap=first_answer_at_turn_cap and backend == "claude-cli")
     return call
 
 
@@ -824,6 +826,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--targets-file", type=Path,
                     help="only pairs whose target id is listed (one id per line; e.g. a tuning half)")
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--first-answer-at-turn-cap", action="store_true",
+                    help="claude-cli: when the CLI stops at its turn cap, use the model's first accepted answer "
+                         "instead of failing the pair (cli_models.call_cli; off by default, 2026-12-02)")
     ap.add_argument("--out", type=Path, help="run folder (reuse one to resume)")
     ap.add_argument("--dry-run", action="store_true", help="write each pair's first prompt; no calls")
     args = ap.parse_args(argv)
@@ -886,7 +891,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"dry run: {len(pairs)} prompts in {out / 'dry_run'}")
         return
 
-    model = cli_model(args.backend, args.model, args.effort, args.rubric)
+    model = cli_model(args.backend, args.model, args.effort, args.rubric, args.first_answer_at_turn_cap)
     searcher = {"claude": lambda: claude_searcher(args.search_model),
                 "codex": lambda: codex_searcher(args.search_model), "api": api_searcher,
                 "none": lambda: None}[args.search]()
@@ -902,6 +907,8 @@ def main(argv: list[str] | None = None) -> None:
             "prompt_version": version,
             "first_prompt": prompt(probe, 1, args.max_steps),
             "answer_schema": step_schema_v3() if args.rubric == "v3" else step_schema(probe.facet_keys()),
+            # only when on, so runs made before the option keep their fingerprints and resume
+            **({"first_answer_at_turn_cap": True} if args.first_answer_at_turn_cap else {}),
         }, sort_keys=True).encode("utf-8")).hexdigest()
         if done.exists():
             saved = json.loads(done.read_text(encoding="utf-8"))

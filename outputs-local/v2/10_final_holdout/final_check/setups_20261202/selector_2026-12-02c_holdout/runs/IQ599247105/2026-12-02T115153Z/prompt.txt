@@ -1,0 +1,275 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Repay Holdings Corporation (repay.com)
+- Core offering: Provides integrated payment processing and software for consumer and business payments. Sells to auto lenders, credit unions, healthcare providers, and business-to-business vendors, embedding payment acceptance in their software and workflows. Revenue comes mainly from processing volume.
+- Primary products: payment processing platform; integrated payment software; bill pay and accounts payable automation software; virtual card payment tools
+- Primary services: payment processing; merchant services; loan and bill payment acceptance; accounts payable payment services
+- Customer segment: B2B: auto lenders, credit unions, consumer lenders, healthcare providers, B2B vendors and merchants
+- End markets: consumer lending; auto finance; credit unions and banking; healthcare; business-to-business commerce
+- Revenue model: transaction or usage fees: fees per payment processed, based on volume and transactions; service fees: fees for software, integration and related payment services
+- Value chain position: software / platform: payments technology platform integrated with clients' software, sold to lenders, healthcare and business clients; financial intermediary: processes card and ACH payments between payers and merchants via card networks and banks
+- Geography served: North America: Primarily United States, with some operations in Canada and the UK
+- Product specialization: related lines: consumer payments, business payments and integrated payment software for vertical clients
+- Distribution channels: direct sales: sales team selling to lenders, credit unions, healthcare and business clients; partners / resellers: software providers and ISV partners integrating Repay payments
+- Regulatory exposure: medium: payment processing subject to card network rules, NACHA, PCI DSS, money transmission and consumer protection rules
+- Sub-sector: integrated payment processing; B2B accounts payable automation; bill payment
+
+Candidates:
+
+C1: Cantaloupe, Inc. (www.cantaloupe.com)
+- Core offering: Provides cashless payment hardware, software and managed services for unattended self-service retail such as vending machines, micro markets, kiosks and amusement. Sells to vending operators, convenience service companies and similar merchants, combining card readers, a cloud-based software platform and payment processing.
+- Primary products: card readers and payment terminals; micro market kiosks; point-of-sale hardware
+- Primary services: payment processing; cloud-based inventory and route management software; consumer engagement and loyalty tools; ERP and operations software
+- Customer segment: B2B: vending and micro market operators, convenience services, food service, amusement and laundry businesses
+- End markets: unattended retail; vending; micro markets; food service; amusement and entertainment
+- Revenue model: subscription: recurring software and device service subscription fees; transaction or usage fees: payment processing fees on card transactions; product sales: card readers, kiosks and POS equipment
+- Value chain position: software / platform: cloud software platform for operators of self-service retail; financial intermediary: payment processing between consumers, operators and card networks; brand owner: designs payment devices made by contract manufacturers, sold to operators
+- Geography served: North America: United States primarily, with Canada and Europe also served
+- Product specialization: related lines: payments, hardware, and software for self-service commerce
+- Distribution channels: direct sales: sales team selling to vending operators and enterprise accounts; partners / resellers: channel partners and resellers
+- Regulatory exposure: medium: payment processing subject to PCI DSS, card network rules and money transmission and consumer protection rules
+- Sub-sector: self-service retail payments and vending management software
+
+C2: CCC Intelligent Solutions Holdings Inc. (www.cccis.com)
+- Core offering: Provides a cloud-based SaaS platform that digitizes workflows for property and casualty insurers, auto repairers, automakers, parts suppliers and lenders. It covers claims management, repair, parts, and AI-driven estimating and payment solutions, delivered through a multi-tenant cloud network.
+- Primary products: claims management software; AI-based damage estimating software; repair workflow software; parts ordering platform; auto valuation software
+- Primary services: payment and digital transaction processing; data analytics; implementation and support; telematics and customer engagement services
+- Customer segment: B2B: P&C insurers, collision repair shops, automakers, parts suppliers, lenders and dealers
+- End markets: property and casualty insurance; automotive collision repair; automotive manufacturing; auto lending; parts supply
+- Revenue model: subscription: recurring SaaS fees for platform access and solutions; transaction or usage fees: per-transaction fees for claims, estimates, parts orders and payments; service fees: implementation, support and professional services
+- Value chain position: software / platform: cloud platform connecting insurers, repairers, OEMs and suppliers, sold to those participants
+- Geography served: global: Primarily United States, with operations in China and other international markets
+- Product specialization: related lines: insurance claims, repair, parts, valuation and payment software on one platform
+- Distribution channels: direct sales: enterprise sales teams selling to insurers, repairers and automakers
+- Regulatory exposure: medium: data privacy and security rules, insurance claims regulations affecting customers, and payment processing rules
+- Sub-sector: auto insurance claims and collision repair cloud software
+
+C3: CPI Card Group Inc. (www.cpicardgroup.com)
+- Core offering: Produces credit, debit and prepaid payment cards, including metal, contactless and EMV chip cards, for banks, card issuers and fintechs. Also provides card personalization, instant issuance systems, fulfillment and digital issuance solutions. Manufactures in secure production facilities in the US and abroad.
+- Primary products: EMV chip payment cards; contactless cards; metal payment cards; prepaid card packaging; instant issuance printers and software
+- Primary services: card personalization; card fulfillment and mailing; instant issuance support; digital card provisioning
+- Customer segment: B2B: banks, credit unions, card issuers, fintechs, prepaid program managers, card processors and retailers
+- End markets: banking and financial services; payments; prepaid cards; fintech; retail
+- Revenue model: product sales: payment cards and prepaid packaging sold to issuers; service fees: card personalization, fulfillment and instant issuance services
+- Value chain position: OEM / manufacturer: makes cards from purchased plastics, chips and metal, sold to issuers and program managers; service provider: personalizes and fulfills cards for issuers
+- Geography served: global: United States primarily, plus Canada, Europe, Latin America and Asia-Pacific
+- Product specialization: related lines: debit and credit cards, prepaid packaging, card personalization and instant issuance solutions
+- Distribution channels: direct sales: sales teams selling to issuers, processors and program managers; partners / resellers: resellers of instant issuance solutions
+- Regulatory exposure: medium: payment card security certifications from Visa, Mastercard and other networks, PCI standards, data privacy rules
+- Sub-sector: payment card manufacturing; instant issuance and card fulfillment services; prepaid card programs
+
+C4: CSG Systems International, Inc. (www.csgi.com)
+- Core offering: Provides cloud-based SaaS and managed services for billing, revenue management, customer engagement, payments and digital monetization. Customers are communications, media, cable, financial services, healthcare and other enterprises. Also delivers customer communications management and related professional services.
+- Primary products: billing and revenue management software; customer engagement software; digital monetization platforms; payments software; customer communications management software
+- Primary services: software-as-a-service hosting; managed services; professional services and implementation; payment processing; customer communications print and mail services
+- Customer segment: B2B: telecom operators, cable and satellite providers, media companies, financial services, healthcare and utilities firms
+- End markets: telecommunications; cable and media; financial services; healthcare; utilities and retail
+- Revenue model: subscription: cloud/SaaS platform fees; transaction or usage fees: volume-based billing, payments and communications processing; service fees: managed services and customer communications; project or contract: professional services and implementation projects; licensing or royalties: software licenses and maintenance
+- Value chain position: software / platform: develops and runs billing and engagement platforms sold to enterprises; service provider: managed and professional services for enterprise clients
+- Geography served: global: North America, Europe, Middle East, Africa, Asia-Pacific and Latin America
+- Product specialization: related lines: billing, revenue management, customer engagement, payments and communications software and services
+- Distribution channels: direct sales: enterprise sales teams selling to large operators and enterprises; partners / resellers: technology and channel partners
+- Regulatory exposure: medium: data privacy and security rules, payment card standards, and customer communications regulations affecting clients
+- Sub-sector: SaaS billing, customer engagement and payments for telecom and cable; enterprise payment processing
+
+C5: EVERTEC, Inc. (www.evertecinc.com)
+- Core offering: Provides merchant acquiring, payment processing, core banking and business process services to banks, merchants and governments, mainly in Puerto Rico and Latin America. Delivers through its own transaction-processing platforms, data centers and software.
+- Primary products: point-of-sale terminals; core banking software; payment processing platforms; electronic payment software
+- Primary services: merchant acquiring; payment processing; ATM and card processing; core banking processing; business process outsourcing
+- Customer segment: B2B: banks, merchants, financial institutions, corporations; B2G: Puerto Rico government agencies using payment and technology services
+- End markets: banking and financial services; retail merchants; government; healthcare; utilities
+- Revenue model: transaction or usage fees: fees per transaction processed for merchants and card issuers; service fees: outsourced processing, core banking and business process services; product sales: point-of-sale terminals and related equipment; licensing or royalties: software licenses and maintenance
+- Value chain position: software / platform: operates payment and core banking platforms sold to banks and merchants; financial intermediary: merchant acquirer processing card payments between merchants and card networks; service provider: outsourced technology and processing services to banks and governments
+- Geography served: global: Puerto Rico, Caribbean, Central and South America, and some US operations
+- Product specialization: related lines: merchant acquiring, payment services and business solutions such as core banking, all payments-related
+- Distribution channels: direct sales: sales teams selling to banks, merchants and government agencies; partners / resellers: bank partners and referral partners for merchant acquiring
+- Regulatory exposure: medium: payment processing subject to card network rules, PCI standards, banking regulators' oversight, data privacy and anti-money-laundering rules
+- Sub-sector: payment processing; merchant acquiring; banking software and cloud services
+
+C6: Intuit Inc. (www.intuit.com)
+- Core offering: Provides cloud-based financial software for consumers, small businesses and accountants, covering tax preparation, accounting, payroll, payments, marketing and personal finance. Sells mainly through subscriptions, usage fees and assisted tax services, delivered through its own online platform.
+- Primary products: small business accounting software; tax preparation software; payroll and payments software; email marketing software; personal finance app
+- Primary services: assisted tax preparation; payment processing; bookkeeping services; credit monitoring and loan referral marketplace
+- Customer segment: B2C: individual taxpayers and consumers using tax and personal finance products; B2B: small and mid-market businesses, accountants and bookkeepers, and financial partners advertising on its platform
+- End markets: small business accounting; consumer tax preparation; payments; personal finance; accounting profession
+- Revenue model: subscription: accounting, payroll and tax software subscriptions; transaction or usage fees: payment processing, payroll and per-return tax filing fees; service fees: assisted tax preparation and bookkeeping services; advertising: referral and marketing fees from financial product partners
+- Value chain position: software / platform: develops cloud software and AI platform, sold directly to consumers, small businesses and accountants; financial intermediary: payments processing and lending and credit marketplace connecting customers with financial partners
+- Geography served: global: Primarily US, with operations in Canada, UK, Australia and other countries
+- Product specialization: related lines: small business software, consumer tax, credit and marketing platforms sharing financial data and customers
+- Distribution channels: online: websites and mobile apps for direct downloads and subscriptions; direct sales: sales teams for mid-market and accountant customers; partners / resellers: accountants and retail partners selling software
+- Regulatory exposure: medium: data privacy and security rules, IRS e-file requirements, payments and lending regulation from FTC, CFPB and state regulators
+- Sub-sector: small business accounting software; consumer tax preparation; personal finance and marketing
+
+C7: Mitek Systems, Inc. (www.miteksystems.com)
+- Core offering: Develops software for mobile check deposit, identity verification, and fraud prevention. Sells to banks, financial institutions, and other businesses that need to onboard and authenticate customers digitally. Delivered as SDKs and cloud-based services.
+- Primary products: mobile check deposit software; identity verification software; fraud detection software; biometric authentication software
+- Primary services: check fraud detection services; identity verification services; software maintenance and support
+- Customer segment: B2B: banks, credit unions, fintechs, payment providers, marketplaces and other online businesses
+- End markets: banking; financial services; fintech; payments; online marketplaces
+- Revenue model: subscription: software-as-a-service access to verification and deposit platforms; transaction or usage fees: per-transaction fees for identity verification and deposits; licensing or royalties: software licenses for mobile deposit SDKs; service fees: maintenance, support and professional services
+- Value chain position: software / platform: develops and hosts software sold to banks and online businesses
+- Geography served: global: United States, Europe, Latin America and Asia-Pacific
+- Product specialization: related lines: mobile deposit, identity verification and fraud detection software for financial institutions
+- Distribution channels: direct sales: sales team selling to banks and enterprises; partners / resellers: digital banking platform providers and technology partners
+- Regulatory exposure: medium: customers are regulated by KYC/AML rules, data privacy laws such as GDPR and biometric privacy laws apply
+- Sub-sector: digital identity verification and fraud prevention software; mobile check deposit capture
+
+C8: NCR Voyix Corporation (ncrvoyix.com)
+- Core offering: Provides cloud-based commerce software platform, point-of-sale and self-service hardware, and related services to retailers, restaurants and other merchants. Delivers through software subscriptions, hardware sales and managed and professional services.
+- Primary products: point-of-sale terminals; self-checkout kiosks; retail and restaurant commerce software; payment-related software
+- Primary services: software-as-a-service; managed services; installation and professional services; maintenance and support
+- Customer segment: B2B: retailers, grocery chains, restaurants and other merchants
+- End markets: retail; restaurants and hospitality; grocery; convenience and fuel
+- Revenue model: subscription: recurring software platform and SaaS fees; product sales: point-of-sale and self-checkout hardware; service fees: maintenance, managed and professional services
+- Value chain position: software / platform: cloud commerce platform sold to retailers and restaurants; OEM / manufacturer: builds POS and self-service hardware from purchased components for merchants; service provider: installs, maintains and manages merchant technology
+- Geography served: global: North America, Europe, Asia-Pacific and other international markets
+- Product specialization: related lines: software platform, hardware and services for retail and restaurant commerce
+- Distribution channels: direct sales: sales teams serving large enterprise retailers and restaurants; partners / resellers: channel partners and resellers serving smaller merchants
+- Regulatory exposure: medium: payment security standards (PCI), data privacy rules and product safety requirements
+- Sub-sector: retail and restaurant POS and unified commerce software; self-checkout; commerce payments
+
+C9: Pagaya Technologies Ltd. (pagaya.com)
+- Core offering: Pagaya runs an AI-powered network that connects consumer credit demand with institutional capital. It uses machine learning to evaluate loan applications from lending partners such as banks, credit unions and fintechs, and funds or sells the resulting loans and asset-backed securities to institutional investors.
+- Primary products: personal loans; auto loans; credit card receivables; point-of-sale financing; asset-backed securities
+- Primary services: AI credit decisioning for lending partners; loan origination support; asset management for institutional investors
+- Customer segment: B2B: Banks, credit unions, auto lenders, fintechs and institutional investors such as asset managers and insurers; B2C: Consumers applying for loans and credit cards through partner lenders
+- End markets: consumer finance; personal lending; auto lending; credit cards; point-of-sale financing; capital markets
+- Revenue model: transaction or usage fees: Fees from lending partners per loan originated through the network; commissions or management fees: Asset management and performance fees from funds and investor vehicles; interest or premiums: Interest and investment income on loans and securities held on balance sheet
+- Value chain position: financial intermediary: Matches loan applications from partner lenders with institutional capital, sells loans and securities to investors; software / platform: AI underwriting platform integrated with lending partners' origination systems
+- Geography served: US national: Operates primarily in the United States, with R&D and offices in Israel
+- Product specialization: related lines: Personal loans, auto, credit cards and point-of-sale financing on one AI lending network
+- Distribution channels: partners / resellers: Lending partners' channels: banks, credit unions, auto lenders and fintechs; direct sales: Direct relationships with institutional investors buying loans and securities; online: Consumer-facing loan and credit card applications via partners' sites
+- Regulatory exposure: high: Consumer lending and securities rules: CFPB, SEC, state lending licenses, fair lending and bank partner oversight
+- Sub-sector: AI lending network for lenders; consumer credit ABS issuance
+
+C10: Priority Technology Holdings, Inc. (prioritycommerce.com)
+- Core offering: Provides merchant acquiring and payment processing, B2B payables and embedded banking/payment platforms. Sells to small and mid-sized businesses, software platforms, enterprises and financial institutions. Delivers via proprietary cloud-based payment technology, APIs and a direct and partner sales force.
+- Primary products: payment processing platform; card-issuing and digital wallet solutions; point-of-sale and payment acceptance software; virtual cards and payables automation software
+- Primary services: merchant acquiring and payment processing; B2B accounts payable and payment services; embedded banking and payout services; commercial payment and cash-flow services; ISV and partner payment enablement
+- Customer segment: B2B: small and mid-sized merchants, software platforms, enterprises, financial institutions, marketplaces; B2G: some government and public sector payment acceptance
+- End markets: retail; restaurants; healthcare; business services; software platforms; financial services
+- Revenue model: transaction or usage fees: processing fees and interchange-based discount revenue on card and electronic payment volume; service fees: payables, payout, banking and card issuing program fees; subscription: software and platform fees from merchants and partners; product sales: payment terminals and hardware
+- Value chain position: financial intermediary: acquires and processes payments between merchants, card networks and banks, serving businesses; software / platform: cloud payment, payables and embedded banking platforms sold to ISVs, merchants and enterprises
+- Geography served: North America: primarily United States, with Canada and some international coverage
+- Product specialization: related lines: merchant solutions, B2B payments, and enterprise/embedded banking solutions sharing payments technology
+- Distribution channels: direct sales: in-house sales force to merchants and enterprises; partners / resellers: ISVs, independent sales organizations and referral partners; agents / brokers: independent sales agents and ISOs
+- Regulatory exposure: high: money transmission, payment processing and card issuing, card network rules, PCI DSS, bank sponsor rules, state licenses, CFPB and FinCEN/AML
+- Sub-sector: merchant payment processing; embedded banking and B2B payables fintech

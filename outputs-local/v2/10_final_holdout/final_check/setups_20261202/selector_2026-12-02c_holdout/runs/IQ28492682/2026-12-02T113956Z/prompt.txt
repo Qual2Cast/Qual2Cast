@@ -1,0 +1,205 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Etsy, Inc. (www.etsy.com)
+- Core offering: Operates online marketplaces where independent sellers list handmade, vintage and unique goods for buyers worldwide. Also owns Reverb (musical instruments) and Depop (secondhand fashion). Earns money from fees and seller services on its platforms.
+- Primary products: none
+- Primary services: online marketplace platforms; seller advertising; payment processing; shipping label services
+- Customer segment: B2C: Individual shoppers buying handmade, vintage, fashion and instrument items; B2B: Independent sellers and small businesses buying listings, promotion and shipping services
+- End markets: online retail; handmade and craft goods; vintage and secondhand fashion; musical instruments; home decor
+- Revenue model: transaction or usage fees: transaction and listing fees charged to sellers on sales; advertising: sellers pay for promoted listings and onsite ads; service fees: payment processing fees and shipping label purchases
+- Value chain position: software / platform: runs marketplaces connecting independent sellers with buyers, takes in seller listings, serves consumers and sellers
+- Geography served: global: US, UK, Germany, Canada, France, Australia, India and many other countries
+- Product specialization: related lines: Etsy, Reverb and Depop marketplaces sharing seller-to-buyer model and fee structure
+- Distribution channels: online: company websites and mobile apps
+- Regulatory exposure: medium: consumer protection, data privacy (GDPR, CCPA), payments, marketplace tax collection and intellectual property rules
+- Sub-sector: online marketplace for handmade, vintage and unique goods
+
+Candidates:
+
+C1: Airbnb, Inc. (www.airbnb.com)
+- Core offering: Operates an online marketplace connecting hosts who list homes and other stays with guests seeking short- and long-term accommodations. It also offers bookable local experiences and services. It earns fees from hosts and guests on each booking through its website and apps.
+- Primary products: none
+- Primary services: online lodging marketplace; booking of local experiences; host and guest payment processing; services such as guest support and host tools
+- Customer segment: B2C: Travelers booking stays and experiences, individual hosts listing properties; B2B: Professional property managers and boutique hotels listing inventory
+- End markets: travel and tourism; short-term lodging; hospitality; local experiences
+- Revenue model: commissions or management fees: service fees charged to guests and hosts as a share of each booking; transaction or usage fees: fees on experiences and services booked through the platform
+- Value chain position: software / platform: two-sided marketplace matching hosts' listings with guests, via website and apps; financial intermediary: processes payments between guests and hosts, holding funds until check-in
+- Geography served: global: Listings in over 220 countries and regions worldwide
+- Product specialization: related lines: stays marketplace, experiences and services, all on one booking platform
+- Distribution channels: online: Airbnb website and mobile apps; partners / resellers: channel managers and property-management software integrations feeding listings
+- Regulatory exposure: medium: Short-term rental laws, local zoning and registration rules, tax collection, consumer protection and data privacy rules
+- Sub-sector: online short-term rental and travel experiences marketplace
+
+C2: Angi Inc. (www.angi.com)
+- Core offering: Operates an online marketplace connecting homeowners with local home service professionals for repairs, remodeling and maintenance. Earns fees from service professionals for leads and jobs, and offers homeowners tools to search, compare reviews and book services.
+- Primary products: none
+- Primary services: online home services marketplace; lead generation for service professionals; service booking and quote requests; advertising for service professionals
+- Customer segment: B2C: homeowners seeking repair, remodeling and maintenance services; B2B: home service professionals and contractors who pay for leads and advertising
+- End markets: home services; home improvement; remodeling; home maintenance and repair
+- Revenue model: transaction or usage fees: fees from service professionals per lead or per booked job; advertising: service professionals pay for advertising and premium placement; subscription: membership and subscription fees from some service professionals
+- Value chain position: software / platform: digital marketplace taking in service professional listings and homeowner requests, connecting both sides
+- Geography served: North America: United States primarily, plus Canada
+- Product specialization: related lines: lead generation, booked-services marketplace and advertising for home services
+- Distribution channels: online: website and mobile apps for homeowners and professionals; direct sales: sales team enrolling service professionals in advertising and lead programs
+- Regulatory exposure: low: general consumer protection, advertising and data privacy rules, professional licensing handled by providers
+- Sub-sector: online home services marketplace and lead generation
+
+C3: CarGurus, Inc. (www.cargurus.com)
+- Core offering: Operates online automotive marketplaces where consumers research, shop for and list new and used cars, and where dealers pay for listings and advertising. Also runs CarOffer, a wholesale platform for dealer-to-dealer vehicle trading, and offers instant cash offers to consumers.
+- Primary products: online vehicle marketplace platform; dealer listing and advertising software; wholesale vehicle trading platform
+- Primary services: digital advertising and lead generation for dealers; wholesale vehicle sourcing and transaction facilitation; instant cash offers for consumer vehicles
+- Customer segment: B2B: franchise and independent car dealers, automaker advertisers, wholesale dealer buyers and sellers; B2C: car shoppers and vehicle sellers using the marketplace for free
+- End markets: automotive retail; used car sales; new car sales; wholesale vehicle remarketing
+- Revenue model: subscription: monthly dealer subscriptions for marketplace listings and advertising packages; advertising: automaker and other display advertising on the platform; transaction or usage fees: CarOffer wholesale transaction fees on dealer-to-dealer trades; product sales: vehicles bought and resold through wholesale and instant cash offer programs
+- Value chain position: software / platform: online marketplace connecting car shoppers with dealers and dealers with each other; service provider: advertising and lead generation for dealers and automakers
+- Geography served: global: United States primarily, plus Canada and the United Kingdom
+- Product specialization: related lines: consumer marketplace, dealer subscriptions, advertising and wholesale trading, all focused on vehicle sales
+- Distribution channels: online: websites and mobile apps for consumers and dealers; direct sales: sales teams selling subscriptions to dealers and advertising to automakers
+- Regulatory exposure: medium: online advertising, consumer data privacy rules, and dealer licensing and vehicle sales regulations such as FTC and state laws
+- Sub-sector: online automotive marketplace; dealer listing and marketing subscriptions; digital retail
+
+C4: Copart, Inc. (www.copart.com)
+- Core offering: Operates online auctions for salvage and used vehicles, selling mainly insurance-written-off cars to dealers, dismantlers, rebuilders and exporters. Collects vehicles from insurers, fleets and dealers, stores them at yards, and sells them through its web-based bidding platform.
+- Primary products: salvage vehicles; used vehicles (sold at auction)
+- Primary services: online vehicle auctions; vehicle remarketing; towing and transport; vehicle storage and title handling
+- Customer segment: B2B: Insurers, fleet and rental companies, dealers as sellers, dismantlers, rebuilders, dealers and exporters as buyers; B2C: Individual buyers and consumer vehicle sellers
+- End markets: automotive remarketing; auto insurance; used vehicle sales; auto recycling and parts; vehicle export
+- Revenue model: service fees: seller fees, buyer fees, and vehicle handling, storage, towing and title services; product sales: vehicles purchased and resold at auction
+- Value chain position: service provider: takes in vehicles from insurers and fleets, sells via auction to dealers and dismantlers; software / platform: online bidding marketplace connecting sellers and buyers; asset operator: owns and runs vehicle storage yards
+- Geography served: global: US, Canada, UK, Brazil, Germany, Spain, UAE, Oman, Bahrain, Ireland and others, buyers in 190+ countries
+- Product specialization: niche specialist: online vehicle auctions and related remarketing services
+- Distribution channels: online: web and mobile auction platform for bidding; own locations: yards holding vehicles for inspection and pickup; direct sales: relationships with insurers and fleet sellers
+- Regulatory exposure: medium: Vehicle title, salvage and dealer licensing rules by state, environmental rules at yards, data privacy
+- Sub-sector: online salvage and used vehicle auctions
+
+C5: Savers Value Village, Inc. (www.savers.com)
+- Core offering: Operates for-profit thrift stores selling secondhand clothing, accessories and household goods to value-seeking consumers. Sources donated goods from nonprofit partners and community donation centers, then processes and prices them for sale in its own stores.
+- Primary products: secondhand clothing; secondhand housewares; secondhand accessories and shoes; secondhand books and media; other pre-owned goods
+- Primary services: none
+- Customer segment: B2C: value-seeking shoppers buying secondhand apparel and household goods; B2B: wholesale buyers of unsold goods, such as graders and resellers
+- End markets: secondhand retail; apparel; household goods; textile reuse and recycling
+- Revenue model: product sales: retail sales of secondhand goods in thrift stores; product sales: wholesale sales of unsold goods to graders and resellers
+- Value chain position: retailer: buys donated goods from nonprofits and sells to consumers through own thrift stores; distributor: sells unsold textiles and goods wholesale to reuse and recycling buyers
+- Geography served: North America: United States, Canada and Australia
+- Product specialization: niche specialist: secondhand goods thrift retail
+- Distribution channels: own locations: company-operated thrift stores; other: wholesale to secondary-market buyers
+- Regulatory exposure: low: general retail, consumer product safety and charitable solicitation rules for nonprofit partnerships
+- Sub-sector: for-profit secondhand thrift store retail

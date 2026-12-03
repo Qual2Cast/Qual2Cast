@@ -1,0 +1,219 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: The Trade Desk, Inc. (www.thetradedesk.com)
+- Core offering: Operates a self-service cloud-based demand-side platform that lets advertising agencies and brands plan, buy, and measure digital ad campaigns across channels such as connected TV, display, video, audio and mobile. It delivers the platform as software and takes a fee on ad spend.
+- Primary products: demand-side advertising platform; connected TV ad buying software; advertising data and identity tools; ad measurement and optimization software
+- Primary services: none
+- Customer segment: B2B: advertising agencies, agency holding companies and brand advertisers
+- End markets: digital advertising; media and entertainment; retail and consumer goods; automotive; financial services
+- Revenue model: transaction or usage fees: platform fee as a percentage of advertising spend managed through the platform; service fees: data and add-on fees for premium features and managed services
+- Value chain position: software / platform: technology platform connecting advertisers' buying demand to publishers' ad inventory and data sources
+- Geography served: global: North America, Europe and Asia-Pacific, with the majority of activity in North America
+- Product specialization: niche specialist: single programmatic ad-buying platform spanning channels, with related data and measurement tools
+- Distribution channels: direct sales: sales teams serving agencies and brands directly, with self-service platform access
+- Regulatory exposure: medium: data privacy and consumer tracking rules such as GDPR, CCPA and state privacy laws, plus FTC oversight
+- Sub-sector: programmatic advertising demand-side platform; advertising identity and measurement
+
+Candidates:
+
+C1: Digital Turbine, Inc. (www.digitalturbine.com)
+- Core offering: Provides a mobile growth platform that lets advertisers acquire users and lets mobile carriers and device makers monetize devices. It delivers app preloads, on-device app discovery and in-app advertising through software installed on handsets and a programmatic ad exchange.
+- Primary products: on-device app delivery software; mobile advertising platform; programmatic ad exchange; supply-side ad technology
+- Primary services: app install advertising; user acquisition campaigns; app publisher monetization
+- Customer segment: B2B: advertisers, app developers, mobile carriers, device manufacturers, app publishers
+- End markets: mobile advertising; mobile apps; telecommunications; consumer electronics; gaming
+- Revenue model: transaction or usage fees: advertiser payments per app install or ad impression, sharing revenue with carriers and publishers; service fees: platform and campaign management fees from advertisers and publishers
+- Value chain position: software / platform: ad-tech and device software platform connecting advertisers with carrier devices and app publishers; service provider: user acquisition and monetization services for app developers and carriers
+- Geography served: global: United States, Europe, Asia-Pacific, Latin America and other regions
+- Product specialization: related lines: on-device media and app distribution plus app-based programmatic advertising exchange
+- Distribution channels: direct sales: sales to advertisers, carriers, OEMs and app publishers; partners / resellers: embedded through carrier and device maker partnerships and agencies
+- Regulatory exposure: medium: data privacy and advertising rules such as GDPR, CCPA and platform policies
+- Sub-sector: mobile advertising and app distribution platform; mobile app monetization
+
+C2: DoubleVerify Holdings, Inc. (www.doubleverify.com)
+- Core offering: Provides a software platform that verifies and measures digital advertising quality for advertisers, agencies and publishers. It checks brand safety, fraud, viewability, suitability and attention, and offers performance optimization tools. Delivered as cloud-based analytics across web, mobile, connected TV and social.
+- Primary products: ad verification software; brand safety and suitability tools; ad fraud detection; viewability and attention measurement; campaign performance optimization software
+- Primary services: none
+- Customer segment: B2B: advertisers, advertising agencies, publishers, and ad platforms such as social and streaming media companies
+- End markets: digital advertising; media and publishing; social media; connected TV and streaming; marketing agencies
+- Revenue model: transaction or usage fees: fees based on volume of ad impressions measured, verified or activated; subscription: platform access and contracted measurement services
+- Value chain position: software / platform: operates cloud measurement and analytics platform integrated into ad campaigns, sold to advertisers, agencies and publishers
+- Geography served: global: North America, Europe, Asia-Pacific and Latin America
+- Product specialization: related lines: verification, measurement and optimization tools for digital advertising
+- Distribution channels: direct sales: sales teams selling to advertisers, agencies and publishers; partners / resellers: integrations with ad platforms and programmatic buying platforms
+- Regulatory exposure: medium: data privacy rules such as GDPR and CCPA, advertising measurement accreditation by industry bodies such as MRC
+- Sub-sector: digital ad verification and media effectiveness measurement; AI ad optimization; marketing attribution
+
+C3: National CineMedia, Inc. (www.ncm.com)
+- Core offering: Operates the largest cinema advertising network in the US, selling on-screen pre-show ads and lobby and digital placements to national, regional and local advertisers. Delivers ads through theater partners' screens and lobby displays.
+- Primary products: cinema pre-show advertising inventory; lobby digital network advertising placements; digital advertising inventory
+- Primary services: cinema advertising sales; campaign management; audience measurement and targeting
+- Customer segment: B2B: national, regional and local advertisers and ad agencies
+- End markets: advertising; movie theaters; consumer goods; automotive; entertainment
+- Revenue model: advertising: advertisers pay for on-screen and lobby ad placements in theaters
+- Value chain position: service provider: buys access to theater screens from exhibitors and sells ad inventory to advertisers and agencies
+- Geography served: US national: Theaters and advertisers across the United States
+- Product specialization: niche specialist: cinema and theater-based advertising
+- Distribution channels: direct sales: in-house sales force selling to advertisers and agencies; partners / resellers: theater circuit partners hosting network screens and displays
+- Regulatory exposure: low: advertising content rules such as FTC standards, normal business rules
+- Sub-sector: cinema advertising network; digital out-of-home advertising
+
+C4: Omnicom Group Inc. (www.omc.com)
+- Core offering: Provides advertising, media planning and buying, public relations, customer engagement, data and commerce marketing services to corporations and brands. Delivers through a network of agency brands staffed by creative, media and analytics teams, and with proprietary data and technology platforms.
+- Primary products: none
+- Primary services: advertising and creative services; media planning and buying; public relations; customer relationship and commerce marketing; marketing data analytics and technology
+- Customer segment: B2B: large multinational corporations and brands across consumer and business sectors
+- End markets: consumer goods; technology; healthcare and pharmaceuticals; financial services; automotive; retail
+- Revenue model: service fees: fees and retainers for advertising, creative, PR and marketing services; commissions or management fees: media buying commissions and fees based on client media spend; project or contract: campaign and project-based marketing engagements
+- Value chain position: service provider: buys media space and creative production inputs, sells integrated marketing services to advertisers
+- Geography served: global: North America, Europe, Asia-Pacific, Latin America, Middle East and Africa
+- Product specialization: related lines: advertising, media, public relations, precision marketing and commerce, and healthcare marketing
+- Distribution channels: direct sales: agency networks sell directly to corporate clients through relationships and pitches
+- Regulatory exposure: medium: advertising standards, data privacy rules such as GDPR and FTC rules on advertising claims
+- Sub-sector: global advertising and marketing holding company; media agencies; precision marketing data
+
+C5: OUTFRONT Media Inc. (www.outfrontmedia.com)
+- Core offering: Owns and operates out-of-home advertising displays, including billboards, transit displays and digital screens. Sells advertising space to brands and agencies in the US and Canada. Displays sit on leased or franchised sites such as roadsides, subways, buses and rail stations.
+- Primary products: none
+- Primary services: billboard advertising; transit advertising; digital display advertising; sponsorship and experiential advertising
+- Customer segment: B2B: advertisers, brands and advertising agencies
+- End markets: advertising; media; retail; entertainment; consumer brands
+- Revenue model: advertising: fees from advertisers for display space on billboards, transit and digital displays
+- Value chain position: asset operator: owns and operates billboards and transit displays on leased land and transit franchises, selling space to advertisers
+- Geography served: North America: United States, including major markets like New York, and Canada
+- Product specialization: related lines: billboards, transit advertising and digital displays
+- Distribution channels: direct sales: in-house sales teams selling to advertisers and agencies; agents / brokers: advertising agencies and media buyers; online: programmatic platforms for digital displays
+- Regulatory exposure: medium: billboard zoning and permitting by local and state governments, federal highway advertising rules
+- Sub-sector: out-of-home advertising; billboards, transit and digital media
+
+C6: Taboola.com Ltd. (www.taboola.com)
+- Core offering: Operates an AI-driven advertising and content recommendation platform that places sponsored content and ads on publishers' websites and apps. Sells to advertisers and serves publishers, sharing revenue with them. Delivers via proprietary technology, data and direct publisher integrations.
+- Primary products: content recommendation platform; advertising platform for advertisers; onsite personalization software for publishers; news and homepage feed for devices
+- Primary services: digital ad placement and campaign management; ad monetization for publishers
+- Customer segment: B2B: advertisers, agencies and brands buying ad placements, publishers, media owners and device makers monetizing content
+- End markets: digital advertising; online media and publishing; e-commerce; mobile devices
+- Revenue model: transaction or usage fees: advertisers pay per click, action or impression for ads on publisher properties; commissions or management fees: retained share of ad revenue after paying publisher partners
+- Value chain position: software / platform: ad tech platform connecting advertisers with publisher inventory, sold to advertisers and publishers
+- Geography served: global: North America, Europe, Israel, Asia-Pacific and other regions with publishers worldwide
+- Product specialization: related lines: recommendation ads, publisher monetization and onsite personalization tools
+- Distribution channels: direct sales: sales teams selling to advertisers, agencies and publishers; online: self-serve advertiser platform
+- Regulatory exposure: medium: data privacy and advertising rules such as GDPR, CCPA and FTC advertising disclosure rules
+- Sub-sector: performance advertising and content discovery platform; publisher monetization

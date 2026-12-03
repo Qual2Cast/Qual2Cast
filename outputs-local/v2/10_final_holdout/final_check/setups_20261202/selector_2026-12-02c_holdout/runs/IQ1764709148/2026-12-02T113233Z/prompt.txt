@@ -1,0 +1,177 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Bridger Aerospace Group Holdings, Inc. (www.bridgeraerospace.com)
+- Core offering: Operates a fleet of specialized fixed-wing aircraft, including water-scooping Super Scoopers and air attack planes, providing aerial wildfire suppression and surveillance. Customers are mainly federal and state government agencies, served under exclusive-use and call-when-needed contracts. Also provides aircraft maintenance.
+- Primary products: none
+- Primary services: aerial firefighting; air attack and fire surveillance; aircraft maintenance and modification; wildfire management support
+- Customer segment: B2G: US Forest Service, Department of the Interior, state agencies, and Canadian and European governments
+- End markets: wildfire management; public safety; emergency response; forestry and land management
+- Revenue model: project or contract: exclusive-use contracts with fixed availability fees from government agencies; service fees: flight-hour and call-when-needed fees for aircraft deployment
+- Value chain position: asset operator: owns and flies firefighting and surveillance aircraft, selling services to government fire agencies; service provider: aircraft maintenance, repair and modification through in-house maintenance unit
+- Geography served: global: United States western states, Montana, Minnesota, plus Canada and southern Europe
+- Product specialization: related lines: aerial firefighting, air surveillance and aircraft maintenance
+- Distribution channels: direct sales: government contract bids and agreements with federal, state and foreign agencies
+- Regulatory exposure: high: aviation operations under FAA certification and government contracting rules, foreign aviation authority rules
+- Sub-sector: aerial firefighting; special-mission aviation; wildfire intelligence software
+
+Candidates:
+
+C1: Amentum Holdings, Inc. (www.amentum.com)
+- Core offering: Provides engineering, technical, program management and operations and maintenance services to government agencies and some commercial clients. Work spans defense, space, nuclear cleanup, intelligence, energy and critical infrastructure. Delivered through long-term contracts staffed by its own engineers and technicians.
+- Primary products: none
+- Primary services: engineering and technical services; operations and maintenance; program management; environmental and nuclear remediation; systems integration and mission support
+- Customer segment: B2G: US Department of Defense, DOE, NASA, intelligence agencies, and allied governments; B2B: commercial energy, infrastructure and industrial clients, and prime contractors
+- End markets: defense; space; nuclear and environmental cleanup; intelligence; energy and infrastructure
+- Revenue model: project or contract: long-term government contracts, cost-plus, fixed-price and time-and-materials; service fees: operations, maintenance and technical support services
+- Value chain position: service provider: supplies engineering and technical labor and expertise to government agencies and commercial clients
+- Geography served: global: United States, United Kingdom, Europe, Middle East, Asia-Pacific and other allied nations
+- Product specialization: related lines: engineering, technical services and operations support across defense, space, nuclear, intelligence and infrastructure
+- Distribution channels: direct sales: competitive bids and contracts with government agencies and corporate clients
+- Regulatory exposure: high: government contracting rules (FAR), security clearances, export controls, and nuclear safety rules (DOE, NRC)
+- Sub-sector: government engineering and technical services; nuclear and aerospace mission support
+
+C2: Parsons Corporation (www.parsons.com)
+- Core offering: Provides engineering, technology, design, program and construction management services for U.S. government defense, intelligence and cyber customers and for critical infrastructure such as transportation, water and urban development. Delivers through professional staff under contracts, mostly with government agencies.
+- Primary products: none
+- Primary services: engineering and design; program and construction management; cybersecurity and intelligence support; systems integration; space and missile defense technical support
+- Customer segment: B2G: U.S. Department of Defense, intelligence agencies, Homeland Security, federal civil agencies, state and local transportation authorities, foreign governments; B2B: private infrastructure developers, utilities and commercial clients
+- End markets: defense; intelligence and cybersecurity; transportation infrastructure; water and environmental; urban development
+- Revenue model: project or contract: government contracts: cost-plus, fixed-price and time-and-materials engineering and program management; service fees: technical and professional services billed to agencies and infrastructure owners
+- Value chain position: service provider: engineering, technology and management services delivered by professional staff to government and infrastructure owners
+- Geography served: global: United States primarily, plus Middle East, Europe, Asia-Pacific and Canada
+- Product specialization: related lines: federal solutions (defense, intelligence, cyber) and critical infrastructure engineering and management
+- Distribution channels: direct sales: competitive bids and proposals to government agencies and infrastructure owners
+- Regulatory exposure: medium: government contracting rules (FAR, security clearances, export controls) and engineering licensing standards
+- Sub-sector: government defense and intelligence services; infrastructure engineering and program management
+
+C3: The GEO Group, Inc. (www.geogroup.com)
+- Core offering: Owns, leases and operates secure detention, correctional and processing facilities, and residential reentry centers, for government agencies. Also provides electronic monitoring, supervision and case management services for people in community programs. Revenue comes mainly from per-diem payments under government contracts.
+- Primary products: none
+- Primary services: secure detention facility management; correctional facility operation; residential reentry center programs; electronic monitoring and supervision; community-based case management
+- Customer segment: B2G: U.S. Immigration and Customs Enforcement, U.S. Marshals Service, Federal Bureau of Prisons, state corrections departments, foreign governments
+- End markets: immigration detention; criminal justice and corrections; offender reentry and community supervision
+- Revenue model: service fees: per-diem payments for detainees and inmates housed in managed facilities; project or contract: government contracts for electronic monitoring, supervision and reentry programs; rental or leasing: some facilities leased to government agencies
+- Value chain position: asset operator: owns, leases and runs detention and reentry facilities, serving government agencies; service provider: provides monitoring, supervision and rehabilitation programs to government agencies
+- Geography served: global: Primarily United States, plus Australia, South Africa and the United Kingdom
+- Product specialization: related lines: secure detention facilities, reentry centers, and electronic monitoring and community supervision services
+- Distribution channels: direct sales: competitive bids and contracts directly with federal, state and foreign government agencies
+- Regulatory exposure: high: operates detention facilities under government contracts, subject to ICE and Bureau of Prisons standards, PREA, state licensing and audits
+- Sub-sector: private corrections and detention facilities; community reentry; electronic monitoring

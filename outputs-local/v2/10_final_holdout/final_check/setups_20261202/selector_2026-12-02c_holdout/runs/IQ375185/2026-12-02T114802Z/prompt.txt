@@ -1,0 +1,219 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: The Monarch Cement Company (monarchcement.com)
+- Core offering: Manufactures portland cement at its Humboldt, Kansas plant and produces ready-mixed concrete, concrete products and aggregates. Sells to contractors, ready-mix producers, building material dealers and government road and construction projects, mainly in the central US.
+- Primary products: portland cement; ready-mixed concrete; concrete block and pavers; aggregates; fly ash and other cementitious materials
+- Primary services: none
+- Customer segment: B2B: construction contractors, ready-mix producers, precast makers, building material dealers; B2G: state and local highway and public works projects
+- End markets: construction; highway and infrastructure; residential building; commercial building; oil and gas well cementing
+- Revenue model: product sales: cement, ready-mixed concrete, concrete products and aggregates sold by volume
+- Value chain position: OEM / manufacturer: quarries limestone and makes cement and concrete products, sold to contractors and ready-mix customers; distributor: resells building materials and aggregates through its own distribution operations
+- Geography served: US regional: Kansas, Missouri, Nebraska, Iowa, Oklahoma, Colorado and surrounding central states
+- Product specialization: related lines: cement, ready-mixed concrete, concrete products, aggregates and building materials
+- Distribution channels: direct sales: cement and concrete sold directly to contractors and ready-mix customers; own locations: ready-mix plants and building material yards
+- Regulatory exposure: medium: environmental and air emissions rules from EPA and state agencies, MSHA quarry safety, OSHA
+- Sub-sector: regional Portland and masonry cement; ready-mixed concrete
+
+Candidates:
+
+C1: Concrete Pumping Holdings, Inc. (www.concretepumpingholdings.com)
+- Core offering: Provides concrete pumping services with a fleet of boom, line and placing-boom pumps to commercial, infrastructure and residential contractors in the US, UK and other markets. Also provides containerized waste removal and disposal services to industrial and construction customers. Delivers services with its own branch network, equipment and operators.
+- Primary products: none
+- Primary services: concrete pumping; containerized waste removal and disposal; pump rental with operators
+- Customer segment: B2B: general and concrete contractors in commercial, infrastructure and residential construction, industrial facilities for waste services
+- End markets: commercial construction; infrastructure; residential construction; industrial maintenance
+- Revenue model: service fees: hourly and per-job charges for concrete pumping and waste container service; rental or leasing: pump equipment rental, sometimes with operators
+- Value chain position: service provider: uses owned pump trucks and operators to place concrete for contractors; asset operator: owns and runs fleet of concrete pumps and waste containers across branches
+- Geography served: global: United States, United Kingdom, plus Canada and Australia
+- Product specialization: related lines: concrete pumping plus containerized waste services for construction and industrial customers
+- Distribution channels: own locations: network of branch locations dispatching pumps and operators; direct sales: direct relationships with contractors and national accounts
+- Regulatory exposure: medium: road transport and vehicle rules (DOT), OSHA workplace safety, and environmental waste handling regulations
+- Sub-sector: concrete pumping services; concrete waste management (washout)
+
+C2: Construction Partners, Inc. (www.constructionpartners.net)
+- Core offering: Builds and maintains roads, highways, bridges, airport runways, parking lots and other infrastructure, mainly for state and local transportation agencies and private developers. Produces hot-mix asphalt at its own plants and owns aggregate quarries and supply yards. Work is done by its own crews and equipment.
+- Primary products: hot-mix asphalt; aggregates; liquid asphalt
+- Primary services: road and highway paving; infrastructure construction; asphalt maintenance and resurfacing; site preparation and grading; bridge and drainage work
+- Customer segment: B2G: state departments of transportation, counties, municipalities, airports; B2B: private developers, commercial and residential site owners, contractors
+- End markets: public roads and highways; airports; commercial real estate; residential development; infrastructure
+- Revenue model: project or contract: paving and construction contracts won through public bidding and private work; product sales: hot-mix asphalt and aggregates sold to third parties
+- Value chain position: service provider: construction contractor using asphalt, aggregates and equipment, serving public agencies and private owners; OEM / manufacturer: produces hot-mix asphalt at own plants from purchased liquid asphalt and quarried aggregates
+- Geography served: US regional: Southeastern and Southwestern states including Alabama, Florida, Georgia, North Carolina, South Carolina, Tennessee, Texas, Oklahoma
+- Product specialization: related lines: paving and civil construction, asphalt production, aggregates and materials
+- Distribution channels: direct sales: competitive bidding and negotiated contracts with agencies and private customers; own locations: company-owned asphalt plants and aggregate facilities
+- Regulatory exposure: medium: environmental, air quality and workplace safety rules (EPA, OSHA, MSHA), plus state DOT contractor prequalification requirements
+- Sub-sector: asphalt paving and road construction; hot-mix asphalt and aggregates production
+
+C3: Granite Construction Incorporated (www.graniteconstruction.com)
+- Core offering: Builds and rehabilitates roads, highways, bridges, dams, water and utility infrastructure, and mass transit for public and private owners. Also mines aggregates and produces asphalt and ready-mix concrete through its own materials plants, used in its projects and sold to others.
+- Primary products: aggregates; hot-mix asphalt; ready-mix concrete
+- Primary services: heavy civil construction; highway and bridge construction; site development; construction management; design-build contracting
+- Customer segment: B2G: state departments of transportation, municipalities, transit agencies, water authorities, federal agencies; B2B: private developers, utilities, industrial and commercial owners, contractors buying materials
+- End markets: transportation infrastructure; water and wastewater; public works; commercial and industrial development; energy and utilities
+- Revenue model: project or contract: fixed-price, unit-price and cost-plus construction contracts; product sales: aggregates, asphalt and concrete sold to third parties
+- Value chain position: service provider: construction contractor buying labor, equipment and materials, serving public agencies and private owners; raw materials: mines aggregates and produces asphalt and concrete from owned quarries and plants
+- Geography served: US national: Concentrated in California, plus Western states, Florida, Texas and other US regions
+- Product specialization: related lines: infrastructure construction and construction materials production
+- Distribution channels: direct sales: competitive public bidding and negotiated contracts with agencies and owners; own locations: company quarries and asphalt and concrete plants selling materials directly
+- Regulatory exposure: medium: Public procurement rules, contractor licensing, environmental, mining and workplace safety rules (OSHA, MSHA, EPA)
+- Sub-sector: heavy civil infrastructure construction; construction aggregates and asphalt materials; water infrastructure
+
+C4: L.B. Foster Company (www.lbfoster.com)
+- Core offering: Manufactures and supplies engineered products for rail and transit infrastructure, including track components, friction management, protective coatings and precast concrete. Sells mainly to railroads, transit authorities, contractors and industrial customers.
+- Primary products: rail track components and fasteners; friction management systems; precast concrete products; protective coatings; rail monitoring technology
+- Primary services: rail monitoring and inspection services; equipment installation and maintenance support
+- Customer segment: B2B: Class I and short-line railroads, industrial and mining firms, contractors, pipeline operators; B2G: transit authorities and state or municipal transportation agencies
+- End markets: freight rail; passenger transit; infrastructure construction; energy and pipelines; industrial
+- Revenue model: product sales: rail components, coatings, precast concrete and friction management products; project or contract: infrastructure projects and engineered systems; service fees: monitoring, inspection and maintenance services
+- Value chain position: OEM / manufacturer: makes rail, concrete and coating products from steel and materials, sold to railroads, transit agencies and contractors; distributor: supplies purchased rail and track products to customers
+- Geography served: global: Primarily United States, plus Canada, Europe and other international markets
+- Product specialization: related lines: rail products, precast concrete, coatings and monitoring technology serving rail and infrastructure customers
+- Distribution channels: direct sales: sales teams selling to railroads, transit agencies and contractors; distributors / dealers: distributors and agents for some products and international markets
+- Regulatory exposure: medium: Rail safety standards (FRA, AREMA), Buy America requirements, and environmental rules for coatings and concrete manufacturing
+- Sub-sector: rail products and technology; precast concrete and infrastructure steel products
+
+C5: Owens Corning (www.owenscorning.com)
+- Core offering: Manufactures residential and commercial roofing shingles and underlayment, insulation products, and glass fiber reinforcements and composites. Sells to contractors, builders, distributors, home centers and industrial manufacturers, producing in its own plants worldwide.
+- Primary products: asphalt roofing shingles; building insulation (fiberglass, foam, mineral wool); glass fiber reinforcements; composite materials; manufactured stone veneer
+- Primary services: none
+- Customer segment: B2B: roofing contractors, homebuilders, building product distributors, home centers, industrial composite manufacturers; B2C: homeowners buying roofing and insulation via contractors and retailers
+- End markets: residential construction; roofing replacement; commercial construction; wind energy; transportation and industrial composites
+- Revenue model: product sales: roofing, insulation and composite products sold to distributors, retailers, contractors and manufacturers
+- Value chain position: OEM / manufacturer: converts asphalt, glass, minerals and chemicals into building and composite products sold to distributors, retailers and industrial customers
+- Geography served: global: North America primarily, plus Europe, Asia-Pacific and Latin America
+- Product specialization: related lines: roofing, insulation and composites segments sharing building-materials manufacturing and channels
+- Distribution channels: distributors / dealers: building product and roofing distributors; third-party retail: home improvement centers; direct sales: industrial composite customers and contractor programs
+- Regulatory exposure: medium: environmental, emissions, workplace safety and building code/product standards rules (EPA, OSHA)
+- Sub-sector: residential roofing shingles; building insulation; glass fiber composites
+
+C6: Simpson Manufacturing Co., Inc. (www.simpsonmfg.com)
+- Core offering: Designs and manufactures wood-to-wood, wood-to-concrete and masonry connectors, fasteners, anchors, and lateral systems for residential and commercial construction. Sells mainly through building materials distributors and home centers to builders, contractors and engineers.
+- Primary products: structural connectors; anchors and adhesives; fasteners; fastening tools; lateral force-resisting systems
+- Primary services: engineering support and design software; training; testing
+- Customer segment: B2B: homebuilders, contractors, engineers, architects, building material dealers and distributors
+- End markets: residential construction; commercial construction; infrastructure; repair and remodeling
+- Revenue model: product sales: connectors, anchors, fasteners and related building products
+- Value chain position: OEM / manufacturer: makes connectors and anchors from steel and other purchased materials, sold to dealers, distributors and builders
+- Geography served: global: United States, Canada, Europe, Asia-Pacific and other regions
+- Product specialization: related lines: connectors, anchors, fasteners, tools and lateral systems for construction
+- Distribution channels: distributors / dealers: building material dealers and wholesale distributors; third-party retail: home centers; direct sales: large builders and contractors
+- Regulatory exposure: medium: products must meet building codes and code evaluation approvals such as ICC-ES, environmental and safety rules
+- Sub-sector: structural wood construction connectors; anchors and fasteners; concrete repair products

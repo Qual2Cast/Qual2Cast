@@ -1,0 +1,177 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: Daily Journal Corporation (www.dailyjournal.com)
+- Core offering: Publishes daily legal newspapers and websites covering courts and the legal profession, and runs public notice advertising. Through its Journal Technologies unit, it licenses and implements case management software to courts, prosecutors and justice agencies.
+- Primary products: case management software for courts; legal newspapers; subscription legal news and information
+- Primary services: software implementation and consulting; software maintenance and support; public notice advertising; hosting
+- Customer segment: B2G: courts, prosecutors, public defenders, and justice agencies using case management software; B2B: law firms, attorneys and businesses subscribing to or advertising in legal publications
+- End markets: government courts and justice; legal services; legal publishing
+- Revenue model: licensing or royalties: software licenses for case management systems; service fees: software maintenance, support, hosting and implementation; subscription: newspaper and online legal news subscriptions; advertising: public notice and legal advertising in newspapers
+- Value chain position: software / platform: develops case management software sold to courts and government agencies; service provider: publishes legal newspapers and sells public notice advertising to attorneys and businesses
+- Geography served: global: Newspapers in California, Arizona and other US states, software used by courts in the US, Canada, Australia and other countries
+- Product specialization: related lines: court case management software and legal newspaper publishing serving the legal and justice sector
+- Distribution channels: direct sales: software sold to courts and agencies through contracts and bids; online: digital subscriptions and websites for legal news; other: print newspaper subscriptions and delivery
+- Regulatory exposure: low: Normal business rules, public notice advertising laws and government procurement and data security requirements apply
+- Sub-sector: court case management software; legal newspaper publishing
+
+Candidates:
+
+C1: Donnelley Financial Solutions, Inc. (www.dfinsolutions.com)
+- Core offering: Provides software and tech-enabled services for regulatory filings, compliance and financial reporting, mainly to public companies, asset managers and other financial institutions. Delivers via cloud software platforms for SEC filings, deal workflows and fund compliance, plus print and filing services.
+- Primary products: regulatory filing and reporting software; virtual data room software; investment company compliance software; deal and transaction software; printed regulatory documents
+- Primary services: EDGAR filing and XBRL tagging; regulatory document composition and typesetting; translation services; document printing and distribution; compliance reporting support
+- Customer segment: B2B: public companies, asset managers, mutual funds, investment banks, law firms, private equity firms
+- End markets: financial services; asset management; capital markets; corporate legal and compliance; investment banking
+- Revenue model: subscription: recurring software platform subscriptions for compliance and data rooms; transaction or usage fees: event-driven fees for filings, deals and transactions; service fees: filing, typesetting and translation services; product sales: printed compliance and regulatory documents
+- Value chain position: software / platform: cloud software for regulatory compliance and deal workflows, sold to corporations and financial firms; service provider: takes in client content and delivers filings, typesetting, translation and print to issuers and funds
+- Geography served: global: United States primarily, plus Canada, Europe and Asia
+- Product specialization: related lines: software solutions for capital markets, investment companies and compliance, plus tech-enabled filing and print services
+- Distribution channels: direct sales: sales teams selling to corporations, asset managers, banks and law firms; online: cloud platforms accessed by clients online
+- Regulatory exposure: medium: products support SEC and other securities regulatory filings, company faces data privacy and security rules
+- Sub-sector: regulatory filing and compliance software; virtual data rooms; investment company compliance
+
+C2: News Corporation (newscorp.com)
+- Core offering: Publishes newspapers, digital news sites, and subscription news and professional information services, plus books and online real estate listing portals. Sells subscriptions, advertising, books and data services to consumers, businesses and professionals. Content is produced by in-house journalists, authors and data teams.
+- Primary products: newspapers and digital news subscriptions; books; professional information and data products
+- Primary services: digital and print advertising; online real estate listings and lead services; news and information services
+- Customer segment: B2C: newspaper and digital subscribers, book buyers, home buyers and renters; B2B: advertisers, real estate agents and developers, financial and professional firms, book retailers
+- End markets: news media; book publishing; real estate; financial and professional information; advertising
+- Revenue model: subscription: digital and print news subscriptions, professional information and data services; advertising: print and digital advertising across news and property portals; product sales: books and single-copy newspapers; service fees: real estate agent listing fees and lead generation
+- Value chain position: brand owner: owns news, book and information brands, content sold to readers, advertisers and professionals; software / platform: operates online real estate listing marketplaces serving agents and home seekers
+- Geography served: global: United States, United Kingdom, Australia and other international markets
+- Product specialization: related lines: news and information media, book publishing, digital real estate services
+- Distribution channels: online: websites, apps and property portals; direct sales: subscriptions and advertising sales teams; third-party retail: newsstands, bookstores and retailers; distributors / dealers: wholesale book and newspaper distributors
+- Regulatory exposure: medium: media ownership, advertising, data privacy and competition rules
+- Sub-sector: news publishing; book publishing; digital real estate listings
+
+C3: Progress Software Corporation (www.progress.com)
+- Core offering: Develops and sells software for building, deploying and managing business applications and data infrastructure. Customers are mainly enterprises, software vendors and IT organizations. Delivered as licenses and cloud subscriptions, with support and maintenance.
+- Primary products: application development software; digital experience and content management software; data connectivity and integration software; file transfer software; network monitoring software
+- Primary services: technical support and maintenance; consulting and training; managed cloud hosting
+- Customer segment: B2B: enterprises, independent software vendors, IT and DevOps teams, managed service providers; B2G: government agencies using its software
+- End markets: enterprise software; financial services; healthcare; public sector; retail
+- Revenue model: subscription: cloud and term subscriptions to software products; licensing or royalties: perpetual and term software licenses, including OEM licenses; service fees: maintenance, support, consulting and training
+- Value chain position: software / platform: develops and owns software platforms sold to enterprises, software vendors and IT teams
+- Geography served: global: North America, Europe, Asia-Pacific and other regions
+- Product specialization: related lines: application development, content management, data connectivity, file transfer, and observability and security software
+- Distribution channels: direct sales: enterprise sales teams; partners / resellers: resellers, OEM partners and system integrators; online: web-based purchase and cloud marketplaces
+- Regulatory exposure: low: normal business rules plus data privacy and security rules such as GDPR
+- Sub-sector: developer tools and infrastructure management software; data and AI platforms; secure file transfer

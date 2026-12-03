@@ -68,6 +68,32 @@ _2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch
   (0.776); shown next to `02b` (0.758) and Fiona's agent (0.886). The cascade (B) gets no checking look.
   **Result:** direct F1 0.808 / 0.817 / 0.821, mean 0.815 against 0.776: **passes** (a second look; all three runs above the unchanged mean, the mean at the top of the unchanged range 0.745-0.821). Precision 77-79% (unchanged 79-85%, agent 92%), recall 85-86% (unchanged 70-80%, agent 85%), peer recall 56-57%, coverage 91-94% (unchanged 82-88%, agent 76%), unlabelled keeps 4-5%. All 67 targets: F1 0.858 (0.853-0.863) against 0.834 for `04a` and `02b`. `02c` carries the agent's recall at one call per target, not its precision. Pinning it in `current.toml` is a team call; `04a` is still pinned.
 - **Coverage, read against what can be covered** (`selector_overlap.py coverage`; counts only): 8 of 33 checking targets (9 of 34 tuning) have no direct peer among their labelled list pairs, so a direct-only selector can honestly cover at most 76% (74%). Checking half: Fiona's agent covers 76%, its 8 empty targets are 7 with nothing direct to find and 1 miss, and it keeps 1 adjacent on the no-direct targets. The selector `04a` covers 84% by keeping 6.2 pairs per run on no-direct targets (4.2 not a peer); `02b` 85% (6.0 not a peer); `02c` 92% (3.3 not a peer, no target with a direct peer left empty). The agent's lower coverage is mostly correct emptiness; the gap is upstream: about a quarter of targets (17 of 67) have no direct peer on their B3 list.
+- **Final check, declared before any holdout run (2026-12-02, Michael: "run all 3"):** `v2/10_final_holdout/scripts/
+  final_setups.py` (locked, `--final-check`), setups: selector `2026-11-04a` (pinned), prompt `2026-12-02c`, Fiona's
+  agent (rubric v3, `2026-11-29b`, overall call). Part 1: Barbara's 24 named direct-peer pairs (19 Yes, 5 No; No is not
+  a 0), each named peer added to its target's B3 list as one more candidate (holdout companies are never in the comp
+  pool); reported: Yes kept of 19, No kept of 5; selectors 3 runs, agent once. Part 2: the 160 holdout targets' B3
+  lists (pool: training firms), one run per selector setup, the agent on every list pair; valuation against "no
+  matching" (median absolute % error with bootstrap, % within 25%, % closer than no matching) for B3 median, B3
+  similarity-weighted and each setup's kept comps (median), kept-only and with the B3 median where nothing is kept;
+  coverage. No prompt or setting changes after this line. Also the existing `final_check.py` parts as they are.
+- **Final check, part 1 result** (`setups_20261202/`, 2026-12-02): Barbara's Yes pairs kept of 19 / No kept of 5.
+  Selector `04a`: 19/19/19 and 4/3/2 (runs 1-3); `02c`: 19/19/19 and 4/4/4; Fiona's agent: 17 and 0. The agent's two
+  missing Yes pairs (ED-BKH, IMKT.A-WMK) and one No pair (FOR-JOE) stopped at the CLI turn limit in all 6 attempts
+  and count as not kept; on the 21 it graded it is 17 of 17 Yes and 0 of 4 No. The selectors keep about 3 of 9
+  candidates per list (64-72 of 162 pairs). Supplementary (after the declaration): with `agent_loop.py
+  --first-answer-at-turn-cap` the 3 failed pairs finish (ED-BKH yes, IMKT.A-WMK yes, FOR-JOE no): 19 of 19 Yes, 0 of 5
+  No.
+- **Final check, part 2 result** (`setups_20261202/results_20261203T051054Z/`, finished 2026-12-03 05:11Z): the 160
+  holdout targets' B3 lists (1,092 pairs). Agent: 1,042 ok, 21 invalid, 29 stopped at the CLI turn cap (not kept);
+  the 29 re-run with the turn-cap fix (supplementary): 19 ok, 10 invalid. Coverage (targets with a kept comp, of 160):
+  `04a` 113 (214 pairs kept, median 1 per target), `02c` 127 (287, 2), the agent 96 (200, 2), with the fix 97 (205).
+  Valuation, median absolute % error (gain on "no matching" 39.9, 95% interval): B3 median 33.1 (+6.9, -2.1 to 12.6);
+  `04a` kept comps 37.4 on 113 targets (+2.7, -10.8 to 11.9), else B3 median 36.6 (+3.4); `02c` kept 33.9 on 127
+  (+1.5, -8.3 to 13.1), else B3 34.1 (+5.8, -4.8 to 14.2); the agent kept 33.5 on 96 (+0.5, -9.2 to 12.4), else B3
+  34.5 (+5.4, -5.2 to 13.8); with the fix kept 32.2 on 97, else B3 33.5 (+6.4, -5.3 to 14.3). No setup's interval
+  clears 0, and no setup is shown to beat the B3 median. Notebook `v2/09_analysis/selector_overlap.ipynb` section 9.
+  Run outside Claude Code by `v2/10_final_holdout/scripts/final_overnight.sh` (plan usage limit, waits resumed).
 - **Slip:** an early `selector_overlap.py agent` run printed checking-half numbers for the agent combinations before
   a variant was chosen. The table is now tuning-only (regenerated), the both-halves `agent.csv` was deleted, and the
   pick rested on tuning numbers only. The checking half has now been used once (the `02b` record plus the agent

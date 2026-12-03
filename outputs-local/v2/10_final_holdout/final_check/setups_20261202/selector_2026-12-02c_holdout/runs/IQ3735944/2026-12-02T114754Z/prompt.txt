@@ -1,0 +1,205 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: WillScot Holdings Corporation (www.willscot.com)
+- Core offering: Leases portable offices, storage containers and modular buildings to businesses, contractors and government bodies. It also delivers, sets up and services the units and sells related add-on products such as furniture, steps and security. Units come from its own fleet, built or sourced and maintained at branches.
+- Primary products: modular office units; portable storage containers; modular buildings; furniture and accessories; used unit sales
+- Primary services: equipment leasing; delivery and installation; unit maintenance and servicing; damage waiver and insurance; pickup and removal
+- Customer segment: B2B: construction firms, retailers, industrial companies, healthcare and education institutions, commercial users; B2G: government agencies and public school districts
+- End markets: commercial construction; education; retail; healthcare; government; energy and natural resources; manufacturing
+- Revenue model: rental or leasing: recurring monthly rent on modular space and storage units; service fees: delivery, installation, pickup, maintenance and value-added products and services; product sales: sales of new and used units
+- Value chain position: asset operator: owns and leases fleet of modular units and containers to businesses and government customers; service provider: delivers, installs and services units at customer sites
+- Geography served: North America: United States, Canada and Mexico
+- Product specialization: related lines: modular space and portable storage rental with related delivery and value-added products
+- Distribution channels: direct sales: in-house sales teams and national accounts; own locations: network of branches and storage yards; online: website quoting and ordering
+- Regulatory exposure: medium: building codes, zoning and permitting for modular buildings, transport rules and environmental regulations
+- Sub-sector: modular space and portable storage leasing
+
+Candidates:
+
+C1: J.B. Hunt Transport Services, Inc. (www.jbhunt.com)
+- Core offering: Provides surface freight transportation and logistics for shippers across North America. It moves containers by rail with its own container fleet and drayage, runs dedicated contract and for-hire trucks, arranges brokered loads, and delivers heavy bulky goods to homes.
+- Primary products: none
+- Primary services: intermodal container transport; dedicated contract trucking; truckload and freight brokerage; final-mile delivery of large goods; flatbed and expedited freight
+- Customer segment: B2B: retailers, manufacturers, consumer goods and e-commerce shippers
+- End markets: retail; consumer goods; manufacturing; e-commerce; food and beverage
+- Revenue model: service fees: freight transportation, brokerage and delivery charges per load or shipment; project or contract: multi-year dedicated contract trucking agreements
+- Value chain position: asset operator: owns containers, tractors, trailers and chassis, hauls freight for shippers; service provider: brokerage and final-mile services using third-party carriers and railroads
+- Geography served: North America: United States, with cross-border service in Canada and Mexico
+- Product specialization: related lines: intermodal, dedicated contract, truckload, final-mile delivery and brokerage freight services
+- Distribution channels: direct sales: sales teams serving shippers and national accounts; online: digital freight marketplace for carriers and shippers
+- Regulatory exposure: medium: trucking safety, hours-of-service and emissions rules from DOT, FMCSA and EPA
+- Sub-sector: intermodal; dedicated contract trucking; truckload freight brokerage
+
+C2: NPK International Inc. (www.npki.com)
+- Core offering: Manufactures composite and wood access mats and sells or rents them, and provides installation and related services, to utilities, pipeline and energy companies, and construction customers. Mats create stable temporary roads and work platforms on soft or sensitive ground. Also sells composite utility structures.
+- Primary products: composite access mats; hardwood access mats; composite utility structures; environmental site protection mats
+- Primary services: mat installation and removal; site access planning; mat rental
+- Customer segment: B2B: electric utilities, pipeline and energy companies, telecom, and construction contractors
+- End markets: electric utilities; oil and gas pipelines; renewable energy; telecommunications; construction
+- Revenue model: rental or leasing: mats rented for temporary project sites; product sales: composite mats and utility structures sold outright; service fees: mat installation and removal on project sites
+- Value chain position: OEM / manufacturer: produces composite mats from recycled resins, sold to utilities and contractors; asset operator: owns rental mat fleet leased to energy and construction customers; service provider: installs and removes mats at project sites
+- Geography served: global: United States and Canada primarily, plus Europe, especially the United Kingdom
+- Product specialization: related lines: composite access mat rentals and sales, installation services, and composite utility structures
+- Distribution channels: direct sales: own sales team selling and renting to utilities, pipeline operators and contractors; partners / resellers: mat dealers and rental partners serving regional markets
+- Regulatory exposure: medium: environmental and worksite safety rules, such as wetland permitting and OSHA, affect customers' use of mats
+- Sub-sector: composite matting rental and site access solutions
+
+C3: SmartStop Self Storage REIT, Inc. (www.smartstopselfstorage.com)
+- Core offering: Owns and operates self storage facilities that rent storage units to individuals and businesses. Properties are in the US and Canada. Also manages facilities for third parties and sponsors investment programs.
+- Primary products: none
+- Primary services: self storage unit rental; third-party property management; tenant insurance and protection plans; investment program sponsorship
+- Customer segment: B2C: individuals and households renting storage units; B2B: small businesses renting storage space, third-party facility owners using management services
+- End markets: self storage; residential moving and downsizing; small business storage; real estate
+- Revenue model: rental or leasing: monthly rents for storage units; commissions or management fees: fees for managing third-party and sponsored facilities; service fees: tenant insurance, protection plan and ancillary fees
+- Value chain position: asset operator: owns and runs self storage facilities rented to individuals and businesses; service provider: manages third-party and sponsored storage properties for owners and investors
+- Geography served: North America: US states such as Florida, Texas, California, Georgia, plus Toronto, Canada
+- Product specialization: niche specialist: self storage ownership and operation, with related management and sponsorship activities
+- Distribution channels: own locations: on-site rental offices at storage facilities; online: website reservations and online rentals; direct sales: call center and in-person leasing
+- Regulatory exposure: medium: REIT tax rules, SEC securities regulation, zoning, lien-sale and consumer rules, insurance rules for tenant protection
+- Sub-sector: self-storage real estate investment trust
+
+C4: Trinity Industries, Inc. (www.trin.net)
+- Core offering: Owns and leases a fleet of railcars to shippers and railroads, and manufactures new railcars and components for lease fleet and third-party customers. Also provides railcar maintenance and management services to railcar owners.
+- Primary products: tank railcars; freight railcars (hopper, boxcars, gondolas); railcar components; specialty railcars
+- Primary services: railcar leasing; railcar fleet management; railcar maintenance and repair
+- Customer segment: B2B: railroads, shippers, chemical, energy and agricultural companies, leasing and financial investors
+- End markets: railroads; chemicals; energy and petroleum; agriculture; industrial and construction materials
+- Revenue model: rental or leasing: lease fees on railcars owned in the lease fleet; product sales: new railcars and components sold to customers and investors; service fees: fleet management and maintenance fees
+- Value chain position: asset operator: owns and leases railcar fleet to shippers and railroads; OEM / manufacturer: builds railcars from purchased steel and components, sold to lessors, railroads and shippers; service provider: manages and maintains railcars for owners
+- Geography served: North America: United States, Mexico and Canada, with manufacturing in the US and Mexico
+- Product specialization: related lines: railcar leasing, fleet management and railcar manufacturing
+- Distribution channels: direct sales: sales and lease teams selling to railroads, shippers and lessors
+- Regulatory exposure: medium: railcar safety and tank car standards from FRA, DOT/PHMSA and Association of American Railroads, environmental rules
+- Sub-sector: railcar leasing; railcar manufacturing; railcar maintenance and repair
+
+C5: UniFirst Corporation (www.unifirst.com)
+- Core offering: Designs, manufactures, rents and sells work uniforms, protective clothing, floor mats, towels and restroom supplies to businesses. Garments are laundered, repaired and delivered to customers on a weekly route-based service from its own plants and branches.
+- Primary products: work uniforms; protective and flame-resistant clothing; floor mats; towels and linens; restroom supplies
+- Primary services: uniform rental and laundering; floor mat and linen service; restroom and facility supplies service; first aid and safety supplies; cleanroom garment services
+- Customer segment: B2B: manufacturers, auto services, food processors, healthcare, hospitality, retailers, and cleanroom customers
+- End markets: manufacturing; automotive services; food processing; healthcare; hospitality and retail
+- Revenue model: rental or leasing: recurring weekly rental of uniforms, mats and linens under multi-year contracts; product sales: direct sale of garments and cleanroom products; service fees: laundering, repair, and replacement of rental items
+- Value chain position: service provider: launders, delivers and services rented garments and mats for business customers; OEM / manufacturer: makes garments in own and contracted plants for rental programs and sale; asset operator: owns rental garment inventory, laundry plants and delivery fleets serving businesses
+- Geography served: North America: United States and Canada, plus Europe, manufacturing in Mexico and Central America
+- Product specialization: related lines: uniform rental, mats and linens, restroom supplies, first aid, and cleanroom garments
+- Distribution channels: direct sales: employed route sales and service representatives selling to business customers; own locations: company-operated laundry plants and customer service centers
+- Regulatory exposure: medium: environmental wastewater rules, OSHA workplace safety standards, and garment flame-resistance standards
+- Sub-sector: uniform rental; facility services supplies; workwear and safety products

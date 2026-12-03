@@ -1,0 +1,191 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: N-able, Inc. (www.n-able.com)
+- Core offering: Develops and sells cloud-based software platforms for remote monitoring and management, security, data protection, and service automation. Customers are mainly managed service providers (MSPs) and IT departments of small and mid-sized businesses. Delivered as software-as-a-service.
+- Primary products: remote monitoring and management software; endpoint detection and response security software; backup and data protection software; email security; documentation and PSA tools
+- Primary services: none
+- Customer segment: B2B: managed service providers, IT service firms and internal IT teams of small and mid-sized enterprises
+- End markets: managed IT services; cybersecurity; small and mid-sized business IT
+- Revenue model: subscription: recurring SaaS subscriptions priced per device, user or endpoint managed
+- Value chain position: software / platform: develops cloud software platforms sold to MSPs who resell to end customers
+- Geography served: global: North America, Europe, Asia-Pacific and other regions through MSP customers in about 100 countries
+- Product specialization: related lines: remote management, security, data protection and ticketing tools for MSPs
+- Distribution channels: direct sales: sales team selling to MSPs and enterprises; online: web-based trials and purchases; partners / resellers: channel partners and distributors
+- Regulatory exposure: low: data privacy and security rules such as GDPR, no licensing needed to sell software
+- Sub-sector: MSP cybersecurity and remote monitoring and management software; data protection
+
+Candidates:
+
+C1: Climb Global Solutions, Inc. (www.climbglobalsolutions.com)
+- Core offering: Climb Global Solutions is a value-added IT distributor and solutions provider. It distributes specialty software, security, data management and infrastructure products from vendors to resellers, MSPs and system integrators, and offers related channel services.
+- Primary products: specialty software licenses; cybersecurity software; data management and storage software; infrastructure software; IT hardware
+- Primary services: value-added distribution services; software license management; vendor-managed channel programs; technical support and enablement; marketing and lead-generation services
+- Customer segment: B2B: value-added resellers, MSPs, system integrators, consultants and corporate resellers
+- End markets: information technology; cybersecurity; enterprise software; data management; managed services
+- Revenue model: product sales: resale of software and hardware licenses purchased from vendors; service fees: channel services, renewals, support and enablement; subscription: resale of subscription software and renewals
+- Value chain position: distributor: buys software and hardware from technology vendors and sells to resellers and MSPs; service provider: provides channel, marketing and technical services to vendors and partners
+- Geography served: global: United States, Canada, Europe (UK, Germany and others) and other international markets
+- Product specialization: related lines: software distribution, hardware distribution and channel services for IT vendors
+- Distribution channels: direct sales: sales teams selling to resellers, MSPs and integrators; online: partner portals and e-commerce ordering platforms
+- Regulatory exposure: low: general business, trade, export and data privacy rules
+- Sub-sector: specialty IT software distribution; cloud and security VAR channel
+
+C2: Fortinet, Inc. (www.fortinet.com)
+- Core offering: Develops and sells network security hardware and software, including firewalls, secure networking (SD-WAN), cloud and endpoint security, and security operations tools, to enterprises, service providers and governments. Delivered as appliances, virtual software and cloud subscriptions, built on in-house security chips and a unified operating system.
+- Primary products: firewall appliances; secure SD-WAN and networking equipment; endpoint and cloud security software; security operations software; email and web security
+- Primary services: security subscriptions and threat intelligence; technical support; professional services and training; cloud-delivered security
+- Customer segment: B2B: enterprises, small businesses, managed security service providers, telecom carriers; B2G: government agencies and public sector organizations
+- End markets: enterprise IT; telecommunications; government; financial services; healthcare; education; retail
+- Revenue model: product sales: firewall and networking appliances and perpetual software; subscription: security subscriptions, cloud and SaaS services; service fees: technical support, professional services and training
+- Value chain position: OEM / manufacturer: designs security appliances with in-house chips, built by contract manufacturers, sold via channel partners; software / platform: security software and cloud platform sold to enterprises and service providers; service provider: support and threat intelligence services for customers
+- Geography served: global: Americas, Europe, Middle East, Africa and Asia-Pacific
+- Product specialization: related lines: network security, secure networking, cloud security and security operations on one platform
+- Distribution channels: distributors / dealers: value-added distributors selling to resellers; partners / resellers: resellers, system integrators and managed security service providers; direct sales: large enterprise and carrier accounts
+- Regulatory exposure: medium: data privacy, export controls and government security certifications such as FedRAMP and Common Criteria
+- Sub-sector: network security firewalls; SD-WAN and secure networking; security operations
+
+C3: Gen Digital Inc. (www.gendigital.com)
+- Core offering: Sells consumer cyber safety software and services covering antivirus, online privacy, identity protection and financial wellness. Customers are mainly individual consumers, who subscribe through direct online channels and partners. The company develops the software and runs the subscription services itself.
+- Primary products: antivirus and security software; VPN software; identity theft protection; password manager; PC performance optimization software
+- Primary services: identity restoration and monitoring; credit monitoring; online privacy services
+- Customer segment: B2C: individual consumers and families subscribing to security, privacy and identity protection; B2B: partners such as telecom carriers, banks and employers that bundle or resell offerings
+- End markets: consumer cybersecurity; online privacy; identity protection; consumer financial wellness
+- Revenue model: subscription: recurring subscriptions to security, privacy and identity protection plans; licensing or royalties: partner and OEM licensing of security technology
+- Value chain position: software / platform: develops and operates security software and identity protection platforms sold to consumers; brand owner: owns consumer security brands marketed directly to individuals
+- Geography served: global: United States, Europe, Asia-Pacific and other regions, large US customer base
+- Product specialization: related lines: antivirus, VPN, identity protection, privacy tools and financial wellness for consumers
+- Distribution channels: online: direct websites and app stores with subscription sales; partners / resellers: telecom carriers, device makers, retailers and financial institutions bundling offerings; third-party retail: boxed and card licenses at consumer electronics retailers
+- Regulatory exposure: medium: data privacy and consumer protection rules such as GDPR, CCPA and FTC, credit monitoring under FCRA
+- Sub-sector: consumer cybersecurity and identity protection; consumer financial wellness
+
+C4: Progress Software Corporation (www.progress.com)
+- Core offering: Develops and sells software for building, deploying and managing business applications and data infrastructure. Customers are mainly enterprises, software vendors and IT organizations. Delivered as licenses and cloud subscriptions, with support and maintenance.
+- Primary products: application development software; digital experience and content management software; data connectivity and integration software; file transfer software; network monitoring software
+- Primary services: technical support and maintenance; consulting and training; managed cloud hosting
+- Customer segment: B2B: enterprises, independent software vendors, IT and DevOps teams, managed service providers; B2G: government agencies using its software
+- End markets: enterprise software; financial services; healthcare; public sector; retail
+- Revenue model: subscription: cloud and term subscriptions to software products; licensing or royalties: perpetual and term software licenses, including OEM licenses; service fees: maintenance, support, consulting and training
+- Value chain position: software / platform: develops and owns software platforms sold to enterprises, software vendors and IT teams
+- Geography served: global: North America, Europe, Asia-Pacific and other regions
+- Product specialization: related lines: application development, content management, data connectivity, file transfer, and observability and security software
+- Distribution channels: direct sales: enterprise sales teams; partners / resellers: resellers, OEM partners and system integrators; online: web-based purchase and cloud marketplaces
+- Regulatory exposure: low: normal business rules plus data privacy and security rules such as GDPR
+- Sub-sector: developer tools and infrastructure management software; data and AI platforms; secure file transfer

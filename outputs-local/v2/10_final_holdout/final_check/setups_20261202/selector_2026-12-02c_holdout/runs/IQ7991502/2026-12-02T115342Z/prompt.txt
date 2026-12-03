@@ -1,0 +1,177 @@
+You help a private-equity analyst choose comparable public companies (comps) for valuing a target company. A buyout investor values a target from the EV/EBITDA multiples of companies in the same business: the same main products or services, sold to the same kind of customers, earning money the same way. Scale matters less than being in the same business.
+
+Below are the target and a list of candidate comps, each with its name, website and a description of its business model. Use the descriptions and what you know about the companies.
+
+Reviewers check every pair with the guide below. Apply it to each candidate.
+
+# Rubric v3 guide (quoted)
+
+## The questions, in order
+
+Answer **yes** or **no**. Nobody types a score.
+
+**First, before reading the four questions:**
+
+| column | question |
+|---|---|
+| `overall_call` | Would you put this company in the target's comp set? |
+
+This is your own call. It is never part of the score; it is used to check whether the score's formula
+agrees with reviewers' judgment. Do not change it after answering the four questions.
+
+The overall call is your first impression of the whole pair. It is not based on the facets or on
+any one column. Use the same evidence as for the four questions: the sheet's descriptions, the
+companies' websites and what you know. It is answered *before* you break the pair into product,
+customers, revenue model and chain step.
+
+**Then the four:**
+
+| # | column | question | how to decide |
+|---|---|---|---|
+| 1 | `same_product` | Can a customer of the target buy the same kind of product or service from the comp instead? | Think of one actual buyer of the target. If that buyer can place the same order with the comp's **main business**, yes. The main business is the one the comp's description leads with. A smaller line of the comp is no, and so is the same broad category. |
+| 2 | `same_customers` | Do the same buyers, in the same role, also buy from the comp, even if they buy something different from it? | Yes when the same buyers, in the same buying role, buy from both (the plant engineers who buy the target's heaters also buy the comp's pumps). **The same industry or the same payer alone is not yes** (Medicare paying both a NICU physician group and a hospice). For consumer businesses, "both sell to households" is not enough: the same customer segment must buy for the same kind of need. |
+| 3 | `same_revenue_model` | Does the comp earn money the same way? | The ways: sells goods, sells a service, subscription, commission or fees, insurance premiums, interest. Judge the comp by how most of its revenue is earned. |
+| 4 | `same_chain_step` | Does the comp sit at the same step of the chain? | The steps: makes it, distributes it, sells it to the end user, services it. A brand owner that outsources production still "makes it". A marketplace that arranges the sale is not at the same step as the owner that sells it. |
+
+Question 1 is judged against the comp's main business: the business its description leads with
+(team ruling 2026-11-27; the descriptions give no revenue split, so "largest segment" cannot be checked).
+A narrow line of the comp (Stride's adult-learning line for APEI, Ingles's fuel stations for Par Pacific) or
+the same broad category (new vs thrift clothing, different kidney-disease drugs) is no. Questions 3 and 4
+also describe the comp by its larger part; see the Boston Omaha anchor. Question 2 can be met by any
+business of the comp (team ruling 2026-11-27): a comp whose only overlap is a smaller line gets product no
+and customers yes, so it is adjacent at most.
+
+## The score comes from the answers (context: you do not give a score)
+
+| score | meaning | rule |
+|---|---|---|
+| **2** | direct peer | yes to all four |
+| **1** | adjacent | yes to question 1 or question 2, but not all four |
+| **0** | not a peer | no to both question 1 and question 2 |
+
+Product or customers is a must-pass: whatever the other answers, a pair with no to both is 0. A direct
+peer needs product **and** customers. Revenue model and chain step can only demote a direct peer to
+adjacent; they never lift a pair.
+
+## Unsure
+
+List the questions you were unsure about: `product`, `customers`, `revenue_model`, `chain_step`,
+`overall`. It never changes an answer. It is reported next to each question's kappa, so the team can see
+where the wording still needs work.
+
+## Targets with several businesses
+
+Answer the four questions against the **one** target business the comp matches, and name that business
+in `business_graded` (for example "concrete pumping" for BBCP, or "whole company"). The sheet's
+`target_business_scope` column lists the businesses. Whether a comp matching only a minor business is
+capped at 1 is a rule in the code, not a judgment in the sheet.
+
+## Anchor pairs (worked examples)
+
+Twelve pairs, three per question: a clear yes, a clear no and a borderline case, with the guide's ruling.
+
+### Question 1: same product
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | NVR (NVR, Inc.) | DHI (D.R. Horton) | Both build and sell single-family homes to individual buyers; a homebuyer can buy the same kind of home from either. | yes |
+| clear no | PANL (Pangaea Logistics Solutions) | HTLD (Heartland Express) | Ocean dry-bulk shipping vs North American dry-van truckload; a miner cannot ship bulk ore by sea with Heartland. | no |
+| borderline | DGII (Digi International) | ZBRA (Zebra Technologies) | Both design rugged connected hardware for enterprises, but cellular routers and embedded modules are not mobile computers, scanners or printers. The same category is not the same order. | no (customers still yes, so 1) |
+
+### Question 2: same customers
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | THR (Thermon Group) | FLS (Flowserve) | Different products (heat tracing vs pumps and valves), but the same plant engineering and maintenance buyers at oil and gas, chemical and power operators, and the same EPC contractors, buy both. Customers can be yes when product is no. | yes (score 1) |
+| clear no | JBHT (J.B. Hunt Transport) | TRN (Trinity Industries) | J.B. Hunt's buyers are retailers and consumer-goods shippers; Trinity sells and leases railcars to railroads, lessors and chemical and energy shippers. | no |
+| borderline | MD (Pediatrix Medical Group) | CHE (Chemed: VITAS hospice and Roto-Rooter) | Under v2, "both paid by patients and Medicare" made this yes. NICU and maternal-fetal patients, and the hospitals that contract Pediatrix, do not buy hospice care or plumbing. A shared payer is not a shared buyer. | **no** (score goes 1 → 0) |
+
+The borderline is the pattern behind the 120 "product no, customers yes" pairs. Other cases it settles
+as no: Savers (thrift stores) vs Ingles (groceries), "both sell to households"; Akebia vs other
+branded-drug companies with different patients, "both sell drugs to the same distributors".
+
+### Question 3: same revenue model
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | ED (Consolidated Edison) | AVA (Avista) | Both are regulated utilities billing customers at regulator-set tariffs. | yes |
+| clear no | IMKT.A (Ingles Markets) | BROS (Dutch Bros) | A grocer sells goods; a drive-thru coffee chain sells made-to-order drinks, a food service (as in v2's food-maker vs restaurant example). | no |
+| borderline | SHEN (Shenandoah Telecommunications) | BOC (Boston Omaha) | Boston Omaha's broadband unit sells the same subscriptions as Shentel, but most of the company's revenue is billboard advertising and insurance premiums. | no: judge the comp by its larger part. Product is no too (broadband is a smaller line, not the main business); customers yes (the same households buy broadband from it); score 1 |
+
+### Question 4: same chain step
+
+| kind | target | comp | why | ruling |
+|---|---|---|---|---|
+| clear yes | OC (Owens Corning) | CSL (Carlisle) | Both manufacture roofing, insulation and waterproofing products sold through contractors and distributors. | yes |
+| clear no | ACH (Accendra Health) | RMD (ResMed) | ResMed makes the CPAP devices and masks that Accendra supplies to patients at home; ResMed's main buyers are home medical equipment providers like Accendra. One step up the chain. | no |
+| borderline | ABNB (Airbnb) | INN (Summit Hotel Properties) | A traveller can book either, but Airbnb arranges the stay for a fee while Summit owns and runs the hotels. | no: a marketplace is not at the owner-operator's step; product and customers yes (score 1, not 2) |
+
+# How to answer
+
+For every candidate, in this order:
+1. overall_call: would you put this candidate in the target's comp set? Your first impression of the whole pair, answered before the four questions and not changed after them. true = yes.
+2. same_product, same_customers, same_revenue_model, same_chain_step: the four questions of the guide, true = yes.
+3. reason: one short sentence, at most twenty words, naming what matches or differs.
+The overall call decides whether the candidate is kept as a comp.
+
+Rules:
+- Answer for every candidate, once, by its label (C1, C2, ...).
+- Judge the business only. Do not use or mention valuations, multiples, share prices or financial figures.
+
+Target: OTC Markets Group Inc. (www.otcmarkets.com)
+- Core offering: Operates electronic over-the-counter marketplaces (OTCQX, OTCQB, Pink) for trading U.S. and international securities not listed on exchanges. Sells data licensing and market data to financial institutions, and corporate services to issuers. Delivers through its own trading platforms (OTC Link ATS) and data feeds.
+- Primary products: market data feeds and licenses; compliance and disclosure data products; issuer market tiers
+- Primary services: electronic securities trading platform (ATS); issuer corporate services and disclosure distribution; market data distribution
+- Customer segment: B2B: public companies (issuers), broker-dealers, banks, data vendors, institutional investors
+- End markets: financial services; capital markets; securities trading
+- Revenue model: subscription: annual and recurring fees from issuers on OTCQX and OTCQB; licensing or royalties: market data licensing to vendors and financial institutions; transaction or usage fees: OTC Link ATS and broker-dealer connectivity fees
+- Value chain position: financial intermediary: operates trading venues connecting broker-dealers and issuers with investors; software / platform: runs electronic trading and data platforms sold to financial firms and issuers
+- Geography served: global: U.S.-based, issuers and brokers from many countries trade on its markets
+- Product specialization: related lines: OTC markets, market data licensing and corporate services for issuers
+- Distribution channels: direct sales: sales to issuers, data clients and broker-dealers; online: websites and electronic data feeds
+- Regulatory exposure: high: SEC-registered broker-dealer and alternative trading system, regulated by SEC and FINRA
+- Sub-sector: OTC securities trading marketplaces; market data and corporate services
+
+Candidates:
+
+C1: Donnelley Financial Solutions, Inc. (www.dfinsolutions.com)
+- Core offering: Provides software and tech-enabled services for regulatory filings, compliance and financial reporting, mainly to public companies, asset managers and other financial institutions. Delivers via cloud software platforms for SEC filings, deal workflows and fund compliance, plus print and filing services.
+- Primary products: regulatory filing and reporting software; virtual data room software; investment company compliance software; deal and transaction software; printed regulatory documents
+- Primary services: EDGAR filing and XBRL tagging; regulatory document composition and typesetting; translation services; document printing and distribution; compliance reporting support
+- Customer segment: B2B: public companies, asset managers, mutual funds, investment banks, law firms, private equity firms
+- End markets: financial services; asset management; capital markets; corporate legal and compliance; investment banking
+- Revenue model: subscription: recurring software platform subscriptions for compliance and data rooms; transaction or usage fees: event-driven fees for filings, deals and transactions; service fees: filing, typesetting and translation services; product sales: printed compliance and regulatory documents
+- Value chain position: software / platform: cloud software for regulatory compliance and deal workflows, sold to corporations and financial firms; service provider: takes in client content and delivers filings, typesetting, translation and print to issuers and funds
+- Geography served: global: United States primarily, plus Canada, Europe and Asia
+- Product specialization: related lines: software solutions for capital markets, investment companies and compliance, plus tech-enabled filing and print services
+- Distribution channels: direct sales: sales teams selling to corporations, asset managers, banks and law firms; online: cloud platforms accessed by clients online
+- Regulatory exposure: medium: products support SEC and other securities regulatory filings, company faces data privacy and security rules
+- Sub-sector: regulatory filing and compliance software; virtual data rooms; investment company compliance
+
+C2: Morningstar, Inc. (www.morningstar.com)
+- Core offering: Provides independent investment research, ratings, data and analytics on funds, stocks and other securities to individual investors, financial advisors, asset managers and institutions. Also manages investment portfolios for advisors and sells credit ratings and indexes. Delivered mainly through subscription software platforms and data feeds.
+- Primary products: investment research and data subscriptions; wealth and portfolio software platforms; market indexes; credit ratings data
+- Primary services: credit ratings; investment management and advisory; research and consulting; retirement plan advisory
+- Customer segment: B2B: asset managers, financial advisors, wealth managers, banks, insurers, issuers and institutional investors; B2C: individual investors subscribing to research and tools
+- End markets: asset management; wealth management; banking and capital markets; retirement plans; individual investing
+- Revenue model: subscription: licenses for research, data and software platforms; commissions or management fees: asset-based fees for managed portfolios and retirement advice; service fees: credit ratings fees paid by issuers; licensing or royalties: index and data licensing
+- Value chain position: software / platform: data and analytics platforms sold to financial firms and investors; service provider: research, credit ratings and investment management for institutions and advisors
+- Geography served: global: North America, Europe, Asia-Pacific and other international markets
+- Product specialization: related lines: research and data, indexes, credit ratings, wealth software and investment management for the financial community
+- Distribution channels: direct sales: sales teams to institutions, advisors and enterprises; online: website subscriptions for individual investors
+- Regulatory exposure: medium: registered investment advisor rules from SEC and credit rating agency oversight, European regulators, data privacy rules
+- Sub-sector: investment research, ratings and data; index and credit ratings; managed investment solutions
+
+C3: WisdomTree, Inc. (www.wisdomtree.com)
+- Core offering: Sponsors and manages exchange-traded products (ETPs) including equity, fixed income, commodity and crypto ETFs and ETNs. Sells to investors through financial advisers, brokers and institutions. Also offers digital asset tokenization and fund services, earning fees on assets under management.
+- Primary products: exchange-traded funds; exchange-traded notes; crypto and gold exchange-traded products; tokenized funds
+- Primary services: asset management; digital wallet and tokenized fund services; model portfolio management
+- Customer segment: B2B: financial advisers, broker-dealers, wealth managers, institutional investors; B2C: retail investors buying ETPs via brokerage accounts and WisdomTree digital app users
+- End markets: asset management; wealth management; financial markets; digital assets
+- Revenue model: commissions or management fees: advisory fees on assets under management in ETPs; service fees: digital wallet and tokenization platform fees
+- Value chain position: financial intermediary: ETP sponsor and asset manager, selling investment products to advisers and investors; software / platform: digital asset and tokenized fund platform
+- Geography served: global: United States, Europe, Canada, Japan and other markets
+- Product specialization: related lines: ETPs across equities, fixed income, commodities, crypto plus tokenization and model portfolios
+- Distribution channels: agents / brokers: brokerage platforms and exchanges listing the ETPs; direct sales: sales teams to financial advisers and institutions; online: digital app for tokenized funds and wallet
+- Regulatory exposure: high: registered investment adviser and fund sponsor under SEC, Investment Company Act, FCA and European rules
+- Sub-sector: exchange-traded product asset management; farmland investment management; tokenized assets and stablecoin infrastructure
