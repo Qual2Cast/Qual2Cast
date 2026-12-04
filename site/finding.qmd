@@ -236,25 +236,34 @@ We experimented with different combinations of the above flow to form the final 
 
 At the end, we performed the SIC2-holdout evaluation for all 160 companies and compared the four existing comp-selection routes on the 107 targets they all covered. We also evaluated the peer ratings ([#6. Human: Comp Golden Set](judging.qmd#v0-6)), tested removing the primary-services facet (F3), and checked 40 companies for multiple businesses under one company ID. The facet change improved peer ranking but had no robust holdout gain (cosine error: 37.32% → 33.29%, paired-change interval: −2.04 to +0.08 points). Using the business groupings described in [#5. Facet Golden Set](describing.qmd#v0-5) did not improve matching: median error went from 19.26% to 39.41% on ten development targets, and 31.02% to 40.21% on six holdout targets.
 
-## 9. Separate Branch - Barbara {#v0-9 .unnumbered .unlisted}
+## 9. Separate Branch — Barbara {#v0-9 .unnumbered .unlisted}
 
-Developed a parallel research pipeline to explore alternative approaches to comparable-company selection, data coverage, and methods.
+Barbara developed a parallel research pipeline to explore alternative comparable-company selection, broader data coverage, and revenue-growth forecasting independently of the team’s main pipeline.
 
-**Interactive Website:** [https://barbara069.github.io/private-company-comparables-research](https://barbara069.github.io/private-company-comparables-research/?company=IQ23557&view=comps)
+**Interactive website:** [Private Company Comparables Research](https://barbara069.github.io/Private-Company-Public-Comparables-Search/website/index.html)  
+**Code and methodology:** [GitHub repository](https://github.com/Barbara069/Private-Company-Public-Comparables-Search)
 
-(1) Expanded the universe beyond the original 560 firms to \~30,000 global public companies candidates
-(2) Used Codex to retrieve and compile a company database (a large CSV file) using Capital IQ, WRDS API, LSEG API, SEC API, company websites, google search. Try to fill out for all company universe:
-    - \(1) General Facets
-    - \(2) Industry-specific facets
-    - \(3) Business Segment of each Company
-(3) With every text data filled, the agent must provide sources and link, cross-validation across different sources, and flagged discrepancies.
-(4) Treat each 560 target as pseudo private (only source allowed is website, revenue, EBITDA, and debt) to implement preliminary facet-based similarity scoring. Find its top 10 public comps from the 30,000 universe.
+**Current strategy and progress**
 
-The goal is to evaluate this method independently and see if the results could be improved compared to the group’s pipeline.
+- **Broader candidate universe:** The private-company pilot searches a retained snapshot of 37,205 public-company description profiles, beyond the original 560 firms. This is a research snapshot, not a verified current census of all listed companies. Sources include supplied Capital IQ files, LSEG, SEC filings, company websites, and search-discovered original documents.
+- **Evidence-backed company profiles:** General facets, industry-specific facets, and business activities retain source wording, links, dates, and scope. Sources are compared for meaning, reporting period, and entity; unsupported fields and unresolved discrepancies remain explicitly identified.
+- **Restricted target information:** For the original 560 pseudo-private targets, matching and forecasting use only the operating website and instructor-file revenue, EBITDA, and debt. Hidden public financial history, market capitalization, and actual valuation multiples are excluded.
+- **Comparable selection:** General facets carry 60% and applicable industry facets 40%. Scoring combines facet-level semantic cosine similarity/category overlap, evidence-coverage adjustment, and economic-role review. Missing evidence is not treated as a zero match. Different SIC codes are permitted when business economics align. Each candidate displays its description, score, weighting basis, strongest match, and main difference.
+- **Revenue-growth scenarios:** Financially usable selected peers are weighted by squared ranking score and a growth-quality adjustment. Dated peer guidance is used where available; otherwise historical growth is explicitly extrapolated. Target website growth signals support separately labeled sensitivities rather than automatic base-growth increases. Five-year revenue indices and conditional EBITDA/valuation sensitivities remain illustrative and uncalibrated.
 
-**Next Step:** Cross-source validation, continue to fill out industry & segment-specific facets, try out different similarity scoring methods, then fetch financial data to do revenue & growth prediction. Split 75% Training + 25% Unseen Testing data for better scoring.
+**Real private-company pilot**
 
-**Challenge:** The data fetching process could be a lot easier if we have access to Bloomberg API or Capital IQ API. Now it heavily relies on the current database providers listed above. But the SEC source is deemed more reliable when a discrepancy is identified.
+The pipeline was run on eight GrowthCurve portfolio companies: **TailorMed, PlanHub, PureFacts, Duetto, Netchex, Revecore, Brightway Insurance, and Mistplay**, using only their own operating websites as target inputs.
+
+After economic-role review, the run produced **58 ranked candidate pairs, with 5–10 candidates per company**, and company-specific five-year indexed revenue scenarios. General-facet evidence supports **80 of 256 fields**; remaining fields stay unknown. Review corrected customer/partner attribution errors and cases where software vendors were assigned their customers’ industries.
+
+A bounded review of **16 official pages** found no dated annual company revenue amount; this does not establish that revenue has never been disclosed. Premium, client collections, and customers’ revenue are not substituted for the target company’s revenue.
+
+[Private-company pilot results and downloads](https://barbara069.github.io/Private-Company-Public-Comparables-Search/website/growthcurve-pilot.html)
+
+**Next steps**
+
+Complete and verify missing general, industry, and segment evidence; review candidate quality and listing status; and improve dated peer guidance and organic-growth reconciliation. Compare industry-median, equal-weighted-peer, similarity-weighted-peer, and pooled-regression forecasts, then calibrate similarity weights and website-signal effects on development data.
 
 ![](excerpts/2026-10-28-note/barbara-site-1.png){fig-alt="ALT TODO"}
 
