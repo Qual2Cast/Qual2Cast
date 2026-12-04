@@ -1,12 +1,12 @@
 # Glossary {#sec-glossary}
 
-The words this book uses, in the sense it uses them. Where a chapter defines a term more fully, the entry links to it.
+Here are the terms we use throughout the site and what we mean by them. Where a chapter goes into a term in more detail, the entry links to it.
 
 Adjacent peer
 : A pair with score one under rubric v3. The comp shares the product or the customers of the target, but not all four answers are yes.
 
 Agent
-: A language model that grades one target-comp pair at a time. Before it answers, it can read the saved website of either company or search the web, and it cites what it read. In v2 it answers the rubric v3 questions, and its keep decision is the overall call (@sec-finding).
+: A language model that grades one target-comp pair at a time. Before it answers, it can read the saved website of either company or search the web, and it cites what it read. In v2 it answers the rubric v3 questions, and its keep decision is the overall call.
 
 Any peer
 : A pair with score one or two: adjacent and direct peers together.
@@ -24,22 +24,22 @@ Comp
 : A comparable company. A public company whose business is close enough to the target's that its valuation multiple says something about the target's.
 
 Comp profile
-: The short list of comps that the pipeline keeps for one target. This list is the product that this book evaluates.
+: The short list of comps that the pipeline keeps for one target. This list is basically what the whole site is evaluating.
 
 Coverage
-: The share of targets for which a setup keeps at least one comp. Read it against the share of targets that have a direct peer to find (@sec-limits).
+: The share of targets for which a setup keeps at least one comp. Read it against the share of targets that have a direct peer to find (@sec-coverage).
 
 Direct peer
 : A pair with score two under rubric v3. All four answers are yes. The two companies sell the same product to the same buyers, earn money the same way, and sit at the same step of the chain. The headline numbers in this book count direct peers.
 
 EV/EBITDA
-: Enterprise value divided by earnings before interest, taxes, depreciation and amortization. It is the valuation multiple that a comp set estimates. We read it only after the comps are fixed. It is never an input to comp finding (@sec-data).
+: Enterprise value divided by earnings before interest, taxes, depreciation and amortization. It is the valuation multiple that a comp set estimates. We read it only after the comps are fixed. It is never an input to comp finding.
 
 Facet
 : One business-model property of a company. A language model fills it from the company's name and website. Examples are what the company sells, to whom, how it earns money, and where (@sec-describing).
 
 Holdout
-: The companies that we set aside at the start. They never enter the comp pool, and we score them once, at the end, in the final check (@sec-data, @sec-limits).
+: The companies that we set aside at the start. They never enter the comp pool, and we score them once, at the end, in the final check (@sec-data).
 
 Kappa
 : An agreement score between two reviewers. It discounts the agreement that chance alone produces: chance scores zero and perfect agreement scores one. We report it per rubric question, before any tie-break (@sec-judging).
@@ -48,7 +48,7 @@ Label
 : The answer of a reviewer on one pair. The agreed labels, with ties broken, are the truth that the pipeline is scored against.
 
 Ledger
-: The improvement ledger. It has one row per pipeline change, with the label set, the targets, the precision and the recall. Rows are added and never changed (@sec-results).
+: The improvement ledger. It has one row per pipeline change, with the label set, the targets, the precision and the recall. Rows are added and never changed.
 
 Lift
 : The estimate from the X-learner of how much more often pairs that match on a trait are judged peers. It adjusts for what B3's similarities already say. Lift is an association, not a cause.
@@ -90,7 +90,7 @@ Training set
 : The companies the method was built on. They are the comp pool for every target, and the targets we develop on.
 
 Universe
-: The public companies that take part, as targets or as comps, after the filters of the recipe (@sec-data).
+: The public companies that take part, as targets or as comps, after the filters of the recipe.
 
 X-learner
-: A method that estimates the effect of a treatment on an outcome within subgroups, while adjusting for other covariates. Here the treatment is a trait match, and the outcome is the peer judgment of a reviewer. We use it as a diagnostic, never as the headline (@sec-results).
+: A method that estimates the effect of a treatment on an outcome within subgroups, while adjusting for other covariates. Here the treatment is a trait match, and the outcome is the peer judgment of a reviewer. We use it as a diagnostic, never as the headline (@sec-exp-traits).

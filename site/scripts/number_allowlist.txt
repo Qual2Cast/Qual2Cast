@@ -17,3 +17,26 @@ E[0-9]*
 # The project's name and its repository, as written in the appendix.
 Qual2Cast
 *github.com/Qual2Cast/Qual2Cast*
+
+# Facets: F1 to F12, and the B0-B3 steps of the similarity (B0 is v0's equal-weight cosine).
+F[0-9]*
+B[0-2]
+
+# Names of methods and terms: B2B (a customer-segment label), BM25 (a word-weighting curve), top-10 (the list rule's
+# name), method 1 / method 2 of the v1 similarity notebook.
+B2B
+BM25*
+top-10
+
+# Industry codes by name: SIC2 (two-digit SIC), SIC4.
+SIC[0-9]
+
+# The grade scale by name: 0/1/2 (not a peer, adjacent, direct).
+0/1/2
+
+# Prompt versions by short name: 04a (the pinned selector), 02a, 02b, 02c.
+0[0-9][a-z]
+0[0-9][a-z]'s
+
+# Model names: GPT-5.6 Terra (the LLM judge), GPT-6.1 Sol.
+GPT-[0-9]*

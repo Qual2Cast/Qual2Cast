@@ -334,8 +334,9 @@ write" box, search field). Line weights: 1px hairline, 1.5px for emphasis (table
 
 ### Plates (figure and table captions)
 - Left-aligned caption in Caption type, Slate Grey, with a 1px ink rule above it and a 3rem × 3px accent stub over
-  the rule's left end. `_plates.html` wraps the "Figure 6.1:" / "Table 6.1:" label so it sets in 600 Ink. Table
-  captions sit on top; figure captions sit below.
+  the rule's left end. `_plates.html` wraps the "Figure 6.1:" / "Table 6.1:" label so it sets in 600 Ink. Every
+  caption sits below its figure or table (`fig-cap-location` and `tbl-cap-location: bottom` in `_quarto.yml`, set
+  2026-12-04), and no table has a bold title line above it instead of a caption.
 - Dark mode: figure images sit on white plates (0.6rem padding, 2px radius).
 
 ### Tables
@@ -352,6 +353,12 @@ write" box, search field). Line weights: 1px hairline, 1.5px for emphasis (table
   padding 1rem 1.4rem 0.9rem. The author's bold lead stays plain bold. Fact lists use Plex Sans at 92% width,
   0.875rem, tabular figures.
 - **CAPTION TODO / ALT TODO:** no styling.
+
+### Version divider (where v2 ends and the quoted v0 note begins)
+- `::: {.era-divider}` right before a chapter's `.excerpt` (Michael, 2026-12-04): two `.era-label` lines written in
+  the page ("↑ v2: our current method", "↓ v0: our 10/28 note to Aziz, quoted as written"; arrows hidden from screen
+  readers), 0.9375rem, 600, Ink, on either side of a 3px double Ink rule. 5rem above it; the excerpt follows
+  1.75rem below. It sits outside the excerpt, so the quoted note stays unlabelled.
 
 ### Excerpts (a dated team document quoted word for word)
 - `::: {.excerpt}`: the team's 10/28 note to Aziz, quoted in the chapter each section belongs to, after the chapter's

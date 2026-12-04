@@ -122,6 +122,27 @@ _unsup = sorted(_r2.loc[_r2["cell"].eq("all") & _r2["status"].ne("supported"), "
 trait_r2_unsupported = fact("trait_r2_unsupported", len(_unsup), str(len(_unsup)), source="trait_r2_summary")
 
 
+# The pre-registered rerun on the rubric v3 labels (v3_final, 2026-11-28; amendment fixed the cohort before the run):
+# same traits, same tests, same BH families.
+_r1v3 = pd.read_csv(pinned("trait_v3_r1_summary"))
+_r2v3 = pd.read_csv(pinned("trait_v3_r2_summary"))
+trait_v3_r1_findings = fact("trait_v3_r1_findings", int(_r1v3["finding"].sum()),
+                            f"{int(_r1v3['finding'].sum())} of {len(_r1v3)}", source="trait_v3_r1_summary")
+trait_v3_r2_findings = fact("trait_v3_r2_findings", int(_r2v3["finding"].sum()),
+                            f"{int(_r2v3['finding'].sum())} of {len(_r2v3)}", source="trait_v3_r2_summary")
+_TRAIT_V3_FACTS = {}
+for _s, _trait, _src in [(_r1v3, "large_customers", "trait_v3_r1_summary"), (_r1v3, "big_ticket", "trait_v3_r1_summary"),
+                         (_r2v3, "mission_critical", "trait_v3_r2_summary")]:
+    for _outcome in ("direct", "peer"):
+        _r = _cell(_s, _trait, _outcome)
+        _base = f"trait_v3_{_trait}_{_outcome}"
+        _TRAIT_V3_FACTS[_base] = fact(_base, float(_r["lift"]), f"{_signed(100 * _r['lift'])} pp", source=_src)
+        _TRAIT_V3_FACTS[_base + "_ci"] = fact(
+            _base + "_ci", (float(_r["ci_low"]), float(_r["ci_high"])),
+            f"{_signed(100 * _r['ci_low'])} to {_signed(100 * _r['ci_high'])} pp", source=_src)
+globals().update(_TRAIT_V3_FACTS)
+
+
 def img_trait_lift_r1() -> Image:
     """Round 1 lift with intervals, as exported by v2/09_analysis/analysis.ipynb section 3.1."""
     return Image(filename=str(pinned("trait_r1_png")))
@@ -428,3 +449,59 @@ def tbl_holdout_valuation() -> pd.DataFrame:
 
 def tbl_holdout_gain() -> pd.DataFrame:
     return _holdout("hold_valuation_bootstrap", index=True)
+
+
+# ---------------------------------------------------------------- 6. what the setups are scored on (counts for the text)
+# The labelled set (v3_r4: rubric v3 labels plus round 4) is the tuning and checking halves together; the final check
+# ran once on every holdout target's B3 list.
+_lab_total = _csv("so_labels_by_round").set_index("labels").loc["total"]
+labels_pairs = fact("labels_pairs", int(_lab_total["pairs"]), _n(_lab_total["pairs"]), source="so_labels_by_round")
+_lab_targets = _COV_FACTS["cov_tun_targets"].value + _COV_FACTS["cov_chk_targets"].value
+labels_targets = fact("labels_targets", int(_lab_targets), _n(_lab_targets), source="coverage_split")
+_hc = _csv("hold_coverage")
+assert _hc["targets_with_list"].nunique() == 1, "every setup ran on the same holdout targets"
+hold_targets = fact("hold_targets", int(_hc["targets_with_list"].iloc[0]), _n(_hc["targets_with_list"].iloc[0]),
+                    source="hold_coverage")
+
+# ---------------------------------------------------------------- 7. how the labels were decided (Judging comps, The labels)
+# From the selector overlap notebook's label tables: outcomes per source (agreed, majority of four, GPT-Terra), round 4
+# reviewer agreement, the re-checks against their earlier label, GPT-Terra against the agreed human labels.
+labels_direct = fact("labels_direct", int(_lab_total["direct"]), _n(_lab_total["direct"]), source="so_labels_by_round")
+_src = _csv("so_labels_sources")
+_LABEL_SRC_FACTS = {}
+for _out in ("direct", "peer"):
+    for _how, _col in (("tiebreak", "tiebreak:terra"), ("majority", "majority")):
+        _x = int(_src[f"{_out}: {_col}"].sum())
+        _LABEL_SRC_FACTS[f"labels_{_how}_{_out}"] = fact(f"labels_{_how}_{_out}", _x, _n(_x), source="so_labels_sources")
+globals().update(_LABEL_SRC_FACTS)
+
+_agr = _csv("so_labels_agreement_r4").set_index("item")
+_jva = _csv("so_judge_vs_agreed").set_index("outcome")
+_AGREE_FACTS = {}
+for _item, _short in (("direct", "direct"), ("peer", "peer"), ("overall_call", "call")):
+    _a, _k_ = float(_agr.loc[_item, "agreement"]), float(_agr.loc[_item, "kappa"])
+    _AGREE_FACTS[f"r4_agree_{_short}"] = fact(f"r4_agree_{_short}", _a, _pct(_a), source="so_labels_agreement_r4")
+    _AGREE_FACTS[f"r4_kappa_{_short}"] = fact(f"r4_kappa_{_short}", _k_, f"{_k_:.2f}", source="so_labels_agreement_r4")
+    _a, _k_ = float(_jva.loc[_item, "agreement"]), float(_jva.loc[_item, "kappa"])
+    _AGREE_FACTS[f"judge_agree_{_short}"] = fact(f"judge_agree_{_short}", _a, _pct(_a), source="so_judge_vs_agreed")
+    _AGREE_FACTS[f"judge_kappa_{_short}"] = fact(f"judge_kappa_{_short}", _k_, f"{_k_:.2f}", source="so_judge_vs_agreed")
+    _x = int(_jva.loc[_item, "agreed_pairs"])
+    _AGREE_FACTS[f"judge_agreed_pairs_{_short}"] = fact(f"judge_agreed_pairs_{_short}", _x, _n(_x),
+                                                         source="so_judge_vs_agreed")
+globals().update(_AGREE_FACTS)
+
+_rc = _csv("so_labels_recheck").set_index("v3_final score")
+recheck_same = fact("recheck_same", int(sum(_rc.loc[c, c] for c in _rc.columns)),
+                    _n(sum(_rc.loc[c, c] for c in _rc.columns)), source="so_labels_recheck")
+recheck_changed = fact("recheck_changed", int(_rc.to_numpy().sum()) - recheck_same.value,
+                       _n(int(_rc.to_numpy().sum()) - recheck_same.value), source="so_labels_recheck")
+recheck_not_to_adjacent = fact("recheck_not_to_adjacent", int(_rc.loc["not a peer", "adjacent"]),
+                               _n(_rc.loc["not a peer", "adjacent"]), source="so_labels_recheck")
+
+_onl = _csv("so_labels_on_list").set_index("round 4 new pairs")
+_off = "B3 ranks 11-15 (off list)"
+r4_on_list = fact("r4_on_list", int(_onl.drop(index=_off).to_numpy().sum()), _n(_onl.drop(index=_off).to_numpy().sum()),
+                  source="so_labels_on_list")
+r4_off_list = fact("r4_off_list", int(_onl.loc[_off].sum()), _n(_onl.loc[_off].sum()), source="so_labels_on_list")
+r4_off_list_direct = fact("r4_off_list_direct", int(_onl.loc[_off, "direct"]), _n(_onl.loc[_off, "direct"]),
+                          source="so_labels_on_list")

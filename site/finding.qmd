@@ -5,109 +5,215 @@
 from facts import common as F
 from facts import ch4_finding as f
 from facts import ch6_results as f6
+from IPython.display import Markdown
 ```
 
 ::: {.as-of}
 Results as of `{python} F.AS_OF`.
 :::
 
-::: {.prose-todo}
-**To write** · draft owner: Kethan (assignments are open, see `site/README.md`)
+Our approach to deciding if company A is or is not a comp of company B:
 
-Scope: the B3 list, the selector and the agent grade, described directly (no single-target walk-through).
+## Filtering: the B3 list {#sec-filter}
 
-Facts available:
+<!-- Fact-check (agent, 2026-12-03): the plain average of per-facet cosines (B0) is v0 only. v1 and v1a already use
+     B3 (information weights and the TF-IDF blend), so "In v0-v1a" may want to be "In v0". The facet count is v0's
+     similarity, company size left out (v0/candidates.py). -->
+In v0-v1a, we took one cosine per facet, then the plain average of those cosines. Mathematically, that equals a single
+cosine over all `{python} f.b0_facets` facet vectors laid end to end. So there are already `{python} f.b0_facets`
+separate scores; what's missing is smart weighting of them.
 
-- `f.b3_targets` = `{python} f.b3_targets`: training targets with a B3 list
-- `f.b3_pairs` = `{python} f.b3_pairs`: B3 pairs (target, comp), all training targets
-- `f.b3_k` = `{python} f.b3_k`: k of the list rule (mutual top k)
-- `f.b3_min_comps` = `{python} f.b3_min_comps`: smallest list (lists topped up to this)
-- `f.b3_median_comps` = `{python} f.b3_median_comps`: median comps per target on the B3 list
-- `f.b3_pairs_topped_up` = `{python} f.b3_pairs_topped_up`: B3 pairs added by the top-up (not mutual)
-- `f.sel_kept_pairs` = `{python} f.sel_kept_pairs`: B3 pairs the selector keeps, all training targets
-- `f.sel_keep_rate` = `{python} f.sel_keep_rate`: share of B3 pairs the selector keeps
-- `f.sel_targets_kept` = `{python} f.sel_targets_kept`: targets with at least one comp kept by the selector
-- `f.sel_targets_no_comp` = `{python} f.sel_targets_no_comp`: targets the selector leaves with no comp
-- `f.agent_targets` = `{python} f.agent_targets`: targets the agent graded (the reviewed targets)
-- `f.agent_pairs` = `{python} f.agent_pairs`: pairs the agent graded (their full B3 lists)
-- `f.agent_grade2` = `{python} f.agent_grade2`: agent grade 2 (direct peer)
-- `f.agent_grade1` = `{python} f.agent_grade1`: agent grade 1 (adjacent)
-- `f.agent_grade0` = `{python} f.agent_grade0`: agent grade 0 (not a peer)
-- `f.agent_insufficient` = `{python} f.agent_insufficient`: agent found too little evidence (no grade)
-- `f.agent_ge1` = `{python} f.agent_ge1`: agent grade 1 or 2
-- `f.agent_max_steps` = `{python} f.agent_max_steps`: most steps the agent may take per pair
-- `f.agent_pairs_lookup` = `{python} f.agent_pairs_lookup`: pairs where the agent looked something up (site or web search)
-- `f.agent_share_lookup` = `{python} f.agent_share_lookup`: share of pairs with a look-up
-- `f.sel_kept_on_agent_pairs` = `{python} f.sel_kept_on_agent_pairs`: selector keeps on the same pairs the agent graded
+<!-- Fact-check (agent, 2026-12-03): the numbers below are v1's diagnostics on the Haiku fills, the fills v0 used
+     (v1 similarity_methods.ipynb, run 20261104T075557Z). "Top-10 pairs" = each training target's one-way top 10
+     under B0. Wendy's 20 are its reviewed comps (golden set round 1), not its candidate list; of the 17 matched this
+     way, f.wen_none_f3_not_peer were judged not a peer. On today's Sonnet fills the shares differ and Wendy's primary
+     services is no longer "none" (v2/03_retrieval/retrieval.ipynb 3.4).
+     "service provider:" is not among the common opening labels in the diagnostics (they are B2B, direct sales,
+     medium, global, related lines, product sales, OEM / manufacturer); "B2B", "medium" and "global" are, with
+     shares in f.b0_label_*. On "handles this well": v1 measured that B3 keeps about half to two thirds of the
+     label's premium (similarity_methods.ipynb, "How the BM25 pieces curb boilerplate"). -->
+Two other problems:
 
-Figures available: @fig-filter-keeps (pairs kept by each filter, same pairs), @fig-agent-outcomes (agent grade counts)
-:::
+- "None" counts as a perfect match: When two firms both have "none" for primary products (F2) or primary services
+  (F3), they score `{python} f.b0_none_score` on that facet. Those pairs are `{python} f.b0_none_top10_f2` and
+  `{python} f.b0_none_top10_f3` of top-10 pairs. Wendy's matches `{python} f.wen_none_f3` of its
+  `{python} f.wen_reviewed` candidates this way.
+- Boilerplate wording: Labels like "B2B:", "service provider:", "medium:" and "global:" make many pairs look
+  similar. Weighting words by how rare they are (TF-IDF) handles this well.
+
+<!-- Fact-check (agent, 2026-12-03): B3 makes four changes to B0, one at a time (v2/03_retrieval/retrieval.ipynb
+     3.5): the mutual top 10 (topped up to 3), "none" counted as missing (B1), information weights with the BM25
+     saturation curve (B2: the "smart weighting" above), and the TF-IDF blend (B3). The sentence below names the
+     first and the boilerplate fix; the "none" fix answers the first problem above. -->
+Thus, we made some modifications to only include mutually similar comps and to punish common phrases (look for differentiation in the fill descriptions) and compensate for boilerplate
+text with BM25/Inverse Document Frequency curves. This is the primary candidate filter that comprises our baseline (B3).
+
+## Selecting: the LLM selector {#sec-selector}
+
+The selector itself is just one extra Sonnet call per target (a good/bad assignment on each B3 candidate) attached on top of B3. Our comp profiles are determined from whatever candidates it decides to select, if any at all. Evals are then run from a smaller set. Later, you may see us refer to B3 + the LLM selector combo as 04a for our baseline approach.
 
 ```{python}
 #| label: fig-filter-keeps
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
+#| fig-cap: "How many of the same B3 pairs each filter keeps on the reviewed targets: the selector is stricter than an agent grade of 1 or more, but looser than a grade of 2."
 _ = f.fig_filter_keeps()
 ```
 
+The selector runs on all `{python} f6.val_training_targets` training targets, but we can only score it where we have reviewer labels: `{python} f6.labels_pairs` pairs on `{python} f6.labels_targets` training targets (@sec-labels). We split those targets in half. One half was used to try and pick prompts, and the other was held back until a setup was chosen. The `{python} f6.hold_targets` holdout targets were run only once, at the very end, as a final check.
+
 ```{python}
 #| label: fig-agent-outcomes
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
+#| fig-cap: "The agent's 0/1/2 grades on those same pairs, before rubric v3: adjacent is the most common grade, and few pairs are graded direct."
 _ = f.fig_agent_outcomes()
 ```
 
-## The unchanged selector: five runs of the same prompt (noise band) {#sec-noise-band}
+Above are the grades our agent gave during v1/v1a's evals, before rubric v3. Having a non-structured rubric and 0/1/2 grades meant that many comps were left as adjacent peers (`{python} f.agent_grade1` of the `{python} f.agent_pairs` pairs above), and our reviewers often disagreed with each other's decisions. On Matthew's labels from that time (`{python} f6.ledger_pairs` pairs on `{python} f6.ledger_targets` targets), the pairs the agent graded direct had `{python} f6.ledger_agent_2_direct_precision` precision but found only `{python} f6.ledger_agent_2_direct_recall` of the direct peers, while the selector found `{python} f6.ledger_selector_direct_recall` of them at `{python} f6.ledger_selector_direct_precision` precision. See how we addressed the grading in @sec-judging.
+
+## Experiments {#sec-experiments}
+
+Beyond the B3 list and the selector, we ran a number of experiments on both. The ones we kept come first; the ones we
+scrapped come last, each with the reason.
+
+### Selector: five runs of the same prompt (noise band) - Implemented {#sec-noise-band}
+
+The selector is a language model, so running the same prompt twice does not give exactly the same keeps. To see how
+much that matters, we ran the unchanged prompt (`2026-11-04a`) `{python} f.noise_runs` times on the same targets. With
+nothing changed, its direct F1 ran from `{python} f.noise_f1_tun_range` on the tuning half and from
+`{python} f.noise_f1_chk_range` on the checking half (@tbl-noise-band). That spread is our noise band: a new setup has
+to clear it before we call it better.
 
 ```{python}
+#| label: tbl-noise-band
+#| tbl-cap: "Each run of the unchanged selector prompt (2026-11-04a), on the tuning and checking halves: direct-peer F1, precision and recall, and any-peer recall."
 F.md(f.tbl_noise_band())
 ```
 
-## Rules on B3 rank and similarity, applied after the selector (tuning half, no model calls)
+### X-learner: from facets to tags and traits - Implemented {#sec-exp-traits}
 
-**Change in direct F1 against the same run without the rule (5 runs)**
-
-```{python}
-F.md(f.tbl_rules())
-```
-
-## Votes across runs (tuning half, no new calls)
-
-```{python}
-F.md(f.tbl_votes())
-```
-
-## Improvement ledger (label set `matthew_v2_262`)
-
-```{python}
-#| label: tbl-ledger
-#| tbl-cap: "CAPTION TODO"
-from IPython.display import Markdown
-Markdown(f6.tbl_ledger().to_markdown(index=False))
-```
-
-```{python}
-#| label: fig-progress
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
-f6.img_progress()
-```
-
-## Trait X-learner
+Borrowing from omnichannel optimization practices in pharmaceutical commercial operations, we attempted to bring causal inference/uplift modeling concepts into measuring facet impact. The X-learner estimates how much matching on one characteristic goes with reviewers calling a pair a peer, after
+adjusting for B3's similarity signals. We first used it on the B3 facets in v1/v1a, to see which facets reviewers'
+grades follow and how much the selector's keep and the agent's grade add beyond B3. There, reviewers' peer grades
+followed primary services, end markets and customer segment, which the selector underused, and the agent's grade
+added far more beyond B3 than the selector's keep. 
 
 ```{python}
 #| label: fig-trait-lift-r1
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
+#| fig-cap: "The first round of traits on Matthew's labels: how much more likely a pair is a direct peer (blue) or any peer (orange) when both companies match on the trait, with intervals; filled dots are findings."
+#| fig-alt: "Dot plot of lift in percentage points with intervals for six traits. For direct peers, people-delivered and large customers sit above zero as findings; for any peer, big-ticket and large customers do. Asset-heavy, recurring revenue and cyclical demand are not findings."
 f6.img_trait_lift_r1()
 ```
 
+In v2 we also pointed it at the traits, with the tags splitting targets
+into groups (@sec-tags-traits). On Matthew's old labels, large customers (`{python} f6.trait_large_customers_direct`
+direct-peer lift) and mission-critical (`{python} f6.trait_mission_critical_direct`) stood out (@fig-trait-lift-r1,
+@fig-trait-lift-r2), but rerun under the same plan on the rubric v3 labels-- neither held
+(`{python} f6.trait_v3_large_customers_direct` and `{python} f6.trait_v3_mission_critical_direct`, both intervals
+spanning zero).
+
 ```{python}
 #| label: fig-trait-lift-r2
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
+#| fig-cap: "The second round on the same labels: only mission-critical had enough pairs that differ on it, and it goes with both direct-peer and any-peer grades."
+#| fig-alt: "Dot plot for four traits. Mission-critical shows a positive lift with intervals above zero for both direct peers and any peer; serial acquirer, publicly funded and maintenance-led are marked unsupported because too few pairs differ on them."
 f6.img_trait_lift_r2()
 ```
+
+### Selector: rules on B3 rank and similarity - Scrapped {#sec-exp-rules}
+
+Before spending more model calls, we tried simple rules that use B3's own rank and similarity to correct the selector
+afterwards: keep a candidate it dropped if its similarity is high, or drop one ranked low on the list. Of the
+`{python} f.rules_tested` rules tried on the tuning half, `{python} f.rules_beat_all` beat every unchanged run, and the
+best gained only `{python} f.rules_best_gain` in direct F1 (@tbl-rules), well inside the noise band. Neither was
+carried into the setups we checked at the end.
+
+```{python}
+#| label: tbl-rules
+#| tbl-cap: "Rules on B3 rank and similarity applied after the selector, on the tuning half with no model calls: each rule's change in direct F1, precision and recall against the same run without it, across the unchanged runs."
+F.md(f.tbl_rules())
+```
+
+### Selector: votes across runs - Scrapped {#sec-exp-votes}
+
+Since each run keeps slightly different pairs, we also let the runs vote: keep a pair only when enough of the
+`{python} f.noise_runs` unchanged runs keep it. Keeping the pairs that at least `{python} f.votes_best_min` runs kept
+gave a direct F1 of `{python} f.votes_best_f1`, against `{python} f.noise_f1_tun_best` for the best single run
+(@tbl-votes). The gain is small and it needs every run's calls, so it was not carried forward either.
+
+```{python}
+#| label: tbl-votes
+#| tbl-cap: "Votes across the unchanged runs, on the tuning half with no new calls: a pair is kept when at least the given number of runs keep it."
+F.md(f.tbl_votes())
+```
+
+### Ranking: Barbara's C/S/E scores - Scrapped {#sec-exp-cse}
+
+<!-- Fact-check (agent, 2026-12-04): the economic facets named below are in Barbara's full standard but were among the
+     points the agent run left out (GRADING_REVIEW.md, assumption 2); they match round 1 and 2 traits (recurring
+     revenue, asset-heavy, large customers, mission-critical). The documents give the tags a different origin: Aziz's
+     question about facets that apply only to some sub-segments (v2/EVAL_METHOD.md section 4), so the link is drawn
+     to the traits. -->
+Barbara proposed a way to rank comps within the agent's 0/1/2 grade. In the same answer as its grade, the agent also
+scored `{python} f.cse_facets` facets on a five-level scale, and her scoring standard turned those scores into
+coverage (C, the share of facets with evidence), observed similarity (S) and evidence points (E). As nice as the thinking was, we could not use it in our final model:
+
+- Too little evidence: Company websites rarely speak to every facet. Coverage averaged
+  `{python} f.cse_mean_coverage`, and only `{python} f.cse_pairs_covered` of `{python} f.cse_pairs` pairs met her own
+  `{python} f.cse_coverage_threshold` threshold.
+- The agent wrote S in the same answer as its grade, so the two moved together (rank
+  correlation `{python} f.cse_s_grade_corr`). Ordering by grade, then S, barely beat the grade alone
+  (`{python} f.cse_acc_final` against `{python} f.cse_acc_grade`).
+- Her full score ordered peers above non-peers less often than plain B3 similarity
+  (`{python} f.cse_acc_e` against `{python} f.cse_acc_b3`).
+- The order was chosen and scored on the different labels, from another standard. Barbara's five-level scales (0%, 25%, 50%, 75%, 100%) were also finer than our reviewers could agree on.
+
+```{python}
+#| label: tbl-cse-orders
+#| tbl-cap: "Ordering Barbara's labelled pairs by each score: pairwise accuracy is the share of peer/non-peer pairs put in the right order, and precision@3 the share of peers in each target's top 3."
+F.md(f.tbl_cse_orders(), digits=3)
+```
+
+What did carry forward though was the idea of comparing companies on their economics. Her full standard listed facets such as
+recurring revenue, capital intensity, switching costs and customer size, which the agent run had left out. We turned
+those into yes/no questions that every company answers, the traits, and tested them in the X-learner experiment above.
+
+### Filter: FAME - Scrapped {#sec-exp-fame}
+
+<!-- Fact-check (agent, 2026-12-03): method 2 was FAME-inspired, not a reproduction: facets as heads, a fixed-rule gate
+     per target (information x sharpness), ";"-piece best-match scoring, nothing trained (v1 similarity_methods.ipynb).
+     It was compared with B3 (method 1), not with plain cosine; against v0's plain cosine (B0) both cut the listed
+     non-comps on the golden set (f.fame_noncomps_*). -->
+At one point, we experimented around with other methods to improve the filtering by reproducing existing methods such
+as [Facet-Aware Multi-Head Mixture-of-Experts Model for Sequential Recommendation](https://arxiv.org/html/2411.01457v1)
+(FAME). We built a version without any training: each facet acted as its own "head" with its own score; a gate set
+how much each facet counted for a given target (gain = information its text carries x sharpness; how far its closest
+matches stand out from the rest of the pool); and list facets such as products or end markets were split at ";" so
+each piece was matched to its closest counterpart. This did not turn out to be much better than B3's cosine
+similarity. On the golden set it found the same `{python} f.fame_good_m2` good comps as B3 but listed
+`{python} f.fame_noncomps_m2` non-comp where B3 listed `{python} f.fame_noncomps_m1`, and its gate mostly followed the
+information weights B3 already uses (correlation `{python} f.fame_gate_info_corr`; @tbl-fame-golden, @tbl-fame-sol, @tbl-fame-gates). So we stuck with
+what we had in B3.
+
+```{python}
+#| label: tbl-fame-golden
+#| tbl-cap: "The reviewed comps of PCTY and WEN on each method's list (the first golden set, reviewers' majority): the FAME-style method finds the same good comps as B3, and adds a non-comp for WEN."
+F.md(f.tbl_fame_golden(), digits=2)
+```
+
+```{python}
+#| label: tbl-fame-sol
+#| tbl-cap: "Sol's grades on the holdout targets, a second check not used for decisions: B3 and the FAME-style method are nearly level, and both list far fewer non-comps than v0."
+F.md(f.tbl_fame_sol(), digits=2)
+```
+
+```{python}
+#| label: tbl-fame-gates
+#| tbl-cap: "The FAME-style gate per facet against the facet's share of information, averaged over companies: the gate nearly copies the information weights B3 already uses."
+F.md(f.tbl_fame_gates(), digits=1)
+```
+
+::: {.era-divider}
+[[↑]{aria-hidden="true"} v2: our current method]{.era-label}
+
+[[↓]{aria-hidden="true"} v0: our 10/28 note to Aziz, quoted as written]{.era-label}
+:::
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), sections 4, 4.1
      and 9; the two screenshots are the note's own images. Not edited: the wording and numbers are the note's own, so
@@ -155,22 +261,3 @@ The goal is to evaluate this method independently and see if the results could b
 ![](excerpts/2026-10-28-note/barbara-site-2.png){fig-alt="ALT TODO"}
 :::
 
-::: {.callout-note}
-::: {.prose-todo}
-**To write: the "how we got here" box** · draft owner: Kethan
-
-Scope: v0 compared four ways of choosing comps by valuation error and none clearly won (the 10/28 note, quoted
-above), so the project switched to scoring comp quality against reviewers. A few sentences, not a history chapter.
-Why v1 gets little space is already said at the end of @sec-intro.
-
-Facts available:
-
-- `f.v0_routes` = `{python} f.v0_routes`: comp-choosing routes compared in v0
-- `f.v0_holdout_targets` = `{python} f.v0_holdout_targets`: v0 holdout targets scored
-- `f.v0_common_targets` = `{python} f.v0_common_targets`: holdout targets every route gave an estimate for
-- `f.v0_err_no_matching` = `{python} f.v0_err_no_matching`: no matching, median absolute % error of EV/EBITDA (same targets)
-- `f.v0_err_routes_range` = `{python} f.v0_err_routes_range`: the four routes, median absolute % error (same targets)
-- `f.v0_routes_differing` = `{python} f.v0_routes_differing`: routes whose paired 95% interval vs cosine excludes 0
-- `f.v0_paired_change_range` = `{python} f.v0_paired_change_range`: span of those paired intervals (route minus cosine)
-:::
-:::

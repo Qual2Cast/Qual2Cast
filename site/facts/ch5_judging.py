@@ -265,3 +265,87 @@ def tbl_v3_agreement() -> pd.DataFrame:
                      "Barbara yes": "" if d["yes_b"] is None else _pct(d["yes_b"], 0),
                      "unsure": "" if d["unsure"] is None else _n(d["unsure"])})
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- round 4: the latest sheet wording, and its fills
+# round4_sheet.csv is the blank sheet as the reviewers got it, key rows above the header row (round4_sheet.py, the
+# 11-27 rulings); round4_key.csv says which part each pair came from; round4_filled.csv holds Kethan's and Riya's
+# answers (round4_labels.py import). Matthew and Barbara answered the earlier wording on rubric_v3_sheet.csv.
+SHEET_ANSWERS = ("overall_call", "same_product", "same_customers", "same_revenue_model", "same_chain_step")
+SHEET_PREVIEW_ROWS = 10      # the caption says "first ten rows"
+SHEET_PREVIEW_REVIEWER = "kethan"
+
+with open(pinned("round4_sheet"), encoding="utf-8-sig", newline="") as _fh:
+    _r4_rows = [[c.strip() for c in r] for r in csv.reader(_fh)]
+_r4_head = next(i for i, r in enumerate(_r4_rows) if r and r[0] == "pair")
+_r4_top = _r4_rows[:_r4_head]
+
+
+def sheet_lines() -> list[str]:
+    """The lines around the key on every reviewer's tab, word for word: the two instructions above it and the score
+    line below it."""
+    return [r[0] for r in _r4_top if r and r[0]]
+
+
+def sheet_lines_md() -> str:
+    return "\n>\n".join(f"> {line}" for line in sheet_lines())
+
+
+def tbl_sheet_key() -> pd.DataFrame:
+    """The key at the top of every reviewer's tab: one row per column the reviewer fills (`<you>` is the reviewer's
+    name), the cell's "question | yes means | no means / notes" split into columns."""
+    out = []
+    for r in _r4_top:
+        if len(r) > 2 and r[1].endswith("_<you>"):
+            parts = [p.strip() for p in r[2].split("|")]
+            out.append({"your column": f"`{r[1]}`", "question": parts[0],
+                        "yes means": parts[1].removeprefix("YES:").strip() if len(parts) > 1 else "",
+                        "no means / notes": parts[2].removeprefix("NO:").strip() if len(parts) > 2 else ""})
+    return pd.DataFrame(out)
+
+
+_r4 = pd.read_csv(pinned("round4_filled"), encoding="utf-8-sig", dtype=str).fillna("")
+
+
+def _derived_score(d: pd.DataFrame, reviewer: str) -> np.ndarray:
+    """The rubric v3 score from the four answers: 2 = yes to all four; 1 = yes to product or customers, not all
+    four; 0 = no to both product and customers."""
+    p, c, r, s = (_yes(d[f"{q}_{reviewer}"]) for q in SHEET_ANSWERS[1:])
+    return np.where(p & c & r & s, 2, np.where(p | c, 1, 0))
+
+
+def tbl_sheet_preview() -> pd.DataFrame:
+    """The first rows of one reviewer's filled round 4 tab as they filled it (columns left empty in these rows are
+    dropped), with the score the notebook computes from the four answers (not on the sheet)."""
+    rv = SHEET_PREVIEW_REVIEWER
+    cols = ["pair", "target_company", "comp_company"] + [f"{q}_{rv}" for q in
+                                                         (*SHEET_ANSWERS, "unsure", "business_graded", "notes")]
+    t = _r4[cols].head(SHEET_PREVIEW_ROWS).copy()
+    t = t[[c for c in t.columns if t[c].str.strip().ne("").any()]]
+    t["score (computed)"] = _derived_score(_r4.head(SHEET_PREVIEW_ROWS), rv)
+    return t
+
+
+r4_pairs = fact("r4_pairs", len(_r4), _n(len(_r4)), source="round4_filled")
+_r4_part = pd.read_csv(pinned("round4_key"), encoding="utf-8-sig", dtype=str)["part"]
+assert len(_r4_part) == len(_r4), "round4_key.csv and round4_filled.csv hold the same pairs"
+r4_new = fact("r4_new", int(_r4_part.str.startswith("a_").sum()), _n(_r4_part.str.startswith("a_").sum()),
+              source="round4_key")
+r4_recheck = fact("r4_recheck", int(_r4_part.eq("c_tiebreak_check").sum()), _n(_r4_part.eq("c_tiebreak_check").sum()),
+                  source="round4_key")
+# Riya's business_graded column holds 0/1/2 numbers instead of the business judged; the score comes from her answers.
+_rb = _r4["business_graded_riya"].str.strip()
+r4_riya_business_numbers = fact("r4_riya_business_numbers", int(_rb.isin(["0", "1", "2"]).sum()),
+                                _n(_rb.isin(["0", "1", "2"]).sum()), source="round4_filled")
+_rb_match = int((_rb == pd.Series(_derived_score(_r4, "riya")).astype(str)).sum())
+r4_riya_business_matches = fact("r4_riya_business_matches", _rb_match, _n(_rb_match), source="round4_filled")
+
+# The scale of the human review: every scored pair on the v3 sheet had two reviewers (Matthew, Barbara), and every
+# round 4 pair two more (Kethan, Riya); each review is the overall call plus the four questions. The LLM judge
+# answered every pair on the v3 sheet (anchors included) and round 4's new pairs.
+_reviews = 2 * rubric_scored_pairs.value + 2 * r4_pairs.value
+human_pair_reviews = fact("human_pair_reviews", _reviews, _n(_reviews), source="rubric_v3_sheet+round4_filled")
+human_answers = fact("human_answers", _reviews * len(SHEET_ANSWERS), _n(_reviews * len(SHEET_ANSWERS)),
+                     source="rubric_v3_sheet+round4_filled")
+judge_pairs = fact("judge_pairs", rubric_pairs.value + r4_new.value, _n(rubric_pairs.value + r4_new.value),
+                   source="rubric_v3_sheet+round4_key")
