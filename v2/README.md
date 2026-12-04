@@ -23,7 +23,7 @@ Start with [`00_overview.ipynb`](00_overview.ipynb), then the component notebook
 | 04 | [selection](04_selection/) | LLM keeps the good comps from B3 | unchanged this round; the model-improvement group tunes it next |
 | 05 | [agent grading](05_agent_grading/) | agent grades each pair 0/1/2 with citations | unchanged this round; next: ask the rubric v3 questions |
 | 06 | [labels](06_labels/) | human grades, rubrics, cohorts, pair ledger | **rubric v3**, its scorer and the sheet for the first round of evals |
-| 07 | [judges](07_judges/) | LLM-as-judge (evaluation only) | later: GPT-Terra as tie-breaker, if it earns it |
+| 07 | [judges](07_judges/) | LLM-as-judge (evaluation only) | GPT-Terra breaks the reviewers' split outcomes on the rubric v3 labels (run from `06_labels`, `judge_v3_prompt.py`; team ruling 2026-11-27) |
 | 08 | [valuation](08_valuation/) | median comp EV/EBITDA vs actual | |
 | 09 | [analysis](09_analysis/) | X-learner facet lift, error analysis | **trait X-learner**, pre-registered (`PREREG_TRAITS.md`) |
 | 10 | [final holdout](10_final_holdout/) | locked final check, run once | still locked (`FINAL_CHECK = False`) |

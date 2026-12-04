@@ -15,8 +15,9 @@ _2026-12-04 (latest), handover README for Aziz (Michael). Branch `michael/wip`._
   `v2/02_profiles/tests` 44 pass.
 - Glossary "Tie-break judge" (site and README) now gives the 11-27 rule (the judge's outcome breaks a split; majority
   of four on the round 4 re-checks) instead of the old "earned" rule. `site/scripts/check.py` OK.
-- Still open: `v2/EVAL_METHOD.md` (Tie-break section and diagram) still describes the old "earned" rule; the team calls
-  from 12-02 (what to pin in `current.toml`, the turn-cap fix, re-scraping 12 companies). Handoff:
+- `v2/EVAL_METHOD.md` (diagram, section 3 "Reviewers and ties", steps 4-5, decided list) and the `v2/README.md` 07 row
+  now give the current tie-break rule.
+- Still open: the team calls from 12-02 (what to pin in `current.toml`, the turn-cap fix, re-scraping 12 companies). Handoff:
   `conversations/2026-12-04-handover-readme.md`.
 
 _2026-12-02, selector overlap with the round 4 labels (Michael). Branch `michael/wip` (Michael's one working branch; from

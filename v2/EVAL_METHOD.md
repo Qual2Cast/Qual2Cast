@@ -47,9 +47,9 @@ flowchart LR
     B3["B3 retrieval<br/>mutual top 10"] --> SEL["Selector / agent grade"] --> CP["Comp profile"]
   end
   subgraph labels["Labels (rubric v3)"]
-    R1["Reviewer A"] --> CONS["Agreed labels<br/>(kappa per question)"]
+    R1["Reviewer A"] --> CONS["Final labels<br/>(kappa per question)"]
     R2["Reviewer B"] --> CONS
-    TB["Tie-break on disputes:<br/>GPT-Terra if earned, else a person"] --> CONS
+    TB["Tie-break on a split outcome:<br/>GPT-Terra's outcome is the third vote"] --> CONS
   end
   F12 --> B3
   CP -->|"overlap = NORTH STAR"| CONS
@@ -121,15 +121,24 @@ map the count to a grade (10-12 direct, 7-9 adjacent, 1-6 not a peer) is dropped
 - it is about 3,500 answers for 293 pairs instead of about 1,500, and that load is where reviewers drift.
 The facet matches still exist: they are computed from Sonnet's company descriptions, not asked of reviewers.
 
-**Reviewers and ties.** Two reviewers answer every pair. Kappa is reported per question on the two reviewers'
-answers, before any tie-break. Where they disagree on a question:
-- **GPT-Terra** (the LLM judge, `gpt-5.6-terra`) breaks the tie **only on questions where it has earned it**: it
-  answers the same sheet for every pair, and it counts as a tie-breaker for a question only if its kappa with the
-  reviewers is at least as high as the reviewers' kappa with each other. It reads the companies' websites, not our
-  facets, and is a different model family from Sonnet, so it adds no circularity.
-- Otherwise a third person breaks the tie.
-- Tie-broken pairs are flagged. **The headline overlap is reported on human-agreed pairs**, with tie-broken pairs
-  added as a sensitivity row.
+**Reviewers and ties** (team ruling 2026-11-27, which replaced the per-question "earned" rule of 2026-11-24; round 4
+rule 2026-12-02; full wording in [`06_labels/RUBRIC_V3.md`](06_labels/RUBRIC_V3.md)). Two reviewers answer every
+pair. Kappa is reported per question on the two reviewers' answers, before any tie-break. Ties are then settled per
+**outcome**, not per question:
+- **GPT-Terra** (the LLM judge, `gpt-5.6-terra`, prompt `2026-11-27a`) answers the overall call and the four
+  questions on every pair, blind to the reviewers' answers, under the same guide and rulings. It reads the
+  companies' websites, not our facets, and is a different model family from Sonnet, so it adds no circularity.
+- For each outcome (direct peer = score 2; peer = score 1 or 2; the overall call): where the reviewers reach the
+  same outcome, it stands, even if they differ on a question. Where they split, the judge's outcome is the third
+  vote (2 of 3).
+- Round 4 re-checked 30 tie-broken pairs with two more reviewers (Kethan, Riya), so four people answered those
+  pairs: a majority outcome (3 of 4) stands, and only a 2-2 split goes to the judge (`rubric_v3.py final
+  --majority`). On round 4's 88 new pairs, Kethan and Riya are the two reviewers and the rule above applies.
+- The judge's agreement with the reviewers on the pairs they agree on is reported next to it; it is not a gate.
+  No third person breaks ties.
+- **The headline labels are every pair's final outcome**, tie-broken pairs included (`rubric_v3.py final`; cohort
+  `v3_final`, and `v3_r4` with round 4). Tie-broken pairs are flagged (`tie_broken_direct`, `tie_broken_peer`), and
+  the pairs the reviewers agreed on are a sensitivity row.
 
 ## 4. Traits and tags
 
@@ -248,8 +257,8 @@ used as an outcome. Two caveats:
 | 1 | Michael | Review the 30-company trait test (two fills, stability table); approve the 533 fill | traits table pinned in `v2/current.toml` |
 | 2 | Michael | Commit the pre-registration, then run the trait X-learner on Matthew's v2 labels (direct primary, peer secondary) | results reported as single-reviewer, v2 wording |
 | 3 | Barbara, Matthew | Fill the rubric v3 sheet (`outputs-local/v2/06_labels/rubric_v3/rubric_v3_sheet.xlsx`; the question key is at its top). Matthew re-answering the 120 "product no, customers yes" pairs under the tightened wording also measures directly what the wording change does | both column sets complete; `rubric_v3.py check` clean |
-| 4 | Michael (approval), then run | GPT-Terra answers the same sheet; per-question kappa vs each reviewer decides where it may break ties | tie-break columns filled |
-| 5 | third reviewer | Break the remaining ties | consensus labels saved, per-question kappa reported |
+| 4 | Michael (approval), then run | GPT-Terra answers the same sheet on every pair; where the two reviewers split on an outcome, its outcome is the third vote (team ruling 2026-11-27; was: per-question kappa decides where it may break ties) | final labels saved (`rubric_v3.py final`, cohort `v3_final`), per-question kappa reported |
+| 5 | Kethan, Riya (round 4) | Answer new pairs and re-check 30 tie-broken pairs; on the re-checks a majority of the four reviewers decides and the judge breaks only a 2-2 split (was: a third reviewer breaks the remaining ties) | `v3_r4` labels saved (`rubric_v3.py final --majority`) |
 | 6 | Michael | Rerun the pre-registered trait X-learner unchanged on the v3 consensus labels | both runs reported side by side |
 | 7 | Kethan, Riya, Fiona, Yiming | Tune the selector/agent prompts against the v3 consensus labels; record each change in the improvement ledger (`progress.py record --keeps <run> --targets <checking half>`; precision and recall, any and direct peer). **Recommended:** fix a tuning half and a checking half of the labelled targets before tuning, and report overlap on the checking half; otherwise the headline is scored on the pairs it was tuned on | overlap on the checking half beats the current pipeline |
 | 8 | all | One final check on the locked 24 direct-peer pairs with frozen settings; EV/EBITDA reported once | final numbers in the report |
@@ -269,9 +278,13 @@ Decided (2026-11-24):
 - Tags and traits as in section 4, filled by Sonnet on the subscription CLI.
 - The X-learner checks in section 5, pre-registered.
 
+Decided later:
+- 2026-11-27 (team): no third reviewer and no "earned" test; GPT-Terra's outcome breaks every split outcome, and the
+  headline labels include tie-broken pairs (section 3).
+- 2026-12-02 (Michael): round 4 (Kethan, Riya) adds new pairs and re-checks 30 tie-broken ones; a majority of the four
+  reviewers decides the re-checks, the judge only a 2-2 split (section 3).
+
 Open:
-- Who the third reviewer is. Riya is the default fallback, but she is also in the model-improvement group, which
-  tunes against these labels; someone outside that group (Eric or Richard) would keep labelling and tuning separate.
 - Whether the tuning/checking split (step 7) is adopted by the model-improvement group.
 - Whether any trait earns a place in the definition of a direct peer (rubric v4) or in the selector prompt, after
   the v3 rerun.

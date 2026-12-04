@@ -29,6 +29,9 @@ the site (all its chapters); the 10/28 note's remnants are on the site, so nothi
 - `site/glossary.qmd` and the README's Terms: "Tie-break judge" now gives the 11-27 rule (`RUBRIC_V3.md`): the judge
   answers every pair blind; the reviewers' shared outcome stands; a split takes the judge's outcome; on the round 4
   re-checks the majority of four decides and the judge only breaks a two-two split.
+- `v2/EVAL_METHOD.md` (follow-up, same day): the diagram, section 3 "Reviewers and ties", steps 4-5 of the course of
+  action and a "Decided later" list now give the 11-27 rule and round 4's majority rule; the "who is the third
+  reviewer" open question is closed. `v2/README.md` 07 row updated to match.
 
 ## Tests
 
@@ -37,8 +40,6 @@ warnings are the existing ones in `results.qmd`.
 
 ## Open issues
 
-- `v2/EVAL_METHOD.md` (the Tie-break section and the diagram node "GPT-Terra if earned, else a person") still
-  describes the old earned rule; the README sends readers there.
 - Team calls from 12-02 are unchanged: what to pin in `v2/current.toml` (the agent, `02c` or keep `04a`), the
   agent's `--first-answer-at-turn-cap` default, re-scraping the 12 companies with no saved website lines.
 
