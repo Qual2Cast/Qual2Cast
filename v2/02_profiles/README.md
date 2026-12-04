@@ -114,6 +114,11 @@ uv run python v2/02_profiles/scripts/fill_traits.py --round 2 --workers 5       
 - `traits_new/`: the full fill (533 companies), `tables/traits.csv` is current.
 - `traits_r2_test/run1|run2/`, `traits_r2_test/stability/`: the round-2 test fills and comparison.
 - `traits_r2/`: the round-2 full fill (533 companies), `tables/traits.csv` is current for round 2.
+- `facets_sonnet_prompts/`: the prompts of the current general facet fill (Sonnet, `2026-10-25k`), rebuilt with no
+  model call by `scripts/rebuild_facet_prompts.py`, because the fill's own per-call folders were local-only under
+  the v1 git rule. Each prompt is checked against the sha256 its profile kept (543 of 543 match: 533 first-pass, 10
+  gap-fill). Layout as the Claude Code CLI received them: `system_<hash>.txt` (the instructions, without or with
+  pages) and `runs/<IQ_ID>/<pass>/prompt_user.txt`; `manifest.csv` has both hashes per call.
 
 ---
 
@@ -200,3 +205,5 @@ Commit authors of these files (git): mcschlatt, Fiona Shao, zynskibud.
 - 2026-11-24: copied into full v2 (v2 became a working copy of v1a); existing outputs stay in `outputs-local/v1a/` and are read in place, new runs go to `outputs-local/v2/`.
 - 2026-11-24: round 2 (E7-E10, prompt `2026-11-24b`): `traits.ROUND_2`, `fill_traits.py --round 2`, stability check reads either
   round; round 1's prompt checked byte-identical (system prompt hash `b87aed18`). 30-company double fill: all four kept.
+- 2026-12-04: `rebuild_facet_prompts.py` (no model call) writes the general facet fill's prompts to
+  `outputs-local/v2/02_profiles/facets_sonnet_prompts/`; all 543 match the saved hashes; 3 tests.

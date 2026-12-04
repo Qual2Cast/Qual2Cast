@@ -3,7 +3,24 @@
 Short, current summary. Detailed history is in conversations/; methodology
 for the scrape is in website_scrape/README.md.
 
-_2026-12-02 (latest), selector overlap with the round 4 labels (Michael). Branch `michael/wip` (Michael's one working branch; from
+_2026-12-04 (latest), handover README for Aziz (Michael). Branch `michael/wip`._
+- Aziz asked for everything needed to restart the project (reports, data, company profiles, LLM prompts). The main
+  `README.md` is rewritten around that: where the report, data, profiles, prompts (per step: model, version, the
+  script that writes it, the saved prompts and answers), comp lists, labels and results are; where we left off; set
+  up; and team, next steps, terms and acknowledgements taken from the site (Michael project coordinator, Kethan
+  stand-in coordinator).
+- The general facet fill's prompts were never committed (v1 kept `codex_runs/` local), so
+  `v2/02_profiles/scripts/rebuild_facet_prompts.py` rebuilds them with no model call into
+  `outputs-local/v2/02_profiles/facets_sonnet_prompts/`: 543 of 543 match the hash each profile saved. 3 new tests;
+  `v2/02_profiles/tests` 44 pass.
+- Glossary "Tie-break judge" (site and README) now gives the 11-27 rule (the judge's outcome breaks a split; majority
+  of four on the round 4 re-checks) instead of the old "earned" rule. `site/scripts/check.py` OK.
+- `v2/EVAL_METHOD.md` (diagram, section 3 "Reviewers and ties", steps 4-5, decided list) and the `v2/README.md` 07 row
+  now give the current tie-break rule.
+- Still open: the team calls from 12-02 (what to pin in `current.toml`, the turn-cap fix, re-scraping 12 companies). Handoff:
+  `conversations/2026-12-04-handover-readme.md`.
+
+_2026-12-02, selector overlap with the round 4 labels (Michael). Branch `michael/wip` (Michael's one working branch; from
 `origin/main`; PR #49, which replaced #48 when the branch was renamed; the ch5 site edits in the working tree stay out of it)._
 - **Plan (grilled with Michael; table in the handoff):** tune the selector to its overlap with the labels, judged on
   the held-out checking half (`outputs-local/v2/09_analysis/progress/splits/`, 34 tuning / 33 checking targets).

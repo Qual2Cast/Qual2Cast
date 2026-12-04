@@ -81,7 +81,7 @@ Target
 : The company being valued. In this book, every target is a public company that we treat as private.
 
 Tie-break judge
-: A second language model, from a different model family than the one that fills facets. It answers the rubric sheet for every pair, and it breaks a tie between the reviewers on a question only where it has earned it: its agreement with the reviewers must be at least as high as their agreement with each other.
+: A second language model, from a different model family than the one that fills facets. It answers the rubric sheet for every pair without seeing the reviewers' answers. Where the two reviewers reach the same outcome, that outcome stands, and where they split, the judge's outcome is the deciding vote. On the pairs that four reviewers answered, the majority decides, and the judge only breaks a two-two split (@sec-labels).
 
 Trait
 : A yes/no economic property of a company, for example recurring revenue or big-ticket purchases. A language model fills it. We test traits as explanations of peer judgments, and they are never part of the rubric (@sec-describing).
