@@ -3,31 +3,31 @@
 <!-- Each line below comes from the repository history, PROJECT_STATE.md and the handoffs in conversations/.
      Draft by Matthew, 2026-12-03. Everyone: correct or extend your own line. -->
 
-Nine students in Columbia IEOR's industry capstone built Qual2Cast in the fall of this year, with Rational AI as the sponsor (@sec-acknowledgements). From v2 on, the work ran in three groups: an evaluation group that wrote the rubric and graded pairs, a model-improvement group that changed the selector and the agent, and a website and presentation group that wrote this book and the slides. The list below says who did what, by surname.
+Qual2Cast was built this fall by nine of us in Columbia IEOR's industry capstone, with Rational AI as our sponsor. From v2 on, we split into three groups: one wrote the rubric and graded pairs, one worked on the selector and the agent, and one put together this site and the slides. Here's who did what, in order of last name.
 
 Barbara Bai
-: Barbara graded the first large set of pairs by hand and wrote the scoring standard for the agent's facet ratings. She built the list of named direct-peer pairs that the final check uses, and she reviewed every rubric v3 round with Matthew.
+: Graded the first big batch of pairs by hand and wrote the scoring standard behind the agent's facet ratings (the C/S/E scores). Barbara also put together a set of named direct-peer pairs for an early version of the final check, and graded the rubric v3 sheet with Matthew.
 
 Kethan Bethamcharla
-: Kethan built the industry-code method, which expands a target's industry code to its industry group and builds same-code candidate pools, and he wrote the end-to-end pipeline runner that the reorganized code is built around. He graded round four of the labels with Riya, and he is part of the website and presentation group.
+: Kethan built the industry-code method, which widens a target's industry code to its industry group and builds same-code candidate pools, plus the end-to-end pipeline runner that our reorganized code is built around. Kethan and Riya filled round four of the labels, and Kethan is on the website and presentation group too.
 
 Michael Chen
-: Michael made the data snapshot, scraped the website of every supplied company, and built the first matching methods. He reorganized the code by pipeline component and wrote the v2 evaluation method and rubric v3. He ran the reviewer rounds, tuned the selector against the labels, and ran the final check. He also built the scaffold, the checks and the look of this site.
+: Made the data snapshot, scraped every supplied company's website and built the first matching methods. Later on, Michael reorganized the code by pipeline component, wrote the v2 evaluation method and rubric v3, ran the reviewer rounds, tuned the selector against the labels and ran the final check. The scaffold, checks and look of this site came from Michael as well.
 
 Richard (Yifan) Chen
-: Richard made the first website-description pass of the team, which set the rule that a company's page text must read as if the company were private. He drafted the Data chapter and the Describing a company chapter, and Fiona checked them.
+: Richard did the team's first pass at website descriptions, which is where our rule came from that a company's page text has to read as if the company were private. The Data and Describing a company chapters started as Richard's drafts, with Fiona checking them.
 
 Eric (Yikai) Li
-: Eric ran the ten-company pilot and wrote the first human-review forms and rubric, from which rubric v2 and v3 grew. He ran the facet add-and-drop study that fixed B3's facet list, and he proposed the top-k rule for the selector.
+: Ran the ten-company pilot and wrote the first human-review forms and rubric, which rubric v2 and v3 grew out of. The facet add-and-drop study that settled B3's facet list was Eric's, and so was the top-k rule for the selector.
 
 Riya Mhatre
-: Riya wrote the leak filters and the name masking of the scraper, which keep financial and public-company text out of what the models read. She wrote the first comps notebook and the first blind peer labels, graded round four of the labels with Kethan, and worked with Fiona on the first agent loop.
+: Riya wrote the scraper's leak filters and name masking, which keep financial and public-company text out of what the models read. On top of that came the first comps notebook, the first blind peer labels, round four of the labels with Kethan, and the first agent loop with Fiona.
 
 Matthew Pisinski
-: Matthew wrote rubric v2, the first yes/no question sheet with a derived score, and answered it on the round-three pairs. He reviewed every rubric v3 round with Barbara, and he ran the model-selection test for the fills and the selector with Richard. He made the class presentation slides and wrote this chapter, the glossary, the reproduction guide and Limits and next steps.
+: Matthew's rubric v2 was our first yes/no question sheet with a derived score, and Matthew answered it on the round-three pairs. Matthew then graded the rubric v3 sheet with Barbara, ran the model-selection test for the fills and the selector with Richard, made the class presentation slides, and wrote the first drafts of this page, the glossary, the reproduction guide and Limits and next steps.
 
 Fiona (Xiaozhe) Shao
-: In the first phase, Fiona extracted growth signals from news and careers pages and built revenue labels from SEC filings. She built the sub-sector facet that B3 uses, the agent loop that grades pairs with citations, and its rubric v3 version. She also assembled Barbara's direct-peer pairs for the final check.
+: Early on, Fiona pulled growth signals from news and careers pages and built revenue labels from SEC filings. Fiona went on to build the sub-sector facet that B3 uses and the agent loop that grades pairs with citations, whose final model improvement is the method we ended up pinning.
 
 Yiming Zhu
-: Yiming built the verification pass, which checks facet claims against dated website evidence. He ran the dated-scope audit of companies whose business changed, and that audit fed the limits on point-in-time data.
+: Built the verification pass, which checks facet claims against dated website evidence, and ran the dated-scope audit of companies whose business changed. That audit is where our limits on point-in-time data came from.

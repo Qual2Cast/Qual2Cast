@@ -76,6 +76,48 @@ def test_ch4_v0_routes_match_route_common_support():
     assert f4.v0_err_no_matching.value > hi   # every route is below no matching on the common targets
 
 
+def test_ch4_b0_problems_match_v1_notebook():
+    # v1 similarity_methods.ipynb and v1/README.md, as written there on the Haiku fills: eleven facets; "none" pairs are
+    # 13% and 19% of B0's top-10 pairs; WEN matches 17 of its 20 reviewed comps on F3 at 1.00, 16 of them judged bad
+    assert f4.b0_facets.value == 11 and str(f4.b0_facets) == "eleven"
+    assert (str(f4.b0_none_top10_f2), str(f4.b0_none_top10_f3)) == ("13%", "19%")
+    assert (str(f4.b0_none_firms_f2), str(f4.b0_none_firms_f3)) == ("15%", "23%")
+    assert (f4.wen_none_f3.value, f4.wen_reviewed.value, f4.wen_none_f3_not_peer.value) == (17, 20, 16)
+    assert str(f4.b0_none_score) == "1.00"
+    assert str(f4.b0_label_b2b) == "71%"
+
+
+def test_ch4_fame_hangs_together():
+    # method 2 lists every reviewed good comp B3 lists, and one more non-comp (v1 PROJECT_STATE 2026-11-03)
+    assert f4.fame_good_m1.value == f4.fame_good_m2.value == f4.fame_good_total.value
+    assert f4.fame_noncomps_m1.value < f4.fame_noncomps_m2.value < f4.fame_noncomps_b0.value
+    for m in ("b0", "m1", "m2"):
+        assert 0 <= getattr(f4, f"fame_sol_precision_{m}").value <= 1
+        assert 0 <= getattr(f4, f"fame_sol_direct_found_{m}").value <= 1
+    assert abs(f4.fame_sol_precision_m2.value - f4.fame_sol_precision_m1.value) < 0.01
+
+
+def test_ch4_fame_gate_follows_information():
+    # v1 similarity_methods.ipynb: "The gate follows information. Mean sharpness is 2.8-3.5 SD on every facet"
+    assert str(f4.fame_sharpness_range) == "2.8 to 3.5"
+    assert f4.fame_gate_info_corr.value > 0.8 and f4.fame_gate_info_gap.value < 0.02
+    g = f4.tbl_fame_golden()
+    assert len(g) == 6 and set(g["target"]) == {"PCTY", "WEN"}
+    assert len(f4.tbl_fame_sol()) == 3 and len(f4.tbl_fame_gates()) == 11
+
+
+def test_ch4_cse_matches_grading_review():
+    # GRADING_REVIEW.md, "Barbara's ranking": 27 of 293 pairs reach 80% coverage (mean 59.5%); median S 29 / 50 / 79
+    # for grades 0 / 1 / 2, rank correlation 0.83; E alone 78.7% vs B3 81.6% pairwise accuracy; final 88.6%
+    assert (f4.cse_pairs_covered.value, f4.cse_pairs.value) == (27, 293)
+    assert (str(f4.cse_mean_coverage), str(f4.cse_coverage_threshold)) == ("59.5%", "80%")
+    assert [str(getattr(f4, f"cse_s_median_grade{g}")) for g in (0, 1, 2)] == ["29", "50", "79"]
+    assert str(f4.cse_s_grade_corr) == "0.83"
+    assert (str(f4.cse_acc_e), str(f4.cse_acc_b3), str(f4.cse_acc_final)) == ("78.7%", "81.6%", "88.6%")
+    assert f4.cse_acc_e.value < f4.cse_acc_b3.value < f4.cse_acc_grade.value <= f4.cse_acc_final.value
+    assert len(f4.tbl_cse_orders()) == 5 and f4.cse_facets.value == 11
+
+
 def test_ch4_figures_draw():
     for fig in (f4.fig_filter_keeps(), f4.fig_agent_outcomes()):
         assert fig.axes and fig.axes[0].patches
@@ -203,6 +245,22 @@ def test_ch6_traits():
             lo, hi = getattr(f6, f"trait_{trait}_{outcome}_ci").value
             assert lo <= lift <= hi, (trait, outcome)
     assert f6.trait_r1_findings.value <= 60 and f6.trait_r2_findings.value <= 40
+
+
+def test_ch6_traits_v3_rerun():
+    # PROJECT_STATE 2026-11-28: on v3_final large customers and mission-critical do not hold (direct -2.1, +3.4, nulls);
+    # big-ticket peer +17.2 is a finding; round 2 0 of 40
+    for trait in ("large_customers", "big_ticket", "mission_critical"):
+        for outcome in ("direct", "peer"):
+            lift = getattr(f6, f"trait_v3_{trait}_{outcome}").value
+            lo, hi = getattr(f6, f"trait_v3_{trait}_{outcome}_ci").value
+            assert lo <= lift <= hi, (trait, outcome)
+    assert (str(f6.trait_v3_large_customers_direct), str(f6.trait_v3_mission_critical_direct)) == ("−2.1 pp", "+3.4 pp")
+    assert str(f6.trait_v3_big_ticket_peer) == "+17.2 pp"
+    assert f6.trait_v3_r2_findings.value == 0 and str(f6.trait_v3_r1_findings).endswith("of 60")
+    for name in ("large_customers_direct", "large_customers_peer", "mission_critical_direct", "mission_critical_peer"):
+        lo, hi = getattr(f6, f"trait_v3_{name}_ci").value
+        assert lo < 0 < hi, name                                   # none of these holds on the rubric v3 labels
 
 
 def test_ch6_valuation():

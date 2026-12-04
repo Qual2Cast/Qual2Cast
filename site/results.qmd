@@ -12,11 +12,11 @@ Results as of `{python} F.AS_OF`.
 
 ## Setups compared {#sec-setups}
 
-Below, we basically have three different models we're comparing against (**04, 02, and Fiona's Agent**).
+Below, we basically have three different models we're comparing against (04, 02, and Fiona's Agent).
 
-- We start with 04A, which is our baseline. It begins with our filter from B3, and from there, the agent can do one Sonnet call to see whether the candidate is good or bad. It's a very primitive method of selecting for a comp profile, but you can learn about how we developed it in @sec-finding.
-- On the 02 models-- those are basically prompt variants of 04A that essentially map the selector's criterion to analogous selection approaches derived from our rubric/judging criterion (@sec-judging). Though, none of these variants can see the entire rubric v3 and they make the overall call in one pass.
-- Lastly we have Fiona's Agent, which takes in our rubric guidelines directly and does separate agent calls to check for each of the four questions (extra instructions on if the target-comp pairs have the same product, same buyers, same revenue model, same chain step). Then, we have an additional Sonnet call at the end to consolidate the results of the guidline's rulings and make the overall peer determination.
+- We start with 04a, which is our baseline. It begins with our filter from B3, and from there, the agent can do one Sonnet call to see whether the candidate is good or bad. It's a very primitive method of selecting for a comp profile, but you can learn about how we developed it in @sec-finding.
+- On the 02 models-- those are basically prompt variants of 04a that essentially map the selector's criterion to analogous selection approaches derived from our rubric/judging criterion (@sec-judging). Though, none of these variants can see the entire rubric v3 and they make the overall call in one pass.
+- Lastly we have Fiona's Agent, which takes in our rubric guidelines directly and does separate agent calls to check for each of the four questions (extra instructions on if the target-comp pairs have the same product, same buyers, same revenue model, same chain step). Then, we have an additional Sonnet call at the end to consolidate the results of the guideline's rulings and make the overall peer determination.
 
 | Setup | Calls | What the model reads | What decides the keep | Where it ran |
 |---|---|---|---|---|
@@ -27,12 +27,14 @@ Below, we basically have three different models we're comparing against (**04, 0
 | `2026-12-02c` | 1 per target | as `04a`, plus the full rubric v3 guide (the four questions, the 11-27 rulings, the worked examples) | per candidate: the overall call first ("would you put this candidate in the target's comp set?", not changed after), then the four questions; the overall call decides | tuning, checking as a second look (3 runs each), final check |
 | Fiona's agent (`2026-11-29b`) (pinned) | 1 conversation per pair (about 6.8 per target), up to 4 steps | the same rubric v3 guide; evidence lines from both companies' saved websites; may search the saved site or the web; cites its evidence; no remembered facts | the overall call first, then the four questions; the overall call decides | tuning, checking (1 run each), final check |
 
+: The setups compared: calls, what the model reads, what decides the keep, and where each ran. {#tbl-setups}
+
 ## Results at a glance {#sec-glance}
 
 Fiona's agent outperformed the baseline on direct-peer F1 in both the tuning half (0.905 vs 0.893) and, more importantly, the checking half (0.885 vs 0.776), where it also beat every one of the baseline's five runs (0.745 to 0.821). F1 measures how well a setup's kept comps match our labels (the reviewers' grades, with the GPT-5.6 Terra LaaJ breaking ties; see @sec-labels). It balances precision (how many of the kept comps are direct peers) against recall (how many of the direct peers were kept).
 
-- **Tuning half** (`{python} f.cov_tun_targets` labelled targets): prompts and settings were tried and chosen on these targets.
-- **Checking half** (`{python} f.cov_chk_targets` labelled targets): held back while tuning; a chosen setup was scored on them once, and nothing was changed after seeing the score.
+- Tuning half (`{python} f.cov_tun_targets` labelled targets): prompts and settings were tried and chosen on these targets.
+- Checking half (`{python} f.cov_chk_targets` labelled targets): held back while tuning; a chosen setup was scored on them once, and nothing was changed after seeing the score.
 - The two halves were split within each industry group and balanced on pairs and grades.
 
 ::: {.callout-note title="Where the 67 labelled targets come from"}
@@ -40,10 +42,12 @@ The first 45 targets come from the old dev set (`dev_293`): 5 round-2 targets an
 
 The other 22 targets came with the 30 extra pairs added on 11-18. Those were training targets the selector kept comps for, none of them already among the 293 pairs, and all 22 of their targets were new. That brought the total to 45 + 22 = 67.
 
-The rubric v3 sheet put all 323 pairs on one form, and Matthew and Barbara graded them. Round 4 added pairs, not targets. Kethan and Riya graded 88 new pairs and re-checked 30, all on the same 67 targets. That gives the 399 pairs in the label tables (@sec-labels).
+The rubric v3 sheet put all 323 pairs on one form, and Matthew and Barbara graded them. Round 4 added pairs, not targets. Kethan and Riya graded 88 new pairs and re-checked 30, all on the same 67 targets. That gives the 399 pairs in the label tables.
 :::
 
 ```{python}
+#| label: tbl-glance
+#| tbl-cap: "Results at a glance: each setup's mean direct F1 on the tuning half and on the checking half, with the range over its checking runs."
 F.md(f.tbl_glance())
 ```
 
@@ -51,41 +55,45 @@ F.md(f.tbl_glance())
 
 The table answers one experimental question: should Fiona's agent be used alone, or combined with a one-call selector? It was built on the tuning half, before we chose what to send to the checking half. The "and/or agent yes" rows combine the saved verdicts of the selector and the agent for each candidate pair, so no new model runs were required. For example, "04a, and agent yes" keeps a candidate only if both the selector and the agent keep it. In this scenario, fewer comps get kept, and precision rises to about 0.98, but recall drops to about 0.81–0.84. "04a, or agent yes" does the opposite: it keeps a candidate if either one keeps it, so recall goes up and precision goes down.
 
-On the tuning half, we don't really see a clear winner. Every F1 in the table falls between 0.887 and 0.912, close to the baseline's own spread from re-running it (0.872 to 0.906; see the noise band in @sec-noise-band). With these tuning numbers, 02b looked best, but when it went to the checking half (@sec-checking), it scored 0.758, below the baseline's 0.776.
+On the tuning half, we don't really see a clear winner. Every F1 in the table falls between 0.887 and 0.912, close to the baseline's own spread from re-running it (0.872 to 0.906; see the noise band in @sec-noise-band). With these tuning numbers, 02b looked best, but when it went to the checking half, it scored 0.758, below the baseline's 0.776.
 
 ```{python}
+#| label: tbl-agent-combined
+#| tbl-cap: "Tuning half: each selector alone, Fiona's agent alone, and the two combined with and/or on their saved verdicts."
 F.md(f.tbl_agent_combined())
 ```
 
 ## Checking half: the records (ledger, cohort `v3_r4_list`) {#sec-checking}
 
-On the checking half, Fiona's agent shows a marked improvement in F1 over the baseline (0.885, against 0.745-0.821 across the baseline's five runs), but at the cost of lower coverage than every baseline run (0.758, against the lowest baseline run at 0.818). **Coverage** is the share of targets for which a setup keeps at least one comp: the agent kept a comp for 25 of the 33 checking targets. Most of that gap is not a miss, though: 7 of the agent's 8 empty targets have no direct peer on their candidate list to find (see @sec-coverage).
+On the checking half, Fiona's agent shows a marked improvement in F1 over the baseline, but at the cost of lower coverage than every baseline run (0.758, against the lowest baseline run at 0.818). Coverage is the share of targets for which a setup keeps at least one comp: the agent kept a comp for 25 of the 33 checking targets. Most of that gap is not a miss, though, since most of its empty targets have no direct peer to find (see @sec-coverage).
 
 ```{python}
+#| label: tbl-checking-records
+#| tbl-cap: "Checking half, one row per recorded run: kept pairs, coverage, direct precision, recall and F1, and any-peer recall."
 F.md(f.tbl_checking_records())
 ```
 
 ## Both halves together (67 targets) {#sec-both-halves}
 
-On all 67 targets in the combined pool, we see the same pattern we saw on the checking half (@sec-checking): Fiona's agent comes out ahead. Its direct F1 of 0.895 is above every selector run; the best of those are 0.863 (02c) and, for the baseline, 0.862. The high score mostly comes from precision (0.929 vs 0.871 for the baseline). When the agent keeps a comp, we find that it is usually a direct peer.
+On all 67 targets in the combined pool, we see the same pattern we saw on the checking half: Fiona's agent comes out ahead. Its direct F1 of 0.895 is above every selector run; the best of those are 0.863 (02c) and, for the baseline, 0.862. The high score mostly comes from precision (0.929 vs 0.871 for the baseline). When the agent keeps a comp, we find that it is usually a direct peer.
 
-Among the one-call selectors, 02c (the one that reads the full rubric guide) is the strongest. It has the best recall of any setup (0.883) but the lowest precision (0.836). 02b ties the baseline (0.834 each), so its one extra line bought nothing on the larger sample. The agent and 02c sit at opposite ends, one leading on precision and the other on recall, which suggests that pairing setups built to max out one or the other could be a worthwhile next step (@sec-tuning tried the simplest version).
+Among the one-call selectors, 02c (the one that reads the full rubric guide) is the strongest. It has the best recall of any setup (0.883) but the lowest precision (0.836). 02b ties the baseline (0.834 each), so its one extra line bought nothing on the larger sample. The agent and 02c sit at opposite ends, one leading on precision and the other on recall, which suggests that pairing setups built to max out one or the other could be a worthwhile next step (the tuning-half table tried the simplest version).
 
 ::: {.callout-caution title="Caveat"}
 The pooled numbers include the tuning half, where the prompts were chosen, so they lean towards the tuned setups. The checking half is still the fair test, and this table backs it up. The baseline, 04a, was never tuned on either half, so its pooled number is clean.
 :::
 
-**Means by prompt**
-
 ```{python}
+#| label: tbl-both-halves-means
+#| tbl-cap: "Both halves together, means by prompt: direct precision, recall and F1, and any-peer recall."
 F.md(f.tbl_both_halves_means())
 ```
 
-**Per run**
-
-In our experiments, we also controlled for random variation by running each selector prompt several times across our pooled targets (see also the noise band in @sec-noise-band). Rerunning the same prompt moves the baseline's direct F1 between 0.819 and 0.862. A gap between setups smaller than that isn't a real difference, and the pinned agent's 0.895 clears it once again.
+In our experiments, we also controlled for random variation by running each selector prompt several times across our pooled targets. Rerunning the same prompt moves the baseline's direct F1 between 0.819 and 0.862. A gap between setups smaller than that isn't a real difference, and the pinned agent's 0.895 clears it once again.
 
 ```{python}
+#| label: tbl-both-halves
+#| tbl-cap: "Both halves together, per run: kept and unlabelled kept pairs, coverage, direct precision, recall and F1, and any-peer recall."
 F.md(f.tbl_both_halves())
 ```
 
@@ -93,30 +101,30 @@ F.md(f.tbl_both_halves())
 
 Coverage has to be read against what can be covered. 8 of the 33 checking targets have no direct peer on their candidate list, so the most a setup can honestly cover is 25 of 33 (0.76). Our pinned agent sits right at that ceiling: of its 8 empty targets, 7 had nothing to find and only 1 was a real miss. On the tuning half, its 9 empty targets are exactly the 9 with no direct peer. The baseline's higher coverage (0.84) comes from keeping about 6 comps per run on targets with no direct peer, 4 of which reviewers marked as not a peer.
 
-That restraint is also where the agent's precision lead comes from. On targets with a direct peer, every setup is about equally precise (0.95 to 0.98). The agent simply stays empty where there's nothing to find, so its lower coverage is a strength, not a cost.
-
-**Coverage against what can be covered**
+That restraint is also where the agent's precision lead comes from. On targets with a direct peer, every setup is about equally precise (0.95 to 0.98). The agent simply stays empty where there's nothing to find, so we'd actually count its lower coverage in its favor.
 
 ```{python}
+#| label: tbl-coverage-summary
+#| tbl-cap: "Coverage against what can be covered, per half and setup: targets with a direct peer to find, empty targets with nothing to find or a missed peer, and keeps on targets with no direct peer."
 F.md(f.tbl_coverage_summary(), digits=2)
 ```
 
 ## Final holdout check: the 160 holdout targets {#sec-holdout}
 
-As noted in @sec-limits, EVX (or EV/EBITDA) error is a check here, not something we optimize for. By design, no step that finds comps ever sees the multiple. On the 160 holdout targets, every rule lands between 33% and 40% median absolute error, and every gain interval includes zero. Even the plain B3 median (33.1%) does as well as any selector. Better comps by the reviewers' standard did not give a more accurate multiple on this sample. That's why this chapter judges setups by how well their comps match our reviewer labels, and why the selection method (@sec-finding), the rubric behind those labels (@sec-judging), as well as any other experiments we have tried throughout the course of development matter more than the valuation numbers.
+EVX (or EV/EBITDA) error is a check here, not something we optimize for. By design, no step that finds comps ever sees the multiple. On the 160 holdout targets, every rule lands between 33% and 40% median absolute error, and every gain interval includes zero. Even the plain B3 median (33.1%) does as well as any selector. Better comps by the reviewers' standard did not give a more accurate multiple on this sample. That's why this chapter judges setups by how well their comps match our reviewer labels, and why the selection method, the rubric behind those labels, as well as any other experiments we have tried throughout the course of development matter more than the valuation numbers.
 
 ::: {.callout-note}
 The "kept comps" rows are scored only on the targets where a setup kept something (96 for the agent, 113 for 04a, 127 for 02c). The "kept, else B3 median" rows cover all 160 targets by falling back to the plain B3 median where a setup kept nothing.
 :::
 
-**EV/EBITDA error against "no matching"**
-
 ```{python}
+#| label: tbl-holdout-valuation
+#| tbl-cap: 'EV/EBITDA error on the holdout targets against "no matching": median absolute % error, share within 25%, and share closer than no matching.'
 F.md(f.tbl_holdout_valuation(), digits=2)
 ```
 
-**Gain on "no matching", 95% bootstrap interval**
-
 ```{python}
+#| label: tbl-holdout-gain
+#| tbl-cap: 'Gain on "no matching" on the holdout targets, with 95% bootstrap intervals.'
 F.md(f.tbl_holdout_gain(), digits=2)
 ```

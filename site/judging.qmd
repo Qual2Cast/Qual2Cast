@@ -12,118 +12,114 @@ from IPython.display import Markdown
 Results as of `{python} F.AS_OF`.
 :::
 
-::: {.prose-todo}
-**To write** · draft owner: Michael; checked by Barbara and Matthew (assignments are open, see `site/README.md`)
+Our early grading was a bit of a work in progress: with the agent's 0/1/2 grades and a loose rubric, our reviewers often disagreed with each other (@sec-finding). Matthew's structure for the yes/no questions seemed pretty decent, so in the end we expanded on that concept into a more robust rubric, rubric v3, and standardized the way our reviewers approach each yes/no decision. Each pair now gets the same five yes/no answers from two reviewers, and the score is computed from those answers instead of typed in. Where the two reviewers split, a third vote decides. Below is how the rubric works and how we got to the `{python} f6.labels_pairs` labelled pairs behind our results.
 
-Scope: rubric v3, two reviewers, Cohen's kappa, and why reviewer agreement comes before everything else.
+## Rubric v3: an overall call, then four yes/no questions {#sec-rubric}
 
-Facts available:
+Compared with rubric v2, v3 adds an overall call answered first and tightens the product and customers questions. Besides labelling, we also use the rubric for error analysis and prompt adjustment: the 02 prompts and Fiona's agent ask its questions directly (@sec-setups).
 
-- `f.rubric_questions` = `{python} f.rubric_questions`: questions per pair on the rubric v3 sheet (overall call + the score questions)
-- `f.rubric_score_questions` = `{python} f.rubric_score_questions`: questions the 0/1/2 score is derived from
-- `f.rubric_pairs` = `{python} f.rubric_pairs`: pairs on the rubric v3 sheet
-- `f.rubric_targets` = `{python} f.rubric_targets`: targets on the sheet
-- `f.rubric_anchors` = `{python} f.rubric_anchors`: anchor (worked-example) pairs, not scored
-- `f.rubric_scored_pairs` = `{python} f.rubric_scored_pairs`: pairs scored
-- `f.rubric_reviewer_sets` = `{python} f.rubric_reviewer_sets`: reviewer column sets on the sheet (two reviewers + tie-break)
-- `f.v3_pairs` = `{python} f.v3_pairs`: rubric v3, pairs both Matthew and Barbara scored (anchors left out)
-- `f.v3_kappa_overall_call` = `{python} f.v3_kappa_overall_call`: rubric v3, Matthew vs Barbara, Cohen's kappa on the overall call
-- `f.v3_agree_overall_call` = `{python} f.v3_agree_overall_call`: same, raw agreement
-- `f.v3_kappa_product` = `{python} f.v3_kappa_product`: rubric v3, kappa on same product
-- `f.v3_agree_product` = `{python} f.v3_agree_product`: same, raw agreement
-- `f.v3_kappa_customers` = `{python} f.v3_kappa_customers`: rubric v3, kappa on same customers
-- `f.v3_agree_customers` = `{python} f.v3_agree_customers`: same, raw agreement
-- `f.v3_kappa_revenue_model` = `{python} f.v3_kappa_revenue_model`: rubric v3, kappa on same revenue model
-- `f.v3_agree_revenue_model` = `{python} f.v3_agree_revenue_model`: same, raw agreement
-- `f.v3_kappa_chain_step` = `{python} f.v3_kappa_chain_step`: rubric v3, kappa on same chain step
-- `f.v3_agree_chain_step` = `{python} f.v3_agree_chain_step`: same, raw agreement
-- `f.v3_kappa_peer` = `{python} f.v3_kappa_peer`: rubric v3, kappa on peer yes/no (derived score ≥ 1)
-- `f.v3_agree_peer` = `{python} f.v3_agree_peer`: same, raw agreement
-- `f.v3_kappa_direct` = `{python} f.v3_kappa_direct`: rubric v3, kappa on direct peer yes/no (derived score 2)
-- `f.v3_agree_direct` = `{python} f.v3_agree_direct`: same, raw agreement
-- `f.v3_kappa_score` = `{python} f.v3_kappa_score`: rubric v3, kappa on the derived 0/1/2 score (linear weights)
-- `f.v3_agree_score` = `{python} f.v3_agree_score`: same, exact agreement
-- `f.v3_same_score` = `{python} f.v3_same_score`: rubric v3, pairs with the same derived score
-- `f.v3_all_four_agreed` = `{python} f.v3_all_four_agreed`: rubric v3, pairs where the reviewers agreed on all four questions
-- `f.v3_all_four_direct` = `{python} f.v3_all_four_direct`: of those, score 2 (direct)
-- `f.v3_all_four_adjacent` = `{python} f.v3_all_four_adjacent`: of those, score 1 (adjacent)
-- `f.v3_all_four_not` = `{python} f.v3_all_four_not`: of those, score 0 (not a peer)
-- `f.v3_call_vs_direct_kappa_matthew` = `{python} f.v3_call_vs_direct_kappa_matthew`: Matthew's overall call vs his own derived score 2, kappa
-- `f.v3_call_vs_peer_kappa_matthew` = `{python} f.v3_call_vs_peer_kappa_matthew`: Matthew's overall call vs his own derived score ≥ 1, kappa
-- `f.v3_score2_matthew` = `{python} f.v3_score2_matthew`: Matthew's pairs with derived score 2
-- `f.v3_score2_call_yes_matthew` = `{python} f.v3_score2_call_yes_matthew`: of those, overall call yes
-- `f.v3_call_vs_direct_kappa_barbara` = `{python} f.v3_call_vs_direct_kappa_barbara`: Barbara's overall call vs her own derived score 2, kappa
-- `f.v3_call_vs_peer_kappa_barbara` = `{python} f.v3_call_vs_peer_kappa_barbara`: Barbara's overall call vs her own derived score ≥ 1, kappa
-- `f.v3_score2_barbara` = `{python} f.v3_score2_barbara`: Barbara's pairs with derived score 2
-- `f.v3_score2_call_yes_barbara` = `{python} f.v3_score2_call_yes_barbara`: of those, overall call yes
-- `f.bm_pairs` = `{python} f.bm_pairs`: pairs both Barbara (old 0/1/2 form) and Matthew (rubric v2) labelled
-- `f.bm_peer_agreement` = `{python} f.bm_peer_agreement`: Barbara vs Matthew, peer yes/no raw agreement
-- `f.bm_kappa_peer` = `{python} f.bm_kappa_peer`: Barbara vs Matthew, Cohen's kappa on peer yes/no
-- `f.bm_kappa_grade` = `{python} f.bm_kappa_grade`: Barbara vs Matthew, Cohen's kappa on the 0/1/2 grade
-- `f.matthew_yes_product` = `{python} f.matthew_yes_product`: Matthew's yes rate, same product (rubric v2)
-- `f.matthew_yes_customers` = `{python} f.matthew_yes_customers`: Matthew's yes rate, same customers (rubric v2 wording)
-- `f.matthew_prodno_custyes` = `{python} f.matthew_prodno_custyes`: Matthew pairs with product no, customers yes
-- `f.bm_prodno_custyes_barbara1` = `{python} f.bm_prodno_custyes_barbara1`: of those, Barbara grade 1
-- `f.bm_prodno_custyes_barbara0` = `{python} f.bm_prodno_custyes_barbara0`: of those, Barbara grade 0
-- `f.agent_vs_barbara_precision` = `{python} f.agent_vs_barbara_precision`: agent grade ≥ 1 as peer filter vs Barbara, precision (pooled)
-- `f.agent_vs_barbara_recall` = `{python} f.agent_vs_barbara_recall`: same, recall
-- `f.agent_vs_barbara_kappa` = `{python} f.agent_vs_barbara_kappa`: same, Cohen's kappa
-- `f.agent_vs_matthew_precision` = `{python} f.agent_vs_matthew_precision`: agent grade ≥ 1 vs Matthew, precision (pooled)
-- `f.agent_vs_matthew_recall` = `{python} f.agent_vs_matthew_recall`: same, recall
-- `f.agent_vs_matthew_kappa` = `{python} f.agent_vs_matthew_kappa`: same, Cohen's kappa
+For each target-comp pair, the reviewer first gives an overall call: "Would you put this company in the target's comp set?" It's a first impression of the whole pair and is never part of the score. We use it to check that the score's formula agrees with what reviewers would actually call a comp. Then come the four questions:
 
-Figures available: @tbl-v3-agreement (rubric v3, Matthew vs Barbara per question), @tbl-bm-crosstab (Matthew's answers vs Barbara's grades, before rubric v3)
-:::
+1. Same product: can a customer of the target buy the same kind of product or service from the comp's main business instead?
+2. Same customers: do the same buyers, in the same role, also buy from the comp, even if they buy something different from it?
+3. Same revenue model: does the comp earn money the same way (goods, a service, a subscription, fees, premiums or interest)?
+4. Same chain step: does the comp sit at the same step as the target (makes it, distributes it, sells it to the end user, or services it)?
+
+The 0/1/2 score comes from those answers. A pair is a direct peer when all four are yes, adjacent when product or customers is yes but not all four, and not a peer when product and customers are both no. Revenue model and chain step only matter for telling direct peers apart from adjacent ones.
+
+After Matthew and Barbara filled the first rubric v3 sheet, the team made two rulings: 
+1. the product question is judged against the comp's main business (the one its description leads with), and 
+2. the customers question needs the same buyers in the same role, so a shared industry or a shared payer alone is no longer a yes. 
+
+Kethan and Riya answered this wording. The full guide, with three worked examples per question, is `v2/06_labels/RUBRIC_V3.md`.
+
+### The reviewers' sheet {#sec-sheet}
+
+Each reviewer gets their own tab of an Excel sheet. The sheet is blind: it shows no method, rank, similarity score, multiple or earlier grade, and the pairs come in a random order. The top of every tab reads, word for word:
 
 ```{python}
-#| label: tbl-v3-agreement
-#| tbl-cap: "CAPTION TODO"
-Markdown(f.tbl_v3_agreement().to_markdown(index=False))
+Markdown(f.sheet_lines_md())
 ```
+
+Below that, each row is one target-comp pair. The reviewer fills the shaded columns and reads the rest of the row: each company's offering, customers, SIC industry, website and ticker, and the target's list of businesses. Where a target runs several businesses, `business_graded` names the one the comp was judged against (for Thryv, its small-business software platform in some rows and its digital marketing services in others). 
+
+```{python}
+#| label: tbl-sheet-preview
+#| tbl-cap: "Above are the first rows of Kethan's round 4 tab, with the score computed from his answers added at the end. Kethan used Diamond Hill as a comp for RMR, but he answered no to both product and customers, so the formula scores it not a peer. This shows why the overall call is kept apart from the score"
+F.md(f.tbl_sheet_preview())
+```
+
+## Why reviewer agreement comes first {#sec-agreement}
+
+Every number in our results is a comparison against these labels, so the results are only as good as our reviewers' agreement. If two careful reviewers can't agree on whether a pair is a comp, there's no way to tell whether a model got it right either. So before tuning anything, we settled on one definition of a comp that different people apply the same way. From there, the labels became our north star: improving the model means getting its comp profiles closer to the ones our reviewers would pick, for the reasons the rubric spells out.
+
+Before rubric v3, we didn't have that. On the `{python} f.bm_pairs` pairs that both Barbara (on the old 0/1/2 form) and Matthew (on rubric v2's yes/no questions) labelled, they agreed on whether a pair was a peer `{python} f.bm_peer_agreement` of the time, a Cohen's kappa of only `{python} f.bm_kappa_peer` (kappa corrects raw agreement for the agreement expected by chance). Most of the gap sat in one kind of pair: Matthew answered product no, customers yes on `{python} f.matthew_prodno_custyes` of them, and Barbara split those `{python} f.bm_prodno_custyes_barbara1` adjacent and `{python} f.bm_prodno_custyes_barbara0` not a peer (@tbl-bm-crosstab). The old customers question counted a shared industry or a shared payer as a yes, which is the wording rubric v3 tightened. The two used different forms, so this kappa mixes the person and the rubric.
 
 ```{python}
 #| label: tbl-bm-crosstab
-#| tbl-cap: "CAPTION TODO"
+#| tbl-cap: "Before rubric v3: Matthew's rubric v2 answers (rows) against Barbara's old 0/1/2 grades (columns), on the pairs both of them labelled."
 Markdown(f.tbl_bm_crosstab().to_markdown(index=False))
+```
+
+On rubric v3, Matthew and Barbara answered the same questions on `{python} f.v3_pairs` pairs, and their kappa rose to `{python} f.v3_kappa_peer` on peer and `{python} f.v3_kappa_direct` on direct peer (@tbl-v3-agreement). The product and customers questions stayed the hardest (kappa `{python} f.v3_kappa_product` and `{python} f.v3_kappa_customers`), and they're also the ones reviewers most often marked as unsure.
+
+```{python}
+#| label: tbl-v3-agreement
+#| tbl-cap: "Rubric v3: Matthew against Barbara on each question and on the outcomes derived from them, with raw agreement, Cohen's kappa, each reviewer's yes rate and the answers marked unsure."
+Markdown(f.tbl_v3_agreement().to_markdown(index=False))
 ```
 
 ## The labels {#sec-labels}
 
-**Labels by round**
+Matthew and Barbara each answered all `{python} f.rubric_scored_pairs` scored pairs on the rubric v3 sheet. Round 4, filled by Kethan and Riya under the newer wording, added `{python} f.r4_new` new pairs and re-checked `{python} f.r4_recheck` pairs that had been tie-broken. That's `{python} f.human_pair_reviews` human reviews of a pair in all, giving `{python} f6.labels_pairs` labelled pairs, `{python} f6.labels_direct` of them direct peers (@tbl-labels-by-round).
 
 ```{python}
+#| label: tbl-labels-by-round
+#| tbl-cap: "Labels by round: direct peers, adjacent peers and pairs that are not a peer."
 F.md(f6.tbl_labels_by_round())
 ```
 
-**How each outcome was decided (agreed, majority of four, GPT-Terra tie-break)**
+On the new pairs, the outcome stands where Kethan and Riya agree, and GPT-5.6 Terra, an LLM-as-a-judge (LaaJ), breaks a split. It answered the same overall call and four questions on every pair, under the same guide and rulings, without seeing the reviewers' answers. We understand that LaaJ isn't usually used this way. It's normally there to grade at a scale that human reviewers can't reach, but we chose to experiment with it as a tie-breaker because it comes from a different model family than the similarly powerful Claude models that select our comps, so its vote is less likely to share their blind spots. 
+
+In any case, across all the labels, it decided `{python} f6.labels_tiebreak_direct` of the `{python} f6.labels_pairs` direct-peer outcomes and `{python} f6.labels_tiebreak_peer` of the peer outcomes, and humans settled the rest (@tbl-labels-sources). Where the humans agreed, it matched them on direct peer `{python} f6.judge_agree_direct` of the time (kappa `{python} f6.judge_kappa_direct`; @tbl-judge-vs-agreed).
 
 ```{python}
+#| label: tbl-labels-sources
+#| tbl-cap: "How each outcome was decided: agreed, majority of four, or a GPT-Terra tie-break."
 F.md(f6.tbl_labels_sources())
 ```
 
-**Round 4 picks: on the selector's list vs B3 ranks 11-15**
-
 ```{python}
-F.md(f6.tbl_labels_on_list())
-```
-
-**Reviewer agreement, round 4 (Kethan vs Riya)**
-
-```{python}
-F.md(f6.tbl_labels_agreement())
-```
-
-**GPT-Terra against the agreed human labels**
-
-```{python}
+#| label: tbl-judge-vs-agreed
+#| tbl-cap: "GPT-Terra against the agreed human labels."
 F.md(f6.tbl_judge_vs_agreed())
 ```
 
-**Re-checked pairs: v3_final score (rows) vs new score (columns)**
+On the re-checks, the majority of all four reviewers decides. Riya's `business_graded` column held her 0/1/2 grades instead of a business, so we used the score computed from her answers. Kethan and Riya agreed with each other more than Matthew and Barbara had (kappa `{python} f6.r4_kappa_direct` on direct peer; @tbl-labels-agreement), and `{python} f6.recheck_same` of the `{python} f.r4_recheck` re-checks kept their earlier score (@tbl-labels-recheck). Of the `{python} f6.r4_off_list` new pairs taken from below the selector's list (B3 ranks 11-15), `{python} f6.r4_off_list_direct` were direct peers (@tbl-labels-on-list).
 
 ```{python}
+#| label: tbl-labels-agreement
+#| tbl-cap: "Reviewer agreement in round 4, Kethan against Riya."
+F.md(f6.tbl_labels_agreement())
+```
+
+```{python}
+#| label: tbl-labels-recheck
+#| tbl-cap: "Re-checked pairs: the v3_final score (rows) against the new score (columns)."
 F.md(f6.tbl_labels_recheck())
 ```
+
+```{python}
+#| label: tbl-labels-on-list
+#| tbl-cap: "Round 4 picks: on the selector's list against B3 ranks 11-15."
+F.md(f6.tbl_labels_on_list())
+```
+
+::: {.era-divider}
+[[↑]{aria-hidden="true"} v2: our current method]{.era-label}
+
+[[↓]{aria-hidden="true"} v0: our 10/28 note to Aziz, quoted as written]{.era-label}
+:::
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), sections 6 and 7.
      Not edited: the wording and numbers are the note's own, so check.py does not look for typed numbers in an

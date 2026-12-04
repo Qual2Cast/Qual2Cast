@@ -11,13 +11,13 @@ from facts import ch2_data as f
 Results as of `{python} F.AS_OF`.
 :::
 
-Every result on this site is measured on public companies that stand in for private ones. A private company does not publish its value, so an estimate of it has nothing to be checked against. A public company's EV/EBITDA multiple is known, which lets us hide it, estimate it from comps, and then score the estimate (@sec-intro). This chapter describes those companies: which ones we keep, how we divide them, and what text we collect about each.
+Every result on this site is measured on public companies standing in for private ones. A private company doesn't publish its value, so there'd be nothing to check our estimate against. With a public company we know the EV/EBITDA multiple, so we can hide it, estimate it from comps, and see how close we got. Below, we go over which companies made the cut and what we collected on each one.
 
 ## From the supplied list to the universe
 
-Aziz Lookman supplied a list of `{python} f.n_supplied` public companies. His recipe sets three conditions for a company to take part, whether as a target or as a comp: a US headquarters, an industry code on the target list, and an EV/EBITDA multiple between `{python} f.ev_ebitda_min` and `{python} f.ev_ebitda_max`. The first two remove no one. The list arrived already meeting them: all `{python} f.n_us_hq` companies are headquartered in the United States and carry a listed industry code.
+Aziz Lookman supplied a list of `{python} f.n_supplied` public companies. His recipe sets three conditions for a company to take part, whether as a target or as a comp: a US headquarters, an industry code on the target list, and an EV/EBITDA multiple between `{python} f.ev_ebitda_min` and `{python} f.ev_ebitda_max`. The first two don't actually remove anyone, since the list came in already meeting them: all `{python} f.n_us_hq` companies are headquartered in the United States and carry a listed industry code.
 
-The range on the multiple is the only filter that changes the list. It comes from the recipe and removes extreme multiples. It drops `{python} f.n_dropped_multiple` companies, `{python} f.n_dropped_above` above the range and `{python} f.n_dropped_below` below it, and leaves `{python} f.n_universe` companies across `{python} f.n_sic2` two-digit SIC industry codes (@tbl-funnel). We call these companies the universe. The same set serves as both targets and comps.
+So the multiple range is the only filter that does anything. It's there to throw out extreme multiples, and it drops `{python} f.n_dropped_multiple` companies (`{python} f.n_dropped_above` above the range and `{python} f.n_dropped_below` below it), which leaves `{python} f.n_universe` companies across `{python} f.n_sic2` two-digit SIC industry codes (@tbl-funnel). We call these companies the universe, and the same set serves as both targets and comps.
 
 ```{python}
 #| label: tbl-funnel
@@ -46,11 +46,23 @@ For a private target, the method may use only what the company says about itself
 
 The text is then cleaned by rule. Financial figures, stock-market language and figures about the company's own size are removed, so that no financial information reaches the steps that find comps. Every removal is logged with its reason, and the original text is kept.
 
-Of the `{python} f.n_universe` companies in the universe, `{python} f.n_web_text` have usable text, with a median of `{python} f.web_words_median` words per company. The other `{python} f.n_web_no_text` have none, because the site blocks automated access, leads only to an investor-relations site, or leaves nothing after cleaning. @sec-describing explains how the text is used and what happens for a company without it.
+Of the `{python} f.n_universe` companies in the universe, `{python} f.n_web_text` have usable text, with a median of `{python} f.web_words_median` words per company. The other `{python} f.n_web_no_text` have none, because the site blocks automated access, leads only to an investor-relations site, or leaves nothing after cleaning. The next chapter explains how the text is used and what happens for a company without it.
 
 ## What is kept out
 
-EV/EBITDA has two roles in this project and no others. It sets the range that defines the universe, and it is the answer that estimates are scored against. It is never an input to finding comps: the financial columns are separated from the company information as soon as the list is read, and they are kept in their own table. Valuation error is reported once, in @sec-results.
+EV/EBITDA only shows up in two places in this project: it sets the range that defines the universe, and it's the answer we score estimates against. It never goes into finding comps. The financial columns get split off from the company information as soon as the list is read, and they live in their own table. Valuation error is reported in the final check (@sec-holdout). In the end, EV/EBITDA is secondary to the problem we're actually trying to solve, which is finding the right comps for a given target. Even in the real world, it's rare for a set of public comps to match a target's valuation without any adjustments.
+
+<!-- Michael's own words (2026-12-03): the data has not changed since v0. -->
+::: {.callout-note title="Overall Takeaway"}
+The data described here has stayed the same since v0. Later versions changed how companies are described and matched
+but not which companies or text we use.
+:::
+
+::: {.era-divider}
+[[↑]{aria-hidden="true"} v2: our current method]{.era-label}
+
+[[↓]{aria-hidden="true"} v0: our 10/28 note to Aziz, quoted as written]{.era-label}
+:::
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), section 1. Not
      edited: the wording and numbers are the note's own, so check.py does not look for typed numbers in an .excerpt. -->
@@ -74,3 +86,5 @@ From this pool of public companies:
 
 **Table 1.1: Targets** - Beyond accounting for the diversity of companies operating multiple businesses, our selection of the targets above focuses on established businesses (i.e. landscaping or employee-management software) where the primary consideration is management’s ability to operate and grow the company. This aligns with the buyout investment approach you described in our very first meeting. See the full list: [11/1 Deliverable Tables](https://docs.google.com/spreadsheets/d/1V-Jkh3kZOTWEpwIP6TSeisFrxs8DyZZP5qWwL1VRE0Q/edit?usp=sharing)
 :::
+
+

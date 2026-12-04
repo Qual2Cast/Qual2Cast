@@ -1,18 +1,18 @@
 # How to reproduce {#sec-reproduce}
 
-Everything behind this book is in one public repository: [github.com/Qual2Cast/Qual2Cast](https://github.com/Qual2Cast/Qual2Cast). It holds the code, the saved model answers, the reviewer sheets, the result tables, and this site. This page says where each thing is and how to rebuild it.
+Everything behind this book is in one public repository: [github.com/Qual2Cast/Qual2Cast](https://github.com/Qual2Cast/Qual2Cast). It holds the code, the saved model answers, the reviewer sheets, the result tables, and this site. Here's where everything lives and how to rebuild it.
 
 ## Where things are
 
 The current method is in the `v2/` folder. It has ten components, numbered in pipeline order: the universe, the company profiles, B3 retrieval, the selector, agent grading, the labels, the tie-break judge, valuation, analysis and the final holdout. Each component folder has a README, one notebook named after the component, a `scripts/` folder and tests. Start with `v2/EVAL_METHOD.md`, which says how the rubric, the labels, the facets and the X-learner fit together, and then read `v2/00_overview.ipynb`.
 
-Earlier rounds are records, and nobody edits them: `v0/` and `v1/` hold the first two methods, `v1a/` is v1 reorganized by component, and `pre-v0/` holds the exploratory work from before the first method. The book quotes v0 from the team's note of late October and covers v2, so v1 has no chapter of its own (@sec-intro).
+Earlier rounds are records, and nobody edits them: `v0/` and `v1/` hold the first two methods, `v1a/` is v1 reorganized by component, and `pre-v0/` holds the exploratory work from before the first method. The book quotes v0 from the team's note of late October and covers v2, so v1 has no chapter of its own.
 
 The company list from Rational AI is in `data-local/snapshots/`. `data_manifest.json` lists every version of the list and the script that made it. Code reads the snapshot that this file names, and nobody edits a snapshot by hand.
 
-Every result is in `outputs-local/`. From v2 on, the whole output folder is committed, with the raw model answers, the logs and the caches. Nothing needs to be rerun to check a number. Earlier versions commit their tables only. A replaced file moves to a `history/` folder, and no file is overwritten.
+Every result is in `outputs-local/`. From v2 on, we commit the whole output folder, raw model answers, logs and caches included, so you don't have to rerun anything to check a number. Earlier versions only commit their tables. When a file gets replaced, the old one moves to a `history/` folder instead of being overwritten.
 
-`v2/current.toml` names the run that each number comes from. To make a new run current, change its line there and add a dated note to the component's changelog. No script hard-codes a run.
+`v2/current.toml` says which run each number comes from. To make a new run current, change its line there and add a dated note to the component's changelog. Scripts read the run from that file, so none of them hard-code one.
 
 `PROJECT_STATE.md` is the running summary of what was done and decided, newest first. `conversations/` holds a dated handoff for each working session.
 

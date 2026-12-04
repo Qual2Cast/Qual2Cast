@@ -11,7 +11,7 @@ from facts import ch3_describing as f
 Results as of `{python} F.AS_OF`.
 :::
 
-To find comps for a target, every company first has to be described in the same terms. We build two descriptions for each company in the universe (@sec-data), both from its name and website: a profile of `{python} f.n_facets` business-model facets, and a set of yes/no questions that we call tags and traits. The facets are what the method compares when it looks for comps (@sec-finding). The tags and traits are newer, and are used to study what makes two companies peers.
+To find comps for a target, every company first has to be described in the same terms. We build two descriptions for each company in the universe, both from its name and website: a profile of `{python} f.n_facets` business-model facets, and a set of yes/no questions that we call tags and traits. The facets are what the method compares when it looks for comps (@sec-finding). The tags and traits are newer, and are used to study what makes two companies peers.
 
 ## The facets
 
@@ -19,7 +19,7 @@ A facet is one characteristic of a business model. Together, the `{python} f.n_f
 
 The list came from the team. Sub-teams each drafted a set of facets from the fields that financial databases use to describe companies, and we kept the ones the drafts had in common.
 
-All of the facets are filled for every company, but not all of them are used to find comps: company size is left out, and a sub-sector facet is added. Both choices are part of how comps are found (@sec-finding).
+All of the facets are filled for every company, but not all of them are used to find comps: company size is left out, and a sub-sector facet is added. Both choices are part of how comps are found.
 
 ```{python}
 #| label: tbl-facets
@@ -31,20 +31,20 @@ Markdown(f.facets_table().to_markdown(index=False))
 
 A language model, Claude Sonnet, fills the facets, one company at a time. It never sees industry codes, tickers or financial fields, and it is told not to write financial figures. Each company goes through up to three steps.
 
-1. **Answer from knowledge.** The model is given only the company's name and website address. It first says whether it knows the company. If it does, it fills each facet from what it knows. If it does not, every facet is set to unknown, so that nothing is guessed from the name.
-2. **Fill gaps from the website.** A company with any unknown facet gets a second call that includes the website text we saved (@sec-data). Every line of that text carries a label, and the model must cite the lines it used. Only the facets that were unknown are taken from this call, so page text fills gaps and never replaces what the model knew. For a company the model does not know, the pages are all it may use.
-3. **Check the business split.** A company that runs unrelated businesses gets one profile per business. For these companies a third call checks each business against the saved pages, because what the model knows about a company's structure can be out of date. A business the pages do not show is removed.
+1. Answer from knowledge. The model is given only the company's name and website address. It first says whether it knows the company. If it does, it fills each facet from what it knows. If it does not, every facet is set to unknown, so that nothing is guessed from the name.
+2. Fill gaps from the website. A company with any unknown facet gets a second call that includes the website text we saved. Every line of that text carries a label, and the model must cite the lines it used. Only the facets that were unknown are taken from this call, so page text fills gaps and never replaces what the model knew. For a company the model does not know, the pages are all it may use.
+3. Check the business split. A company that runs unrelated businesses gets one profile per business. For these companies a third call checks each business against the saved pages, because what the model knows about a company's structure can be out of date. A business the pages do not show is removed.
 
 Every value records its source. `{python} f.facet_share_model` of the values with a recorded source come from the model's own knowledge. `{python} f.n_facet_values_web` values, spread over `{python} f.n_facet_web_companies` companies, cite the website. `{python} f.n_facet_unknown` values remain unknown, which the model may answer only when it does not know and the pages do not say. The prompt and the raw answer of every call are kept.
 
 ## Checking the facets by hand
 
-A filled facet is not necessarily a correct one, so we checked a sample by hand. The steps were:
+Just because a facet is filled doesn't mean it's right, so we checked a sample by hand:
 
-1. **Sample.** We took a sample of companies and the facet values a model had filled for them.
-2. **Look up.** For each value, a reviewer read the company's website and, where the site did not settle the question, other public sources.
-3. **Label.** The reviewer gave the value one of these labels: correct, partly correct, outdated, wrong, or can't tell.
-4. **Build a benchmark.** The labelled sheet was converted into a file that scores any automated checker with one command. It reports how many facets the checker could rule on, how often it agreed with the reviewers, how many real problems it caught, and how many false alarms it raised.
+1. Sample. We took a sample of companies and the facet values a model had filled for them.
+2. Look up. For each value, a reviewer read the company's website and, where the site did not settle the question, other public sources.
+3. Label. The reviewer gave the value one of these labels: correct, partly correct, outdated, wrong, or can't tell.
+4. Build a benchmark. The labelled sheet was converted into a file that scores any automated checker with one command. It reports how many facets the checker could rule on, how often it agreed with the reviewers, how many real problems it caught, and how many false alarms it raised.
 
 Three of us did the labelling. Our 10/28 note, quoted at the end of this chapter, reports what we found. Company size had the most errors. The labels describe an earlier fill by a smaller model, so they show where facets tend to go wrong and not how accurate the current fills are.
 
@@ -52,11 +52,11 @@ Three of us did the labelling. Our 10/28 note, quoted at the end of this chapter
 
 Hand checking does not scale to every company, so we also built an automated checker and tested how much it gains from evidence outside the saved pages. It gathers three kinds of evidence: the saved pages, more pages from the company's own site, and web search results. Sources that a private company would not have, such as investor-relations pages, regulatory filings and market-data sites, are dropped, and so are lines with financial or headcount figures. A model then judges each facet against this evidence and must cite the lines behind each verdict. A verdict without a citation does not count.
 
-Search evidence is used to check the facets, not to write them. It helped in two ways. First, it let the checker rule on more facets and catch more out-of-date values. Most of those were businesses a company had already sold, which the saved pages reveal only when they happen to mention the sale. Second, it led to a dedicated check for sold businesses. For every company, lines about a sale are collected from its pages and from targeted searches, and a correction is applied only when the sale is completed, dated and cited. The corrected profiles are kept as a separate table. The profiles the method uses by default are the uncorrected ones.
+We only use search evidence to check the facets, and it helped in two ways. First, it let the checker rule on more facets and catch more out-of-date values. Most of those were businesses a company had already sold, which the saved pages reveal only when they happen to mention the sale. Second, it led to a dedicated check for sold businesses. For every company, lines about a sale are collected from its pages and from targeted searches, and a correction is applied only when the sale is completed, dated and cited. We keep the corrected profiles in a separate table, and the method still uses the uncorrected ones by default.
 
-The checker still misses most of the problems the reviewers found, so it supports the hand check and does not replace it. Its measured performance is in the quoted note.
+That said, the checker still misses most of the problems our reviewers found, so we'd still want a person doing the hand check. Its measured performance is in the quoted note at the end of this chapter.
 
-## Tags and traits
+## Tags and traits {#sec-tags-traits}
 
 The second description is a set of questions with three possible answers: yes, no or unknown. `{python} f.n_tags` of them are tags and `{python} f.n_traits` are traits (@tbl-traits).
 
@@ -66,7 +66,7 @@ The traits were written in two rounds. The second followed from the first: the m
 
 The same model answers these questions in separate calls, from the company's name, its website address and an excerpt of the saved website text. It may also use what it knows. A company with several businesses answers for the larger one, and unknown is used only when the answer cannot be told. All `{python} f.n_traits_filled` companies have answers for both rounds. The model said it knew `{python} f.n_trait_known` of them, and `{python} f.n_trait_pages` of the prompts included text from the company's saved pages. No trait is unknown for more than `{python} f.trait_unknown_max` of companies (@fig-trait-rates).
 
-Tags and traits are not used to find comps. They are tested as explanations of what makes a good comp, and @sec-results reports what that test found.
+Tags and traits are not used to find comps. They are tested as explanations of what makes a good comp, and @sec-exp-traits reports what that test found.
 
 ```{python}
 #| label: tbl-traits
@@ -83,7 +83,13 @@ fig = f.trait_rates_figure()
 
 ## Checking the tags and traits
 
-The tags and traits were checked for stability. Before they were filled for every company, each round was tried on `{python} f.trait_test_n` companies, filled twice. A question is useful only if the model gives the same answer both times, so we set a rule before the full fill: a question whose answer flips for more than `{python} f.trait_keep_flip_max` of companies, or is unknown for more than `{python} f.trait_keep_unknown_max`, is reworded or dropped. Every question passed. The most any question flipped was `{python} f.trait_flips_max` of the `{python} f.trait_test_n` companies, and across all questions `{python} f.trait_flip_share` of the answers compared differed between the two fills. No question had more than `{python} f.trait_test_unknown_max` unknown. This test shows that the answers are stable. It does not show that they are correct.
+The tags and traits were checked for stability. Before they were filled for every company, each round was tried on `{python} f.trait_test_n` companies, filled twice. A question is useful only if the model gives the same answer both times, so we set a rule before the full fill: a question whose answer flips for more than `{python} f.trait_keep_flip_max` of companies, or is unknown for more than `{python} f.trait_keep_unknown_max`, is reworded or dropped. Every question passed. The most any question flipped was `{python} f.trait_flips_max` of the `{python} f.trait_test_n` companies, and across all questions `{python} f.trait_flip_share` of the answers compared differed between the two fills. No question had more than `{python} f.trait_test_unknown_max` unknown. Keep in mind, this only tells us the model answers the same way twice; whether those answers are right is a separate check.
+
+::: {.era-divider}
+[[↑]{aria-hidden="true"} v2: our current method]{.era-label}
+
+[[↓]{aria-hidden="true"} v0: our 10/28 note to Aziz, quoted as written]{.era-label}
+:::
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), sections 2, 3, 5
      and 8; Figure 5.1 is the note's own image. Not edited: the wording and numbers are the note's own, so check.py does

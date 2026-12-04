@@ -4,47 +4,65 @@
 #| include: false
 from facts import common as F
 from facts import ch1_intro as f
+from facts import ch6_results as f6
 ```
 
 ::: {.as-of}
 Results as of `{python} F.AS_OF`.
 :::
 
-::: {.prose-todo}
-**To write** · draft owner: Michael (assignments are open, see `site/README.md`)
-
-Scope: the problem (valuing a private company), what a comp is, and our answer in a paragraph. The focus is
-whether comp B matches target A; EV/EBITDA is context, reported once in @sec-results.
-
-Facts available:
-
-- `f.n_supplied` = `{python} f.n_supplied`: companies supplied
-- `f.n_universe` = `{python} f.n_universe`: companies kept (the universe)
-- `f.n_training` = `{python} f.n_training`: training companies (comp pool and development targets)
-- `f.n_holdout` = `{python} f.n_holdout`: holdout companies
-- `f.n_facets` = `{python} f.n_facets`: general facets per company
-- `f.n_traits` = `{python} f.n_traits`: economic traits per company (E1-E10)
-- `f.n_labelled_pairs` = `{python} f.n_labelled_pairs`: target-comp pairs graded by at least one reviewer (in-universe comps only)
-- `f.n_labelled_targets` = `{python} f.n_labelled_targets`: targets in those pairs
-- `f.n_labelled_twice` = `{python} f.n_labelled_twice`: of those pairs, graded by two or more reviewers
-- `f.n_reviewers` = `{python} f.n_reviewers`: reviewers
-
-Figures available:
-
-- @fig-pipeline: the pipeline's components (Mermaid; node labels are component names only)
-:::
+The basic question we are trying to tackle in Qual2Cast is: "If we are given some target A, can we use qualitative information to determine if company B is a good comp?" Comparables, or "comps," are companies that are similar to the target and help us learn what the market knows about it. Finding comps for a private company is difficult because so little information is available on it (no stock prices, quarterly filings, etc.).
 
 ```{mermaid}
 %%| label: fig-pipeline
-%%| fig-cap: "CAPTION TODO"
-flowchart LR
-  accDescr: ALT TODO
-  universe --> profiles --> b3["B3 retrieval"]
-  b3 --> selector
-  b3 --> agent["agent grade"]
-  labels["reviewer labels"] -.-> selector
-  labels -.-> agent
+%%| fig-cap: "The pipeline, grouped by the chapter that covers each step."
+flowchart TB
+  accDescr: Flowchart in five groups, one per chapter. Data: the universe of companies with EV/EBITDA in range leads to the training and holdout split, the website text, and EV/EBITDA, which is held back. Describing a company: the website text feeds the facets and the tags and traits. Finding comps: the training pool and the facets give the B3 list, and the selector and Fiona's agent each pick kept comps from it. Judging comps: reviewer labels. Results: kept comps and reviewer labels give comp quality (direct-peer F1), and kept comps and the held-back EV/EBITDA give the valuation check.
+  subgraph data["Data"]
+    universe["Universe<br/>companies with EV/EBITDA in range"]
+    split["Training and holdout<br/>comps only from training"]
+    web["Website text"]
+    fin["EV/EBITDA<br/>held back"]
+  end
+  subgraph describing["Describing a company"]
+    facets["Facets<br/>compared to find comps"]
+    traits["Tags and traits<br/>to study what makes a peer"]
+  end
+  subgraph finding["Finding comps"]
+    b3["B3 list<br/>candidates from the training pool"]
+    sel["Selector<br/>04a baseline, 02a–02c"]
+    agent["Fiona's agent<br/>rubric v3, one pair at a time"]
+    kept["Kept comps"]
+  end
+  subgraph judging["Judging comps"]
+    labels["Reviewer labels<br/>rubric v3<br/>GPT-Terra breaks ties"]
+  end
+  subgraph results["Results"]
+    f1["Comp quality<br/>direct-peer F1"]
+    val["Valuation check<br/>median comp EV/EBITDA vs actual"]
+  end
+  universe --> split
+  universe --> web
+  universe --> fin
+  web --> facets
+  web --> traits
+  split --> b3
+  facets --> b3
+  b3 --> sel
+  b3 --> agent
+  sel --> kept
+  agent --> kept
+  kept --> f1
+  labels --> f1
+  kept --> val
+  fin --> val
 ```
+
+To answer this question, we started with `{python} f.n_supplied` public companies and kept `{python} f.n_universe` of them. Using public companies let us treat each one as if it were private and still check our answers. This is because a company’s EV/EBITDA is known so we can hide it, estimate it from our comps, and see how close we can get. We then split the `{python} f.n_universe` companies, within each industry, into `{python} f.n_training` training companies and `{python} f.n_holdout` holdout companies. Comps are only ever drawn from the training companies, which are also the targets we developed the method on. The holdout companies are never anyone's comp: they were used only once, at the very end, as targets for a final check. For each company, an LLM builds a profile with `{python} f.n_facets` general facets and `{python} f.n_traits` economic traits based on known information. We used these profiles to find candidates and then ranked and graded them. We also had some teammates grade `{python} f.n_labelled_pairs` target comp pairs by hand so we could measure how well the system's choices hold up.
+
+In any case, our method is able to find comps for the target to a reasonable degree: on the `{python} f6.cov_chk_targets` labelled targets held back while we tuned it, our pinned agent keeps `{python} f6.cov_chk_agent_recall` of the direct peers on a target's candidate list, and `{python} f6.cov_chk_agent_precision` of the comps it keeps are direct peers (both averaged over targets; @sec-coverage). However, matched comps don't give a better estimate of what the company is worth (a theme we will constantly reinforce in our writeup), and some targets have almost no true peers in our list. 
+
+The rest of the site goes through each step in more detail, in the order we built them.
 
 <!-- Michael's own words (2026-11-25), grammar corrected with his permission: why v1 gets little space in this book. -->
 ::: {.callout-note}

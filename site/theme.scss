@@ -230,6 +230,15 @@ main.content {
   margin-block-end: 0;
 }
 
+// Pages with no "Results as of" line (Acknowledgements, the appendices) keep the same hairline and gap under the
+// title that the .as-of line gives the chapters, so their text does not sit right under the heading. The home page's
+// book title block is followed by the Introduction's own section and as-of line, so it is left out.
+#title-block-header:not(:has(+ .as-of)):not(:has(+ section)) {
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid $q2c-rule-strong;
+  margin-block-end: 2.25rem;
+}
+
 #title-block-header h1.title,
 main.content section.level1 > h1 {
   font-family: $q2c-head;
@@ -372,6 +381,34 @@ main.content section.level1 > h1 > .header-section-number {
   li {
     margin: 0.2rem 0;
   }
+}
+
+// ---- Version divider: where a chapter's v2 content ends and the quoted v0 note begins -------------------------------
+// Two labels from the page itself (no generated text) on either side of a double ink rule, across the body width.
+
+.era-divider {
+  margin: 5rem 0 0;
+
+  p {
+    margin: 0;
+  }
+
+  .era-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: $q2c-ink;
+  }
+
+  > p:first-child {
+    padding-bottom: 0.6rem;
+    border-bottom: 3px double $q2c-ink;
+    margin-bottom: 0.6rem;
+  }
+}
+
+.era-divider + .excerpt {
+  margin-top: 1.75rem;
 }
 
 // ---- Excerpts: a dated team document quoted word for word (the 10/28 note), on a hairline -----------------------
