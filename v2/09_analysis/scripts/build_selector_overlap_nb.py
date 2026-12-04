@@ -313,20 +313,10 @@ ax.set_title("Checking-half records")
 plt.tight_layout(); plt.show()
 """)
 
-md("### 7b. Both halves together (67 targets): the unchanged prompt against the variants recorded on the checking half")
+md("### 7b. Both halves together (67 targets): Fiona's agent and the unchanged prompt against the variants "
+   "recorded on the checking half (the agent: its one tuning and one checking run together)")
 code("""
-allt = H["tuning"] + H["checking"]
-rows = [{"prompt": "04a unchanged", "run": n, **so.score_both(r_["keeps"], labs, allt)}
-        for n, r_ in rs.items() if r_["kind"] == "unchanged"]
-for v in ("2026-12-02b", "2026-12-02c"):
-    B = paths.out("04_selection") / f"b3_selector_candidates_{v}_claude-cli_claude-sonnet-5-5_{{}}_run{{}}"
-    for i in (1, 2, 3):
-        files = [Path(str(B).format(h, i)) / "tables" / "judgments.csv" for h in ("tuning", "checking")]
-        if not all(f.exists() for f in files):
-            continue
-        k = pd.concat([progress.read_keeps(so.keeps_from_judgments(f.parent.parent)) for f in files])
-        rows.append({"prompt": v[-3:], "run": f"run{i}", **so.score_both(k, labs, allt)})
-both = pd.DataFrame(rows)
+both = so.both_halves_table(rs, labs)
 display(both[["prompt", "run", "kept", "unlabelled_kept", "coverage", "direct_precision", "direct_recall", "direct_f1",
               "peer_recall"]].round(3))
 display(both.groupby("prompt")[["direct_precision", "direct_recall", "direct_f1", "peer_recall"]].mean().round(3))

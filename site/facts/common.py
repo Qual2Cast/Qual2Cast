@@ -107,3 +107,24 @@ def write_csv(path: Path) -> None:
             f = REGISTRY[name]
             files = ";".join(PINS[p.strip()]["path"] for p in f.source.split("+"))
             w.writerow([name, str(f), repr(f.value), f.source, files, AS_OF])
+
+
+def md(df, index: bool = False, digits: int = 3):
+    """A table for a page, as Markdown: numbers to `digits` decimals (whole-number columns as integers), a missing
+    value as a dash, numbers right-aligned. The tables of v2/09_analysis/selector_overlap.ipynb use it."""
+    import pandas as pd
+    from IPython.display import Markdown
+
+    d = df.reset_index() if index else df.copy()
+    align = []
+    for c in d.columns:
+        s = d[c]
+        if pd.api.types.is_bool_dtype(s) or not pd.api.types.is_numeric_dtype(s):
+            d[c] = s.map(lambda x: "–" if x is None or (isinstance(x, float) and x != x) else str(x))
+            align.append("left")
+            continue
+        s = s.round(digits)                     # as the notebook rounds (pandas), then printed at that precision
+        whole = s.dropna().eq(s.dropna().round()).all()
+        d[c] = s.map(lambda x: "–" if pd.isna(x) else (f"{int(round(x)):,}" if whole else f"{x:.{digits}f}"))
+        align.append("right")
+    return Markdown(d.to_markdown(index=False, disable_numparse=True, colalign=align))

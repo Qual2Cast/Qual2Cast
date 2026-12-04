@@ -547,6 +547,41 @@ main.content table.table td.q2c-short {
   white-space: nowrap;
 }
 
+// The pinned setup and the baseline, marked in every table (rows tagged by _plates.html): a tint and a bar on the
+// left edge, accent for the pinned setup, ink for the baseline; the row's name in bold.
+main.content table.table tbody tr.q2c-row-pinned > * {
+  background: color-mix(in srgb, var(--q2c-accent) 10%, #{$q2c-paper});
+}
+
+main.content table.table tbody tr.q2c-row-baseline > * {
+  background: color-mix(in srgb, #{$q2c-ink} 6%, #{$q2c-paper});
+}
+
+main.content table.table tbody tr.q2c-row-pinned > :first-child {
+  box-shadow: inset 3px 0 0 var(--q2c-accent);
+}
+
+main.content table.table tbody tr.q2c-row-baseline > :first-child {
+  box-shadow: inset 3px 0 0 #{$q2c-ink-2};
+}
+
+// the cell that names the setup (set by _plates.html), wherever it sits in the row
+main.content table.table tbody td.q2c-row-name {
+  font-weight: 600;
+}
+
+// A table wider than the text column scrolls sideways inside its box (added by _plates.html), so it stops at the
+// column's edge and never runs under the table of contents.
+.q2c-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+
+  > table.table {
+    margin-bottom: 0;
+  }
+}
+
 // On phones a wide table keeps one line per row and scrolls sideways inside its plate.
 @media (max-width: 767.98px) {
   main.content table.table td {

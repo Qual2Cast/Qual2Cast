@@ -10,99 +10,113 @@ from facts import ch6_results as f
 Results as of `{python} F.AS_OF`.
 :::
 
-::: {.prose-todo}
-**To write** · draft owners: Kethan and Michael (assignments are open, see `site/README.md`)
+## Setups compared {#sec-setups}
 
-Scope: the improvement ledger (precision and recall against reviewer labels), what separates peers from non-peers
-(the trait X-learner), and valuation error reported once, as context.
+Below, we basically have three different models we're comparing against (**04, 02, and Fiona's Agent**).
 
-Facts available:
+- We start with 04A, which is our baseline. It begins with our filter from B3, and from there, the agent can do one Sonnet call to see whether the candidate is good or bad. It's a very primitive method of selecting for a comp profile, but you can learn about how we developed it in @sec-finding.
+- On the 02 models-- those are basically prompt variants of 04A that essentially map the selector's criterion to analogous selection approaches derived from our rubric/judging criterion (@sec-judging). Though, none of these variants can see the entire rubric v3 and they make the overall call in one pass.
+- Lastly we have Fiona's Agent, which takes in our rubric guidelines directly and does separate agent calls to check for each of the four questions (extra instructions on if the target-comp pairs have the same product, same buyers, same revenue model, same chain step). Then, we have an additional Sonnet call at the end to consolidate the results of the guidline's rulings and make the overall peer determination.
 
-- `f.ledger_cohort` = `{python} f.ledger_cohort`: label set the ledger facts are scored on
-- `f.ledger_pairs` = `{python} f.ledger_pairs`: labelled pairs in that set
-- `f.ledger_targets` = `{python} f.ledger_targets`: labelled targets in that set
-- `f.ledger_b3_peer_precision` = `{python} f.ledger_b3_peer_precision`, `f.ledger_b3_peer_recall` = `{python} f.ledger_b3_peer_recall`: B3 list, any peer, precision / recall (target means)
-- `f.ledger_b3_direct_precision` = `{python} f.ledger_b3_direct_precision`, `f.ledger_b3_direct_recall` = `{python} f.ledger_b3_direct_recall`: B3 list, direct peer
-- `f.ledger_selector_peer_precision` = `{python} f.ledger_selector_peer_precision`, `f.ledger_selector_peer_recall` = `{python} f.ledger_selector_peer_recall`: selector, any peer
-- `f.ledger_selector_direct_precision` = `{python} f.ledger_selector_direct_precision`, `f.ledger_selector_direct_recall` = `{python} f.ledger_selector_direct_recall`: selector, direct peer
-- `f.ledger_agent_ge1_peer_precision` = `{python} f.ledger_agent_ge1_peer_precision`, `f.ledger_agent_ge1_peer_recall` = `{python} f.ledger_agent_ge1_peer_recall`: agent grade ≥ 1, any peer
-- `f.ledger_agent_ge1_direct_precision` = `{python} f.ledger_agent_ge1_direct_precision`, `f.ledger_agent_ge1_direct_recall` = `{python} f.ledger_agent_ge1_direct_recall`: agent grade ≥ 1, direct peer
-- `f.ledger_agent_2_peer_precision` = `{python} f.ledger_agent_2_peer_precision`, `f.ledger_agent_2_peer_recall` = `{python} f.ledger_agent_2_peer_recall`: agent grade 2, any peer
-- `f.ledger_agent_2_direct_precision` = `{python} f.ledger_agent_2_direct_precision`, `f.ledger_agent_2_direct_recall` = `{python} f.ledger_agent_2_direct_recall`: agent grade 2, direct peer
-- `f.trait_large_customers_direct` = `{python} f.trait_large_customers_direct` (`f.trait_large_customers_direct_ci` = `{python} f.trait_large_customers_direct_ci`): large customers, direct-peer lift (95% interval), round 1
-- `f.trait_large_customers_peer` = `{python} f.trait_large_customers_peer` (`f.trait_large_customers_peer_ci` = `{python} f.trait_large_customers_peer_ci`): large customers, peer lift, round 1
-- `f.trait_large_customers_findings` = `{python} f.trait_large_customers_findings`: large customers, tests that are findings (BH q ≤ 0.10)
-- `f.trait_mission_critical_direct` = `{python} f.trait_mission_critical_direct` (`f.trait_mission_critical_direct_ci` = `{python} f.trait_mission_critical_direct_ci`): mission-critical, direct-peer lift, round 2
-- `f.trait_mission_critical_peer` = `{python} f.trait_mission_critical_peer` (`f.trait_mission_critical_peer_ci` = `{python} f.trait_mission_critical_peer_ci`): mission-critical, peer lift, round 2
-- `f.trait_mission_critical_findings` = `{python} f.trait_mission_critical_findings`: mission-critical, tests that are findings
-- `f.trait_r1_findings` = `{python} f.trait_r1_findings`: round 1, findings of all tests
-- `f.trait_r2_findings` = `{python} f.trait_r2_findings`: round 2, findings of all tests
-- `f.trait_r2_unsupported` = `{python} f.trait_r2_unsupported`: round 2 traits too rare to estimate
-- `f.val_targets` = `{python} f.val_targets`: training targets where the selector kept a comp (valuation compared on these)
-- `f.val_err_no_matching` = `{python} f.val_err_no_matching`: no matching, median absolute % error of EV/EBITDA, those targets
-- `f.val_err_b3` = `{python} f.val_err_b3`: B3 list median, same targets
-- `f.val_err_selector` = `{python} f.val_err_selector`: selector-kept comps median, same targets
-- `f.val_gain_selector` = `{python} f.val_gain_selector` (`f.val_gain_selector_ci` = `{python} f.val_gain_selector_ci`): selector's gain on no matching (95% interval)
-- `f.val_training_targets` = `{python} f.val_training_targets`: all training targets
-- `f.val_err_no_matching_all` = `{python} f.val_err_no_matching_all`: no matching on all training targets
+| Setup | Calls | What the model reads | What decides the keep | Where it ran |
+|---|---|---|---|---|
+| B3 list | none | | every candidate kept | the list every setup screens |
+| Selector `2026-11-04a` (baseline) | 1 per target | the target and all its candidates: name, website, facet description; may use what it knows | one good/bad call per candidate. Good: "in the same business as the target, so its multiple says something about the target's". Bad: "a different business, even if it shares an industry label, customers or a technology" | 5 runs; tuning, checking, final check |
+| `2026-12-02a` | 1 per target | as `04a` | the good/bad test replaced by the four rubric v3 questions (product, customers, revenue model, chain step); good = yes to all four, bad = no to any. Without the rubric guide's rulings and worked examples | tuning half only (3 runs) |
+| `2026-12-02b` | 1 per target | as `04a` | `04a` plus one line after "bad": "A candidate is still good when it differs from the target only in niche, sub-segment, sales channel, region or size." (from the error review on the tuning half, `selector_overlap.ipynb` section 8) | tuning, checking (3 runs each) |
+| `2026-12-02c` | 1 per target | as `04a`, plus the full rubric v3 guide (the four questions, the 11-27 rulings, the worked examples) | per candidate: the overall call first ("would you put this candidate in the target's comp set?", not changed after), then the four questions; the overall call decides | tuning, checking as a second look (3 runs each), final check |
+| Fiona's agent (`2026-11-29b`) (pinned) | 1 conversation per pair (about 6.8 per target), up to 4 steps | the same rubric v3 guide; evidence lines from both companies' saved websites; may search the saved site or the web; cites its evidence; no remembered facts | the overall call first, then the four questions; the overall call decides | tuning, checking (1 run each), final check |
 
-Figures available: @tbl-ledger (the ledger), @fig-progress (precision and recall per ledger row), @fig-trait-lift-r1
-(round 1 trait lift), @fig-trait-lift-r2 (round 2 trait lift)
+## Results at a glance {#sec-glance}
+
+Fiona's agent outperformed the baseline on direct-peer F1 in both the tuning half (0.905 vs 0.893) and, more importantly, the checking half (0.885 vs 0.776), where it also beat every one of the baseline's five runs (0.745 to 0.821). F1 measures how well a setup's kept comps match our labels (the reviewers' grades, with the GPT-5.6 Terra LaaJ breaking ties; see @sec-labels). It balances precision (how many of the kept comps are direct peers) against recall (how many of the direct peers were kept).
+
+- **Tuning half** (`{python} f.cov_tun_targets` labelled targets): prompts and settings were tried and chosen on these targets.
+- **Checking half** (`{python} f.cov_chk_targets` labelled targets): held back while tuning; a chosen setup was scored on them once, and nothing was changed after seeing the score.
+- The two halves were split within each industry group and balanced on pairs and grades.
+
+::: {.callout-note title="Where the 67 labelled targets come from"}
+The first 45 targets come from the old dev set (`dev_293`): 5 round-2 targets and 40 round-3 targets, with no overlap.
+
+The other 22 targets came with the 30 extra pairs added on 11-18. Those were training targets the selector kept comps for, none of them already among the 293 pairs, and all 22 of their targets were new. That brought the total to 45 + 22 = 67.
+
+The rubric v3 sheet put all 323 pairs on one form, and Matthew and Barbara graded them. Round 4 added pairs, not targets. Kethan and Riya graded 88 new pairs and re-checked 30, all on the same 67 targets. That gives the 399 pairs in the label tables (@sec-labels).
 :::
 
 ```{python}
-#| label: tbl-ledger
-#| tbl-cap: "CAPTION TODO"
-from IPython.display import Markdown
-Markdown(f.tbl_ledger().to_markdown(index=False))
+F.md(f.tbl_glance())
 ```
+
+## Tuning half: Fiona's agent alone and combined with the selector {#sec-tuning}
+
+The table answers one experimental question: should Fiona's agent be used alone, or combined with a one-call selector? It was built on the tuning half, before we chose what to send to the checking half. The "and/or agent yes" rows combine the saved verdicts of the selector and the agent for each candidate pair, so no new model runs were required. For example, "04a, and agent yes" keeps a candidate only if both the selector and the agent keep it. In this scenario, fewer comps get kept, and precision rises to about 0.98, but recall drops to about 0.81–0.84. "04a, or agent yes" does the opposite: it keeps a candidate if either one keeps it, so recall goes up and precision goes down.
+
+On the tuning half, we don't really see a clear winner. Every F1 in the table falls between 0.887 and 0.912, close to the baseline's own spread from re-running it (0.872 to 0.906; see the noise band in @sec-noise-band). With these tuning numbers, 02b looked best, but when it went to the checking half (@sec-checking), it scored 0.758, below the baseline's 0.776.
 
 ```{python}
-#| label: fig-progress
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
-f.img_progress()
+F.md(f.tbl_agent_combined())
 ```
+
+## Checking half: the records (ledger, cohort `v3_r4_list`) {#sec-checking}
+
+On the checking half, Fiona's agent shows a marked improvement in F1 over the baseline (0.885, against 0.745-0.821 across the baseline's five runs), but at the cost of lower coverage than every baseline run (0.758, against the lowest baseline run at 0.818). **Coverage** is the share of targets for which a setup keeps at least one comp: the agent kept a comp for 25 of the 33 checking targets. Most of that gap is not a miss, though: 7 of the agent's 8 empty targets have no direct peer on their candidate list to find (see @sec-coverage).
 
 ```{python}
-#| label: fig-trait-lift-r1
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
-f.img_trait_lift_r1()
+F.md(f.tbl_checking_records())
 ```
 
-```{python}
-#| label: fig-trait-lift-r2
-#| fig-cap: "CAPTION TODO"
-#| fig-alt: "ALT TODO"
-f.img_trait_lift_r2()
-```
+## Both halves together (67 targets) {#sec-both-halves}
 
-::: {.prose-todo}
-**To write** · draft owners: Kethan and Michael · coverage and precision on targets with no direct peer on their list
-(`v2/09_analysis/selector_overlap.ipynb` section 7c)
+On all 67 targets in the combined pool, we see the same pattern we saw on the checking half (@sec-checking): Fiona's agent comes out ahead. Its direct F1 of 0.895 is above every selector run; the best of those are 0.863 (02c) and, for the baseline, 0.862. The high score mostly comes from precision (0.929 vs 0.871 for the baseline). When the agent keeps a comp, we find that it is usually a direct peer.
 
-How the numbers are counted: direct precision is a mean over the targets with at least one keep (`_precision`: every
-such target; `_precision_with_direct`: only the targets with a direct peer on their list); recall is a mean over the
-targets with a direct peer; `_no_direct_kept` is how many targets with no direct peer got a keep, and `_missed` how
-many targets with a direct peer were left empty (run means). Labels `v3_r4`, pairs on the B3 list.
+Among the one-call selectors, 02c (the one that reads the full rubric guide) is the strongest. It has the best recall of any setup (0.883) but the lowest precision (0.836). 02b ties the baseline (0.834 each), so its one extra line bought nothing on the larger sample. The agent and 02c sit at opposite ends, one leading on precision and the other on recall, which suggests that pairing setups built to max out one or the other could be a worthwhile next step (@sec-tuning tried the simplest version).
 
-Facts available:
-
-- checking half: `f.cov_chk_targets` = `{python} f.cov_chk_targets` targets, `f.cov_chk_with_direct` = `{python} f.cov_chk_with_direct` with a direct peer on their B3 list, `f.cov_chk_no_direct` = `{python} f.cov_chk_no_direct` without
-    - Fiona's agent: `f.cov_chk_agent_precision` = `{python} f.cov_chk_agent_precision`, `f.cov_chk_agent_precision_with_direct` = `{python} f.cov_chk_agent_precision_with_direct`, `f.cov_chk_agent_recall` = `{python} f.cov_chk_agent_recall`, `f.cov_chk_agent_coverage` = `{python} f.cov_chk_agent_coverage`, `f.cov_chk_agent_no_direct_kept` = `{python} f.cov_chk_agent_no_direct_kept`, `f.cov_chk_agent_missed` = `{python} f.cov_chk_agent_missed`, `f.cov_chk_agent_runs` = `{python} f.cov_chk_agent_runs`
-    - selector 04a (baseline): `f.cov_chk_sel04a_precision` = `{python} f.cov_chk_sel04a_precision`, `f.cov_chk_sel04a_precision_with_direct` = `{python} f.cov_chk_sel04a_precision_with_direct`, `f.cov_chk_sel04a_recall` = `{python} f.cov_chk_sel04a_recall`, `f.cov_chk_sel04a_coverage` = `{python} f.cov_chk_sel04a_coverage`, `f.cov_chk_sel04a_no_direct_kept` = `{python} f.cov_chk_sel04a_no_direct_kept`, `f.cov_chk_sel04a_missed` = `{python} f.cov_chk_sel04a_missed`, `f.cov_chk_sel04a_runs` = `{python} f.cov_chk_sel04a_runs`
-    - selector 02c: `f.cov_chk_sel02c_precision` = `{python} f.cov_chk_sel02c_precision`, `f.cov_chk_sel02c_precision_with_direct` = `{python} f.cov_chk_sel02c_precision_with_direct`, `f.cov_chk_sel02c_recall` = `{python} f.cov_chk_sel02c_recall`, `f.cov_chk_sel02c_coverage` = `{python} f.cov_chk_sel02c_coverage`, `f.cov_chk_sel02c_no_direct_kept` = `{python} f.cov_chk_sel02c_no_direct_kept`, `f.cov_chk_sel02c_missed` = `{python} f.cov_chk_sel02c_missed`, `f.cov_chk_sel02c_runs` = `{python} f.cov_chk_sel02c_runs`
-- tuning half: `f.cov_tun_targets` = `{python} f.cov_tun_targets` targets, `f.cov_tun_with_direct` = `{python} f.cov_tun_with_direct` with a direct peer on their B3 list, `f.cov_tun_no_direct` = `{python} f.cov_tun_no_direct` without
-    - Fiona's agent: `f.cov_tun_agent_precision` = `{python} f.cov_tun_agent_precision`, `f.cov_tun_agent_precision_with_direct` = `{python} f.cov_tun_agent_precision_with_direct`, `f.cov_tun_agent_recall` = `{python} f.cov_tun_agent_recall`, `f.cov_tun_agent_coverage` = `{python} f.cov_tun_agent_coverage`, `f.cov_tun_agent_no_direct_kept` = `{python} f.cov_tun_agent_no_direct_kept`, `f.cov_tun_agent_missed` = `{python} f.cov_tun_agent_missed`, `f.cov_tun_agent_runs` = `{python} f.cov_tun_agent_runs`
-    - selector 04a (baseline): `f.cov_tun_sel04a_precision` = `{python} f.cov_tun_sel04a_precision`, `f.cov_tun_sel04a_precision_with_direct` = `{python} f.cov_tun_sel04a_precision_with_direct`, `f.cov_tun_sel04a_recall` = `{python} f.cov_tun_sel04a_recall`, `f.cov_tun_sel04a_coverage` = `{python} f.cov_tun_sel04a_coverage`, `f.cov_tun_sel04a_no_direct_kept` = `{python} f.cov_tun_sel04a_no_direct_kept`, `f.cov_tun_sel04a_missed` = `{python} f.cov_tun_sel04a_missed`, `f.cov_tun_sel04a_runs` = `{python} f.cov_tun_sel04a_runs`
-    - selector 02c: `f.cov_tun_sel02c_precision` = `{python} f.cov_tun_sel02c_precision`, `f.cov_tun_sel02c_precision_with_direct` = `{python} f.cov_tun_sel02c_precision_with_direct`, `f.cov_tun_sel02c_recall` = `{python} f.cov_tun_sel02c_recall`, `f.cov_tun_sel02c_coverage` = `{python} f.cov_tun_sel02c_coverage`, `f.cov_tun_sel02c_no_direct_kept` = `{python} f.cov_tun_sel02c_no_direct_kept`, `f.cov_tun_sel02c_missed` = `{python} f.cov_tun_sel02c_missed`, `f.cov_tun_sel02c_runs` = `{python} f.cov_tun_sel02c_runs`
-
-Table available: @tbl-coverage-split
+::: {.callout-caution title="Caveat"}
+The pooled numbers include the tuning half, where the prompts were chosen, so they lean towards the tuned setups. The checking half is still the fair test, and this table backs it up. The baseline, 04a, was never tuned on either half, so its pooled number is clean.
 :::
 
+**Means by prompt**
+
 ```{python}
-#| label: tbl-coverage-split
-#| tbl-cap: "CAPTION TODO"
-Markdown(f.tbl_coverage_split().to_markdown(index=False))
+F.md(f.tbl_both_halves_means())
+```
+
+**Per run**
+
+In our experiments, we also controlled for random variation by running each selector prompt several times across our pooled targets (see also the noise band in @sec-noise-band). Rerunning the same prompt moves the baseline's direct F1 between 0.819 and 0.862. A gap between setups smaller than that isn't a real difference, and the pinned agent's 0.895 clears it once again.
+
+```{python}
+F.md(f.tbl_both_halves())
+```
+
+## Coverage: targets with a direct peer to find {#sec-coverage}
+
+Coverage has to be read against what can be covered. 8 of the 33 checking targets have no direct peer on their candidate list, so the most a setup can honestly cover is 25 of 33 (0.76). Our pinned agent sits right at that ceiling: of its 8 empty targets, 7 had nothing to find and only 1 was a real miss. On the tuning half, its 9 empty targets are exactly the 9 with no direct peer. The baseline's higher coverage (0.84) comes from keeping about 6 comps per run on targets with no direct peer, 4 of which reviewers marked as not a peer.
+
+That restraint is also where the agent's precision lead comes from. On targets with a direct peer, every setup is about equally precise (0.95 to 0.98). The agent simply stays empty where there's nothing to find, so its lower coverage is a strength, not a cost.
+
+**Coverage against what can be covered**
+
+```{python}
+F.md(f.tbl_coverage_summary(), digits=2)
+```
+
+## Final holdout check: the 160 holdout targets {#sec-holdout}
+
+As noted in @sec-limits, EVX (or EV/EBITDA) error is a check here, not something we optimize for. By design, no step that finds comps ever sees the multiple. On the 160 holdout targets, every rule lands between 33% and 40% median absolute error, and every gain interval includes zero. Even the plain B3 median (33.1%) does as well as any selector. Better comps by the reviewers' standard did not give a more accurate multiple on this sample. That's why this chapter judges setups by how well their comps match our reviewer labels, and why the selection method (@sec-finding), the rubric behind those labels (@sec-judging), as well as any other experiments we have tried throughout the course of development matter more than the valuation numbers.
+
+::: {.callout-note}
+The "kept comps" rows are scored only on the targets where a setup kept something (96 for the agent, 113 for 04a, 127 for 02c). The "kept, else B3 median" rows cover all 160 targets by falling back to the plain B3 median where a setup kept nothing.
+:::
+
+**EV/EBITDA error against "no matching"**
+
+```{python}
+F.md(f.tbl_holdout_valuation(), digits=2)
+```
+
+**Gain on "no matching", 95% bootstrap interval**
+
+```{python}
+F.md(f.tbl_holdout_gain(), digits=2)
 ```

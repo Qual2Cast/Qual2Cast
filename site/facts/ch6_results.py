@@ -248,19 +248,183 @@ for _h, _half in COV_HALVES.items():
 globals().update(_COV_FACTS)
 
 
+# ---------------------------------------------------------------- 5. the tables of selector_overlap.ipynb
+# v2/09_analysis/selector_overlap.ipynb, rebuilt from the tables it saves (selector_overlap.py <cmd>, the ledger, the
+# final check's results); each function mirrors one notebook cell. Shown with facts.common.md.
+PINNED = "Fiona's agent (pinned)"
+BASELINE = "selector 04a (baseline)"
+_NAMES = [("Fiona's agent (overall call)", PINNED), ("selector 2026-11-04a", BASELINE), ("selector 04a (pinned)", BASELINE),
+          ("selector 04a (unchanged)", BASELINE), ("04a unchanged", BASELINE), ("selector 2026-12-02", "selector 02")]
+
+
+def label(name: str) -> str:
+    """One name per setup across the tables: Fiona's agent is the pinned setup, selector 04a the baseline (Michael,
+    2026-12-03); the other prompts by their short version (selector 02a, 02b, 02c)."""
+    if not isinstance(name, str):
+        return name
+    for old, new in _NAMES:
+        name = name.replace(old, new)
+    if name.startswith("Fiona's agent") and PINNED not in name:
+        name = PINNED + name[len("Fiona's agent"):]
+    return name
+
+
+def _f1(p: float, r: float) -> float:
+    return 2 * p * r / (p + r) if p == p and r == r and p + r > 0 else float("nan")
+
+
+def _checking_records() -> pd.DataFrame:
+    """The ledger's checking-half rows on the round 4 list labels (notebook sections 0 and 7)."""
+    led = pd.read_csv(pinned("so_ledger"), dtype=str, keep_default_na=False)
+    rec = led[led["cohort"].eq("v3_r4_list") & led["split"].eq("checking_half.txt")].copy()
+    for c in ("kept", "coverage", "direct_precision_mean", "direct_recall_mean", "peer_recall_mean"):
+        rec[c] = pd.to_numeric(rec[c], errors="coerce")
+    rec["f1"] = [_f1(p, r) for p, r in zip(rec["direct_precision_mean"], rec["direct_recall_mean"])]
+    rec["setup"] = np.where(rec["profile"].eq("agent_overall"), "Fiona's agent (overall call)",
+                            "selector " + rec["prompt_version"].astype(str))
+    return rec
+
+
+GLANCE_ORDER = [PINNED, BASELINE, "selector 02a", "selector 02b", "selector 02c"]
+
+
+def tbl_glance() -> pd.DataFrame:
+    """Section 0: direct F1, tuning runs (variants.csv, agent.csv) next to the checking-half records (ledger)."""
+    chk = _checking_records().groupby("setup", sort=False)["f1"].agg(["size", "mean", "min", "max"])
+    chk.index = [label(i) for i in chk.index]
+    var = pd.read_csv(pinned("so_variants"), dtype={"prompt_version": str}, encoding="utf-8-sig")
+    ag = pd.read_csv(pinned("so_agent"), dtype={"prompt_version": str}, encoding="utf-8-sig")
+    tun = {f"selector {v}": var.loc[var["prompt_version"].eq(v), "direct_f1"]
+           for v in ("2026-11-04a", "2026-12-02a", "2026-12-02b", "2026-12-02c")}
+    tun["Fiona's agent (overall call)"] = ag.loc[ag["variant"].eq("agent_overall"), "direct_f1"]
+    tun = {label(k): v for k, v in tun.items()}
+    g = pd.DataFrame({"tuning runs": {k: len(v) for k, v in tun.items()},
+                      "tuning F1 (mean)": {k: v.mean() for k, v in tun.items()},
+                      "checking runs": chk["size"], "checking F1 (mean)": chk["mean"],
+                      "checking F1 (min)": chk["min"], "checking F1 (max)": chk["max"]}).reindex(GLANCE_ORDER)
+    return g.rename_axis("setup").reset_index()
+
+
+def _csv(name: str, **kw) -> pd.DataFrame:
+    return pd.read_csv(pinned(name), encoding="utf-8-sig", **kw)
+
+
+def tbl_labels_by_round() -> pd.DataFrame:
+    return _csv("so_labels_by_round")
+
+
+def tbl_labels_sources() -> pd.DataFrame:
+    return _csv("so_labels_sources")
+
+
+def tbl_labels_on_list() -> pd.DataFrame:
+    return _csv("so_labels_on_list")
+
+
+def tbl_labels_agreement() -> pd.DataFrame:
+    return _csv("so_labels_agreement_r4")
+
+
+def tbl_judge_vs_agreed() -> pd.DataFrame:
+    return _csv("so_judge_vs_agreed")
+
+
+def tbl_labels_recheck() -> pd.DataFrame:
+    return _csv("so_labels_recheck")
+
+
+AGENT_SETUPS = {("selector", "2026-11-04a"): BASELINE, ("selector", "2026-12-02b"): "selector 02b",
+                ("selector", "2026-12-02c"): "selector 02c", ("agent_overall", ""): PINNED,
+                ("selector_or_agent", "2026-11-04a"): "04a, or agent yes",
+                ("selector_or_agent", "2026-12-02b"): "02b, or agent yes",
+                ("selector_or_agent", "2026-12-02c"): "02c, or agent yes",
+                ("selector_and_agent", "2026-11-04a"): "04a, and agent yes",
+                ("selector_and_agent", "2026-12-02b"): "02b, and agent yes",
+                ("selector_and_agent", "2026-12-02c"): "02c, and agent yes"}
+
+
+def tbl_agent_combined() -> pd.DataFrame:
+    """Section 5: the agent alone and combined with each selector prompt, tuning half (agent.csv), run means."""
+    ag = _csv("so_agent", dtype={"prompt_version": str})
+    ag["prompt_version"] = ag["prompt_version"].fillna("")
+    s = ag.groupby(["variant", "prompt_version"], sort=False).agg(
+        runs=("direct_f1", "size"), kept=("kept", "mean"), precision=("direct_precision", "mean"),
+        recall=("direct_recall", "mean"), f1=("direct_f1", "mean"), f1_min=("direct_f1", "min"),
+        f1_max=("direct_f1", "max"), peer_recall=("peer_recall", "mean"), coverage=("coverage", "mean"))
+    s = s[[i in AGENT_SETUPS for i in s.index]]
+    s.index = [AGENT_SETUPS[i] for i in s.index]
+    return s.loc[[v for v in AGENT_SETUPS.values() if v in s.index]].rename_axis("setup").reset_index()
+
+
+def _run_name(row) -> str:
+    if row["profile"] == "agent_overall":
+        return "run1"
+    run = str(row["run"])
+    if "v1a" in run:
+        return "original"
+    return next((t.replace("checking_", "") for t in ("repeat1", "repeat2", "repeat3", "repeat4", "checking_run1",
+                                                      "checking_run2", "checking_run3") if t in run), run)
+
+
+def tbl_checking_records() -> pd.DataFrame:
+    """Section 7: one row per checking-half ledger record (the 04a "original" run is the one pinned in 04_selection)."""
+    r = _checking_records()
+    out = pd.DataFrame({"setup": [label(x) for x in r["setup"]], "run": [_run_name(x) for _, x in r.iterrows()]})
+    for c in ("kept", "coverage", "direct_precision_mean", "direct_recall_mean", "f1", "peer_recall_mean"):
+        out[c] = r[c].to_numpy()
+    return out
+
+
+def tbl_both_halves() -> pd.DataFrame:
+    """Section 7b: Fiona's agent, 04a's unchanged runs and the 02b/02c runs on all 67 targets (both_halves.csv)."""
+    d = _csv("so_both_halves")[["prompt", "run", "kept", "unlabelled_kept", "coverage", "direct_precision",
+                                "direct_recall", "direct_f1", "peer_recall"]]
+    d["prompt"] = [label(x) if ("04a" in x or "agent" in x) else f"selector {x}" for x in d["prompt"]]
+    return d.rename(columns={"prompt": "setup"})
+
+
+def tbl_both_halves_means() -> pd.DataFrame:
+    return (tbl_both_halves().groupby("setup", sort=False)[["direct_precision", "direct_recall", "direct_f1",
+                                                              "peer_recall"]].mean().reset_index())
+
+
+def tbl_coverage_summary() -> pd.DataFrame:
+    """Section 7c: coverage against what can be covered (coverage_summary.csv)."""
+    d = _csv("so_coverage_summary")
+    d["setup"] = d["setup"].map(label)
+    return d
+
+
 def tbl_coverage_split() -> pd.DataFrame:
-    """selector_overlap.ipynb section 7c's split, the three setups of the final check, both halves (run means)."""
-    rows = []
-    for _half in ("checking", "tuning"):
-        for _setup in COV_SETUPS.values():
-            r = _cs.loc[(_half, _setup)]
-            rows.append({
-                "half": _half, "setup": _setup, "runs": int(r["runs"]),
-                "targets with a direct peer": f"{int(r['targets_with_direct'])} of {int(r['targets'])}",
-                "no-direct targets with a keep": f"{_count(r['no_direct_targets_with_a_keep'])} of {int(r['no_direct_targets'])}",
-                "direct precision: all targets": _pct(r["direct_precision"]),
-                "direct precision: targets with a direct peer": _pct(r["direct_precision_targets_with_direct"]),
-                "direct recall": _pct(r["direct_recall"]),
-                "coverage": _pct(r["coverage"]),
-            })
-    return pd.DataFrame(rows)
+    """Section 7c: direct precision over every target with a keep vs over targets with a direct peer only."""
+    return _csv("coverage_split")[["half", "setup", "runs", "targets", "no_direct_targets", "no_direct_targets_with_a_keep",
+                                   "direct_precision", "direct_precision_targets_with_direct", "direct_recall",
+                                   "coverage"]].rename(columns={
+        "no_direct_targets": "no-direct targets", "no_direct_targets_with_a_keep": "no-direct targets with a keep",
+        "direct_precision": "precision: all targets",
+        "direct_precision_targets_with_direct": "precision: targets with a direct peer", "direct_recall": "recall"}).assign(
+        setup=lambda d: d["setup"].map(label))
+
+
+def _holdout(name: str, index: bool) -> pd.DataFrame:
+    """A part 2 table of the final check, without the supplementary turn-cap rows, the pinned selector named the
+    baseline."""
+    d = _csv(name, index_col=0).rename_axis("comp rule").reset_index() if index else _csv(name)
+    col = d.columns[0]
+    d = d[~d[col].astype(str).str.contains("turn-cap fix")].copy()
+    d[col] = d[col].map(label)
+    # "baseline" in the result files means "no matching"; in this chapter the baseline is selector 04a
+    d = d.rename(columns=lambda c: c.replace("gain on baseline", "gain on no matching"))
+    return d.reset_index(drop=True)
+
+
+def tbl_holdout_coverage() -> pd.DataFrame:
+    return _holdout("hold_coverage", index=False)
+
+
+def tbl_holdout_valuation() -> pd.DataFrame:
+    return _holdout("hold_valuation_summary", index=True)
+
+
+def tbl_holdout_gain() -> pd.DataFrame:
+    return _holdout("hold_valuation_bootstrap", index=True)

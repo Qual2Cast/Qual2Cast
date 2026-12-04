@@ -4,6 +4,7 @@
 #| include: false
 from facts import common as F
 from facts import ch4_finding as f
+from facts import ch6_results as f6
 ```
 
 ::: {.as-of}
@@ -54,6 +55,58 @@ _ = f.fig_filter_keeps()
 #| fig-cap: "CAPTION TODO"
 #| fig-alt: "ALT TODO"
 _ = f.fig_agent_outcomes()
+```
+
+## The unchanged selector: five runs of the same prompt (noise band) {#sec-noise-band}
+
+```{python}
+F.md(f.tbl_noise_band())
+```
+
+## Rules on B3 rank and similarity, applied after the selector (tuning half, no model calls)
+
+**Change in direct F1 against the same run without the rule (5 runs)**
+
+```{python}
+F.md(f.tbl_rules())
+```
+
+## Votes across runs (tuning half, no new calls)
+
+```{python}
+F.md(f.tbl_votes())
+```
+
+## Improvement ledger (label set `matthew_v2_262`)
+
+```{python}
+#| label: tbl-ledger
+#| tbl-cap: "CAPTION TODO"
+from IPython.display import Markdown
+Markdown(f6.tbl_ledger().to_markdown(index=False))
+```
+
+```{python}
+#| label: fig-progress
+#| fig-cap: "CAPTION TODO"
+#| fig-alt: "ALT TODO"
+f6.img_progress()
+```
+
+## Trait X-learner
+
+```{python}
+#| label: fig-trait-lift-r1
+#| fig-cap: "CAPTION TODO"
+#| fig-alt: "ALT TODO"
+f6.img_trait_lift_r1()
+```
+
+```{python}
+#| label: fig-trait-lift-r2
+#| fig-cap: "CAPTION TODO"
+#| fig-alt: "ALT TODO"
+f6.img_trait_lift_r2()
 ```
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), sections 4, 4.1
