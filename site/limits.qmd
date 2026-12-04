@@ -36,13 +36,13 @@ Every interval includes zero, so better comps by the reviewers' standard did not
 
 Two cautions apply. The holdout targets were scored several times in v0 and v1 for earlier reports, so this is not a first look at them. The agent also stopped early on some pairs at its tool's turn limit, so those pairs count as not kept.
 
-**The traits did not hold.** The first X-learner run found lift for several economic traits on the labels of one reviewer. When we redid the labels with rubric v3 and two reviewers, the findings did not repeat, and a trait line added to the selector prompt moved nothing beyond rerun noise (@sec-results). We cannot yet say which economic traits make two companies peers.
-
 **Public companies stand in for private ones.** Every company here has a website and a known multiple. A private target has a website and no known multiple, and its website is often thinner. We did not run the method on a private company.
 
-## Next steps
+There are two worries here. One is circularity: "it was built from the rubric, so of course it matches rubric labels." The other is validity: "does matching the labels mean better comp profiles?"
 
-- **Pick the setup to ship.** The pinned selector, the second-look prompt and the agent trade precision, recall and cost differently. The team has not pinned one yet. The agent costs about one model call per candidate pair, and the selectors cost one call per target.
+## Next steps {#sec-next-steps}
+
+- **Pick the setup to ship.** The pinned selector, the second-look prompt and the agent trade precision, recall and cost differently. The agent costs about one model call per candidate pair, and the selectors cost one call per target.
 - **Put the labels on one wording.** Some pairs were answered before the rubric rulings and some after. We will answer the early pairs again under the final wording, and add a third reviewer on the product and customers questions, where agreement is lowest.
 - **Widen the pool.** We will add more public companies, and the private companies that Rational AI has in mind, so that fewer targets have no direct peer to find. This limit caps every tool above.
 - **Keep a clean test.** The holdout has been used, so we will score the shipped setup once on companies that nobody used, and report that number.

@@ -169,3 +169,33 @@ v0_paired_change_range = fact(
     source="v0_route_support")
 v0_routes_differing = fact("v0_routes_differing", int(_excl0), f"{int(_excl0)} of {len(_others)}",
                           source="v0_route_support")
+
+
+# ---------------------------------------------------------------- the selector's noise band, rules and votes
+# v2/09_analysis/selector_overlap.ipynb sections 2-4, from the tables it saves (selector_overlap.py baseline, rules,
+# votes). Tuning half unless a column says checking. Shown with facts.common.md.
+def tbl_noise_band() -> pd.DataFrame:
+    """Section 2: the five unchanged runs of prompt 2026-11-04a, per half."""
+    b = pd.read_csv(pinned("so_baseline"), encoding="utf-8-sig")
+    u = b[b["kind"].eq("unchanged")]
+    t = u.pivot_table(index="run", columns="half", values=["direct_precision", "direct_recall", "direct_f1", "peer_recall"])
+    t.columns = [f"{m}: {h}" for m, h in t.columns]
+    return t.reset_index()
+
+
+RULE_NAMES = {"add_rank_le": "also keep B3 rank <= {:g}", "add_sim_ge": "also keep similarity >= {:.3f}",
+              "drop_rank_gt": "drop B3 rank > {:g}", "drop_sim_lt": "drop similarity < {:.3f}",
+              "fill_empty_rank1": "no keeps: keep B3 rank 1"}
+
+
+def tbl_rules() -> pd.DataFrame:
+    """Section 3: each rule's change in direct F1 against the same run without it (rules_summary.csv)."""
+    r = pd.read_csv(pinned("so_rules_summary"), encoding="utf-8-sig")
+    r.insert(0, "rule ", [RULE_NAMES[a].format(x) for a, x in zip(r["rule"], r["x"])])
+    return r.drop(columns=["rule", "x"]).rename(columns={"rule ": "rule"})
+
+
+def tbl_votes() -> pd.DataFrame:
+    """Section 4: keep a pair when at least min_votes runs keep it (votes.csv)."""
+    v = pd.read_csv(pinned("so_votes"), encoding="utf-8-sig")
+    return v[["set", "runs", "min_votes", "kept", "direct_precision", "direct_recall", "direct_f1", "beats_every_single"]]

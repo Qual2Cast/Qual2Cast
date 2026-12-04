@@ -20,6 +20,8 @@ Plan (Michael, 2026-12-02; PROJECT_STATE.md):
   uv run python v2/09_analysis/scripts/selector_overlap.py cascade    # B: the agent on fewer pairs (cost vs F1)
   uv run python v2/09_analysis/scripts/selector_overlap.py fill       # C: a tier-2 comp for targets with none
   uv run python v2/09_analysis/scripts/selector_overlap.py coverage   # targets with a direct peer to find vs kept
+  uv run python v2/09_analysis/scripts/selector_overlap.py both       # 04a, 02b, 02c on all 67 targets (notebook 7b)
+  uv run python v2/09_analysis/scripts/selector_overlap.py labels     # the labels' tables (notebook section 1)
 
 Tables go to outputs-local/v2/09_analysis/selector_overlap/ (a replaced table moves to history/<stamp>/).
 """
@@ -485,6 +487,11 @@ def coverage_table(rs: dict, labs: dict) -> pd.DataFrame:
                 kept_t = set(d.loc[d["keep"], "target_id"])
                 empty = set(has_direct.index) - kept_t
                 on_nd = d[d["keep"] & d["target_id"].isin(nd)]
+                # direct precision (target means) over every target with a keep, and over the targets with a direct
+                # peer only: a keep on a no-direct target scores precision 0 and never touches recall
+                pt = progress.per_target(d, 2)
+                p_all, r_all = progress.target_means(pt)
+                p_wd, _ = progress.target_means(pt[~pt.index.isin(nd)])
                 rows.append({"half": half, "setup": name, "run": i + 1, "targets": len(has_direct),
                              "targets_with_direct": len(has_direct) - len(nd),
                              "achievable_coverage": (len(has_direct) - len(nd)) / len(has_direct),
@@ -492,7 +499,10 @@ def coverage_table(rs: dict, labs: dict) -> pd.DataFrame:
                              "empty_no_direct_to_find": len(empty & nd), "empty_missed_direct": len(empty - nd),
                              "keeps_on_no_direct_targets": len(on_nd),
                              "of_which_adjacent": int(on_nd["score"].eq(1).sum()),
-                             "of_which_not_a_peer": int(on_nd["score"].eq(0).sum())})
+                             "of_which_not_a_peer": int(on_nd["score"].eq(0).sum()),
+                             "no_direct_targets": len(nd), "no_direct_targets_with_a_keep": len(kept_t & nd),
+                             "direct_precision": p_all, "direct_precision_targets_with_direct": p_wd,
+                             "direct_recall": r_all})
     return pd.DataFrame(rows)
 
 
@@ -507,12 +517,88 @@ def coverage_summary(t: pd.DataFrame) -> pd.DataFrame:
                  of_which_not_a_peer=("of_which_not_a_peer", "mean")).reset_index()
 
 
+def both_halves_table(rs: dict, labs: dict) -> pd.DataFrame:
+    """Notebook section 7b: every unchanged run, each 02b/02c run (its tuning and checking runs together) and Fiona's
+    agent (its one tuning and one checking run together) scored on all 67 targets."""
+    hv = halves()
+    allt = hv["tuning"] + hv["checking"]
+    ak, _ = _agent_keeps()
+    rows = [{"prompt": "Fiona's agent", "run": "run1", **score_both(ak, labs, allt)}]
+    rows += [{"prompt": "04a unchanged", "run": n, **score_both(r["keeps"], labs, allt)}
+             for n, r in rs.items() if r["kind"] == "unchanged"]
+    for v in ("2026-12-02b", "2026-12-02c"):
+        for i in (1, 2, 3):
+            dirs = [SEL / (RUN.format(v) + f"_{h}_run{i}") for h in ("tuning", "checking")]
+            if not all((d / "tables" / "judgments.csv").exists() for d in dirs):
+                continue
+            k = pd.concat([progress.read_keeps(keeps_from_judgments(d)) for d in dirs])
+            rows.append({"prompt": v[-3:], "run": f"run{i}", **score_both(k, labs, allt)})
+    return pd.DataFrame(rows)
+
+
+LABEL_ROUNDS = {"v3": "v3_final pairs", "r4_recheck": "round 4 re-checks", "r4_new": "round 4 new pairs"}
+GRADES = {2.0: "direct", 1.0: "adjacent", 0.0: "not a peer"}
+
+
+def label_tables() -> dict[str, pd.DataFrame]:
+    """Notebook section 1: labels by round, how each outcome was decided, round 4's picks on and off the selector's
+    list, reviewer agreement in round 4 (Kethan vs Riya), and the re-checked pairs' old vs new score."""
+    import rubric_v3 as r3                     # 06_labels
+    cur = v2.current()["rubric_v3"]
+    fin = pd.read_csv(v2.path(cur["final_r4"]) / "final.csv", dtype={"target_id": str, "comp_id": str},
+                      encoding="utf-8-sig")
+    fin = fin[~fin["is_anchor"].astype(bool)].copy()
+    fin["grade"] = fin["score"].map(GRADES)
+    lst = b3_list()
+    fin["on_list"] = pd.MultiIndex.from_frame(fin[KEY]).isin(pd.MultiIndex.from_frame(lst[KEY]))
+    out = {}
+    t = pd.crosstab(fin["label_round"], fin["grade"]).reindex(list(LABEL_ROUNDS))[list(GRADES.values())]
+    t.index = [LABEL_ROUNDS[i] for i in t.index]
+    t["pairs"] = t.sum(axis=1)
+    t.loc["total"] = t.sum()
+    out["labels_by_round.csv"] = t.rename_axis("labels").reset_index()
+    src = pd.concat({o: pd.crosstab(fin["label_round"], fin[f"{o}_source"]).reindex(list(LABEL_ROUNDS))
+                     for o in ("direct", "peer", "overall_call")}, axis=1).fillna(0).astype(int)
+    src.index = [LABEL_ROUNDS[i] for i in src.index]
+    src.columns = [f"{o}: {s}" for o, s in src.columns]
+    out["labels_sources.csv"] = src.rename_axis("labels").reset_index()
+    new = fin[fin["label_round"].eq("r4_new")]
+    on = pd.crosstab(new["on_list"].map({True: "on the selector's list", False: "B3 ranks 11-15 (off list)"}),
+                     new["grade"])[[g for g in GRADES.values() if g in set(new["grade"])]]
+    out["labels_on_list.csv"] = on.rename_axis("round 4 new pairs").reset_index()
+    r4 = r3._read(v2.out("06_labels") / "rubric_v3" / "round4" / "filled" / "round4_filled.csv")
+    agr = r3.agreement(r3.scores(r4))
+    out["labels_agreement_r4.csv"] = agr[agr["item"].isin(["direct", "peer", "overall_call"])][
+        ["reviewers", "item", "pairs", "agreement", "kappa"]].reset_index(drop=True)
+    old = pd.read_csv(v2.path(cur["final"]) / "final.csv", dtype={"target_id": str, "comp_id": str}, encoding="utf-8-sig")
+    rc = fin[fin["label_round"].eq("r4_recheck")].merge(old, on=KEY, suffixes=("", "_old"))
+    x = pd.crosstab(rc["score_old"].map(GRADES).rename("v3_final"), rc["score"].map(GRADES).rename("re-check"))
+    order = [g for g in GRADES.values()][::-1]
+    x = x.reindex(index=[g for g in order if g in x.index], columns=[g for g in order if g in x.columns]).fillna(0).astype(int)
+    out["labels_recheck.csv"] = x.rename_axis("v3_final score").reset_index()
+    return out
+
+
+def coverage_split_summary(t: pd.DataFrame) -> pd.DataFrame:
+    """Per half and setup (run means): direct precision over every target with a keep and over the targets with a
+    direct peer only, recall, coverage, and how many no-direct targets got a keep. Its own table, so
+    coverage_summary.csv (pinned by the site's ch7) keeps its columns."""
+    g = t.groupby(["half", "setup"], sort=False)
+    return g.agg(runs=("run", "size"), targets=("targets", "first"), targets_with_direct=("targets_with_direct", "first"),
+                 no_direct_targets=("no_direct_targets", "first"),
+                 no_direct_targets_with_a_keep=("no_direct_targets_with_a_keep", "mean"),
+                 empty_missed_direct=("empty_missed_direct", "mean"), coverage=("coverage", "mean"),
+                 direct_precision=("direct_precision", "mean"),
+                 direct_precision_targets_with_direct=("direct_precision_targets_with_direct", "mean"),
+                 direct_recall=("direct_recall", "mean")).reset_index()
+
+
 # ---------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade",
-                                    "fill", "coverage", "all"])
+                                    "fill", "coverage", "both", "labels", "all"])
     args = ap.parse_args(argv)
     if hasattr(_sys.stdout, "reconfigure"):
         _sys.stdout.reconfigure(encoding="utf-8")
@@ -520,7 +606,8 @@ def main(argv: list[str] | None = None) -> None:
     pd.set_option("display.max_columns", 40)
     rs = runs()
     labs = {"list": labels("list"), "all": labels("all")}
-    todo = (["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade", "fill", "coverage"]
+    todo = (["runs", "baseline", "rules", "votes", "errors", "agent", "variants", "cascade", "fill", "coverage",
+             "both", "labels"]
             if args.cmd == "all" else [args.cmd])
     written = {}
     for cmd in todo:
@@ -558,10 +645,17 @@ def main(argv: list[str] | None = None) -> None:
             t = fill_table(rs, labs)
             written["fill.csv"] = save("fill.csv", t)
         elif cmd == "coverage":
-            t = coverage_table(rs, labs)
-            written["coverage.csv"] = save("coverage.csv", t)
-            t = coverage_summary(t)
+            full = coverage_table(rs, labs)
+            written["coverage.csv"] = save("coverage.csv", full)
+            written["coverage_split.csv"] = save("coverage_split.csv", coverage_split_summary(full))
+            t = coverage_summary(full)
             written["coverage_summary.csv"] = save("coverage_summary.csv", t)
+        elif cmd == "both":
+            t = both_halves_table(rs, labs)
+            written["both_halves.csv"] = save("both_halves.csv", t)
+        elif cmd == "labels":
+            for name, t in label_tables().items():
+                written[name] = save(name, t)
         print(f"== {cmd}")
         print(t.round(3).to_string(index=False, max_rows=60))
     man_path = OUT / "manifest.json"

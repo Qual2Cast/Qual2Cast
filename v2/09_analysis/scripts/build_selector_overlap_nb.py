@@ -25,6 +25,29 @@ How well the selector's kept comps match the reviewer labels, and what moves it.
 | Tuning | tuning half only (34 targets); a no-call rule counts only if it beats each unchanged run |
 | Checking half | scored once (33 targets): the unchanged runs and the one chosen variant, in the ledger |
 """)
+md("""
+### The setups compared
+
+Every setup screens the same B3 list per target (`current.toml [retrieval]`: facet similarity, mutual top 10,
+topped up to 3) and decides which candidates to keep. Model: Claude Sonnet through the CLI. Prompt texts:
+`v2/04_selection/scripts/cosine_then_llm.py` (`INSTRUCTIONS`, `INSTRUCTIONS_RUBRIC`, `INSTRUCTIONS_ALLOW`,
+`instructions_overall`) and `v2/05_agent_grading/scripts/agent_loop.py` (`INSTRUCTIONS_V3`); versions in
+`v2/04_selection/PROMPT_VERSIONS.md`.
+
+| Setup | Calls | What the model reads | What decides the keep | Where it ran |
+|---|---|---|---|---|
+| B3 list | none | | every candidate kept | the list every setup screens |
+| Selector `2026-11-04a` | 1 per target | the target and all its candidates: name, website, facet description; may use what it knows | one good/bad call per candidate. Good: "in the same business as the target, so its multiple says something about the target's". Bad: "a different business, even if it shares an industry label, customers or a technology" | pinned in `current.toml [selection]`; 5 runs; tuning, checking, final check |
+| `2026-12-02a` | 1 per target | as `04a` | the good/bad test replaced by the four rubric v3 questions (product, customers, revenue model, chain step); good = yes to all four, bad = no to any. Without the rubric guide's rulings and worked examples | tuning half only (3 runs) |
+| `2026-12-02b` | 1 per target | as `04a` | `04a` plus one line after "bad": "A candidate is still good when it differs from the target only in niche, sub-segment, sales channel, region or size." (from the tuning-half error review, section 8) | tuning, checking (3 runs each) |
+| `2026-12-02c` | 1 per target | as `04a`, plus the full rubric v3 guide (the four questions, the 11-27 rulings, the worked examples) | per candidate: the overall call first ("would you put this candidate in the target's comp set?", not changed after), then the four questions; the overall call decides | tuning, checking as a second look (3 runs each), final check |
+| Fiona's agent (`2026-11-29b`) | 1 conversation per pair (about 6.8 per target), up to 4 steps | the same rubric v3 guide; evidence lines from both companies' saved websites; may search the saved site or the web; cites its evidence; no remembered facts | the overall call first, then the four questions; the overall call decides | tuning, checking (1 run each), final check |
+
+`2026-12-02a` and `2026-12-02c` both ask the four questions. In `02a` the four answers decide, so one "no" rejects;
+in `02c` the overall call decides, made after the guide's rulings and examples. The agent showed the same split on
+2026-11-30 (checking half, labels `v3_final`): keeping on yes to all four, direct precision 100%, recall 74%; keeping on the overall
+call, 88% and 91%.
+""")
 code("""
 import sys
 from pathlib import Path
@@ -290,20 +313,10 @@ ax.set_title("Checking-half records")
 plt.tight_layout(); plt.show()
 """)
 
-md("### 7b. Both halves together (67 targets): the unchanged prompt against the variants recorded on the checking half")
+md("### 7b. Both halves together (67 targets): Fiona's agent and the unchanged prompt against the variants "
+   "recorded on the checking half (the agent: its one tuning and one checking run together)")
 code("""
-allt = H["tuning"] + H["checking"]
-rows = [{"prompt": "04a unchanged", "run": n, **so.score_both(r_["keeps"], labs, allt)}
-        for n, r_ in rs.items() if r_["kind"] == "unchanged"]
-for v in ("2026-12-02b", "2026-12-02c"):
-    B = paths.out("04_selection") / f"b3_selector_candidates_{v}_claude-cli_claude-sonnet-5-5_{{}}_run{{}}"
-    for i in (1, 2, 3):
-        files = [Path(str(B).format(h, i)) / "tables" / "judgments.csv" for h in ("tuning", "checking")]
-        if not all(f.exists() for f in files):
-            continue
-        k = pd.concat([progress.read_keeps(so.keeps_from_judgments(f.parent.parent)) for f in files])
-        rows.append({"prompt": v[-3:], "run": f"run{i}", **so.score_both(k, labs, allt)})
-both = pd.DataFrame(rows)
+both = so.both_halves_table(rs, labs)
 display(both[["prompt", "run", "kept", "unlabelled_kept", "coverage", "direct_precision", "direct_recall", "direct_f1",
               "peer_recall"]].round(3))
 display(both.groupby("prompt")[["direct_precision", "direct_recall", "direct_f1", "peer_recall"]].mean().round(3))
@@ -311,7 +324,8 @@ display(both.groupby("prompt")[["direct_precision", "direct_recall", "direct_f1"
 
 md("### 7c. Coverage: targets with a direct peer to find")
 code("""
-cov = so.coverage_summary(so.coverage_table(rs, labs))
+cov_runs = so.coverage_table(rs, labs)
+cov = so.coverage_summary(cov_runs)
 display(cov.round(2))
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.4), sharey=True)
 for ax, half in zip(axes, ["tuning", "checking"]):
@@ -331,6 +345,20 @@ for ax, half in zip(axes, ["tuning", "checking"]):
 fig.suptitle("Coverage against the share of targets that have a direct peer on their list (dashed)", x=0.01, ha="left",
              fontsize=10, color=INK2)
 plt.tight_layout(); plt.show()
+""")
+md("""
+Direct precision is a mean over the targets with at least one keep; recall is a mean over the targets with a direct
+peer. A keep on a target with no direct peer on its list therefore scores that target's precision 0 and never touches
+recall. Below: precision over every target with a keep, and over the targets with a direct peer only (run means).
+""")
+code("""
+split = so.coverage_split_summary(cov_runs)[[
+    "half", "setup", "runs", "targets", "no_direct_targets", "no_direct_targets_with_a_keep",
+    "direct_precision", "direct_precision_targets_with_direct", "direct_recall", "coverage"]].rename(columns={
+    "no_direct_targets": "no-direct targets", "no_direct_targets_with_a_keep": "no-direct targets with a keep",
+    "direct_precision": "precision: all targets", "direct_precision_targets_with_direct": "precision: targets with a direct peer",
+    "direct_recall": "recall"})
+display(split.round(3))
 """)
 
 md("## 8. Tuning-half disagreements (majority of the 5 unchanged runs vs the direct label)")

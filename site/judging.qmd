@@ -4,6 +4,8 @@
 #| include: false
 from facts import common as F
 from facts import ch5_judging as f
+from facts import ch6_results as f6
+from IPython.display import Markdown
 ```
 
 ::: {.as-of}
@@ -24,6 +26,36 @@ Facts available:
 - `f.rubric_anchors` = `{python} f.rubric_anchors`: anchor (worked-example) pairs, not scored
 - `f.rubric_scored_pairs` = `{python} f.rubric_scored_pairs`: pairs scored
 - `f.rubric_reviewer_sets` = `{python} f.rubric_reviewer_sets`: reviewer column sets on the sheet (two reviewers + tie-break)
+- `f.v3_pairs` = `{python} f.v3_pairs`: rubric v3, pairs both Matthew and Barbara scored (anchors left out)
+- `f.v3_kappa_overall_call` = `{python} f.v3_kappa_overall_call`: rubric v3, Matthew vs Barbara, Cohen's kappa on the overall call
+- `f.v3_agree_overall_call` = `{python} f.v3_agree_overall_call`: same, raw agreement
+- `f.v3_kappa_product` = `{python} f.v3_kappa_product`: rubric v3, kappa on same product
+- `f.v3_agree_product` = `{python} f.v3_agree_product`: same, raw agreement
+- `f.v3_kappa_customers` = `{python} f.v3_kappa_customers`: rubric v3, kappa on same customers
+- `f.v3_agree_customers` = `{python} f.v3_agree_customers`: same, raw agreement
+- `f.v3_kappa_revenue_model` = `{python} f.v3_kappa_revenue_model`: rubric v3, kappa on same revenue model
+- `f.v3_agree_revenue_model` = `{python} f.v3_agree_revenue_model`: same, raw agreement
+- `f.v3_kappa_chain_step` = `{python} f.v3_kappa_chain_step`: rubric v3, kappa on same chain step
+- `f.v3_agree_chain_step` = `{python} f.v3_agree_chain_step`: same, raw agreement
+- `f.v3_kappa_peer` = `{python} f.v3_kappa_peer`: rubric v3, kappa on peer yes/no (derived score ≥ 1)
+- `f.v3_agree_peer` = `{python} f.v3_agree_peer`: same, raw agreement
+- `f.v3_kappa_direct` = `{python} f.v3_kappa_direct`: rubric v3, kappa on direct peer yes/no (derived score 2)
+- `f.v3_agree_direct` = `{python} f.v3_agree_direct`: same, raw agreement
+- `f.v3_kappa_score` = `{python} f.v3_kappa_score`: rubric v3, kappa on the derived 0/1/2 score (linear weights)
+- `f.v3_agree_score` = `{python} f.v3_agree_score`: same, exact agreement
+- `f.v3_same_score` = `{python} f.v3_same_score`: rubric v3, pairs with the same derived score
+- `f.v3_all_four_agreed` = `{python} f.v3_all_four_agreed`: rubric v3, pairs where the reviewers agreed on all four questions
+- `f.v3_all_four_direct` = `{python} f.v3_all_four_direct`: of those, score 2 (direct)
+- `f.v3_all_four_adjacent` = `{python} f.v3_all_four_adjacent`: of those, score 1 (adjacent)
+- `f.v3_all_four_not` = `{python} f.v3_all_four_not`: of those, score 0 (not a peer)
+- `f.v3_call_vs_direct_kappa_matthew` = `{python} f.v3_call_vs_direct_kappa_matthew`: Matthew's overall call vs his own derived score 2, kappa
+- `f.v3_call_vs_peer_kappa_matthew` = `{python} f.v3_call_vs_peer_kappa_matthew`: Matthew's overall call vs his own derived score ≥ 1, kappa
+- `f.v3_score2_matthew` = `{python} f.v3_score2_matthew`: Matthew's pairs with derived score 2
+- `f.v3_score2_call_yes_matthew` = `{python} f.v3_score2_call_yes_matthew`: of those, overall call yes
+- `f.v3_call_vs_direct_kappa_barbara` = `{python} f.v3_call_vs_direct_kappa_barbara`: Barbara's overall call vs her own derived score 2, kappa
+- `f.v3_call_vs_peer_kappa_barbara` = `{python} f.v3_call_vs_peer_kappa_barbara`: Barbara's overall call vs her own derived score ≥ 1, kappa
+- `f.v3_score2_barbara` = `{python} f.v3_score2_barbara`: Barbara's pairs with derived score 2
+- `f.v3_score2_call_yes_barbara` = `{python} f.v3_score2_call_yes_barbara`: of those, overall call yes
 - `f.bm_pairs` = `{python} f.bm_pairs`: pairs both Barbara (old 0/1/2 form) and Matthew (rubric v2) labelled
 - `f.bm_peer_agreement` = `{python} f.bm_peer_agreement`: Barbara vs Matthew, peer yes/no raw agreement
 - `f.bm_kappa_peer` = `{python} f.bm_kappa_peer`: Barbara vs Matthew, Cohen's kappa on peer yes/no
@@ -40,14 +72,57 @@ Facts available:
 - `f.agent_vs_matthew_recall` = `{python} f.agent_vs_matthew_recall`: same, recall
 - `f.agent_vs_matthew_kappa` = `{python} f.agent_vs_matthew_kappa`: same, Cohen's kappa
 
-Figures available: @tbl-bm-crosstab (Matthew's answers vs Barbara's grades)
+Figures available: @tbl-v3-agreement (rubric v3, Matthew vs Barbara per question), @tbl-bm-crosstab (Matthew's answers vs Barbara's grades, before rubric v3)
 :::
+
+```{python}
+#| label: tbl-v3-agreement
+#| tbl-cap: "CAPTION TODO"
+Markdown(f.tbl_v3_agreement().to_markdown(index=False))
+```
 
 ```{python}
 #| label: tbl-bm-crosstab
 #| tbl-cap: "CAPTION TODO"
-from IPython.display import Markdown
 Markdown(f.tbl_bm_crosstab().to_markdown(index=False))
+```
+
+## The labels {#sec-labels}
+
+**Labels by round**
+
+```{python}
+F.md(f6.tbl_labels_by_round())
+```
+
+**How each outcome was decided (agreed, majority of four, GPT-Terra tie-break)**
+
+```{python}
+F.md(f6.tbl_labels_sources())
+```
+
+**Round 4 picks: on the selector's list vs B3 ranks 11-15**
+
+```{python}
+F.md(f6.tbl_labels_on_list())
+```
+
+**Reviewer agreement, round 4 (Kethan vs Riya)**
+
+```{python}
+F.md(f6.tbl_labels_agreement())
+```
+
+**GPT-Terra against the agreed human labels**
+
+```{python}
+F.md(f6.tbl_judge_vs_agreed())
+```
+
+**Re-checked pairs: v3_final score (rows) vs new score (columns)**
+
+```{python}
+F.md(f6.tbl_labels_recheck())
 ```
 
 <!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), sections 6 and 7.

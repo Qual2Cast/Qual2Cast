@@ -1,7 +1,9 @@
 """Facts for Judging comps (judging.qmd). Pattern: see ch2_data.py.
 
-Rubric v3 structure comes from the blind sheet as written (outputs-local/v2/06_labels/rubric_v3/rubric_v3_sheet.csv),
-not yet filled. Agreement so far is on the labels that exist (rubric v3 answers are not in yet):
+Rubric v3 structure comes from the blind sheet as written (outputs-local/v2/06_labels/rubric_v3/rubric_v3_sheet.csv).
+Rubric v3 agreement (v3_* facts) comes from Matthew's and Barbara's filled sheet, scored by
+v2/06_labels/scripts/rubric_v3.py (scores/20261128T001954Z, pinned in v2/current.toml [rubric_v3]).
+The "before" comparison (bm_* facts) is on the labels from before rubric v3:
   - Barbara: dev_293, her old 0/1/2 form (v1a/06_labels cohorts.py: barbara_293/review/pairs.csv, score_barbara);
   - Matthew: matthew_v2_262, rubric v2 four yes/no questions with the score derived (round3/round3_scores_v2.csv).
 They used different rubrics, so their kappa mixes person and rubric (GRADING_REVIEW.md).
@@ -133,3 +135,133 @@ agent_vs_barbara_kappa = fact("agent_vs_barbara_kappa", _ab["kappa"], _k(_ab["ka
 agent_vs_matthew_precision = fact("agent_vs_matthew_precision", _am["precision"], _pct(_am["precision"]), source=_src_m)
 agent_vs_matthew_recall = fact("agent_vs_matthew_recall", _am["recall"], _pct(_am["recall"]), source=_src_m)
 agent_vs_matthew_kappa = fact("agent_vs_matthew_kappa", _am["kappa"], _k(_am["kappa"]), source=_src_m)
+
+
+# ---------------------------------------------------------------- rubric v3: Matthew vs Barbara (filled 2026-11-27)
+# As in rubric_v3.py agreement() / overall_vs_derived(): anchors left out; peer = derived score >= 1, direct = 2;
+# the score row uses linear weights. The tests check every number against agreement.csv and overall_vs_derived.csv.
+V3_REVIEWERS = ("matthew", "barbara")
+V3_QUESTIONS = ("same_product", "same_customers", "same_revenue_model", "same_chain_step")
+V3_ITEMS = {"overall_call": "overall call", "same_product": "same product", "same_customers": "same customers",
+            "same_revenue_model": "same revenue model", "same_chain_step": "same chain step",
+            "peer": "peer (score ≥ 1)", "direct": "direct (score 2)", "score": "score 0/1/2 (linear weights)"}
+_V3 = "rubric_v3_scores"
+
+
+def weighted_kappa(a, b) -> float:
+    """Cohen's kappa with linear weights on ordered numeric labels (sklearn's cohen_kappa_score(weights='linear'))."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    cats = np.union1d(a, b)
+    idx = {c: i for i, c in enumerate(cats)}
+    obs = np.zeros((len(cats), len(cats)))
+    for x, y in zip(a, b):
+        obs[idx[x], idx[y]] += 1
+    obs /= obs.sum()
+    exp = np.outer(obs.sum(axis=1), obs.sum(axis=0))
+    w = np.abs(np.subtract.outer(np.arange(len(cats)), np.arange(len(cats)))) / (len(cats) - 1)
+    return float(1 - (w * obs).sum() / (w * exp).sum())
+
+
+_s3 = pd.read_csv(pinned(_V3), dtype={"target_id": str, "comp_id": str}, encoding="utf-8-sig")
+_s3 = _s3[~_s3["is_anchor"].astype(str).str.lower().eq("true")].reset_index(drop=True)
+_ma, _ba = V3_REVIEWERS
+
+
+def _v3_item(item: str) -> tuple[pd.Series, pd.Series]:
+    if item == "peer":
+        return _s3[f"score_{_ma}"] >= 1, _s3[f"score_{_ba}"] >= 1
+    if item == "direct":
+        return _s3[f"score_{_ma}"] == 2, _s3[f"score_{_ba}"] == 2
+    if item == "score":
+        return _s3[f"score_{_ma}"], _s3[f"score_{_ba}"]
+    return _yes(_s3[f"{item}_{_ma}"]), _yes(_s3[f"{item}_{_ba}"])
+
+
+def _v3_unsure(item: str) -> int:
+    def ticked(r):
+        return _s3[f"unsure_{r}"].fillna("").astype(str).str.split(";").map(lambda v: item in v)
+    return int((ticked(_ma) | ticked(_ba)).sum())
+
+
+_v3 = {}
+for _item in V3_ITEMS:
+    _x, _y = _v3_item(_item)
+    _both = _x.notna() & _y.notna()
+    _x, _y = _x[_both], _y[_both]
+    _v3[_item] = {"pairs": int(_both.sum()),
+                  "agreement": float((_x.astype(float).to_numpy() == _y.astype(float).to_numpy()).mean()),
+                  "kappa": weighted_kappa(_x, _y) if _item == "score" else cohen_kappa(_x, _y),
+                  "yes_a": None if _item == "score" else float(_x.astype(float).mean()),
+                  "yes_b": None if _item == "score" else float(_y.astype(float).mean()),
+                  "unsure": _v3_unsure(_item) if _item in ("overall_call", *V3_QUESTIONS) else None}
+
+v3_pairs = fact("v3_pairs", _v3["overall_call"]["pairs"], _n(_v3["overall_call"]["pairs"]), source=_V3)
+
+
+def _v3_kappa(name: str, item: str):
+    return fact(name, _v3[item]["kappa"], _k(_v3[item]["kappa"]), source=_V3)
+
+
+def _v3_agree(name: str, item: str):
+    return fact(name, _v3[item]["agreement"], _pct(_v3[item]["agreement"]), source=_V3)
+
+
+v3_kappa_overall_call = _v3_kappa("v3_kappa_overall_call", "overall_call")
+v3_agree_overall_call = _v3_agree("v3_agree_overall_call", "overall_call")
+v3_kappa_product = _v3_kappa("v3_kappa_product", "same_product")
+v3_agree_product = _v3_agree("v3_agree_product", "same_product")
+v3_kappa_customers = _v3_kappa("v3_kappa_customers", "same_customers")
+v3_agree_customers = _v3_agree("v3_agree_customers", "same_customers")
+v3_kappa_revenue_model = _v3_kappa("v3_kappa_revenue_model", "same_revenue_model")
+v3_agree_revenue_model = _v3_agree("v3_agree_revenue_model", "same_revenue_model")
+v3_kappa_chain_step = _v3_kappa("v3_kappa_chain_step", "same_chain_step")
+v3_agree_chain_step = _v3_agree("v3_agree_chain_step", "same_chain_step")
+v3_kappa_peer = _v3_kappa("v3_kappa_peer", "peer")
+v3_agree_peer = _v3_agree("v3_agree_peer", "peer")
+v3_kappa_direct = _v3_kappa("v3_kappa_direct", "direct")
+v3_agree_direct = _v3_agree("v3_agree_direct", "direct")
+v3_kappa_score = _v3_kappa("v3_kappa_score", "score")
+v3_agree_score = _v3_agree("v3_agree_score", "score")
+
+# Pairs where the two reviewers gave the same answer to all four questions, and the score both derived there
+_all4 = np.logical_and.reduce([_yes(_s3[f"{q}_{_ma}"]) == _yes(_s3[f"{q}_{_ba}"]) for q in V3_QUESTIONS])
+_all4_score = _s3.loc[_all4, f"score_{_ma}"]
+v3_all_four_agreed = fact("v3_all_four_agreed", int(_all4.sum()), _n(_all4.sum()), source=_V3)
+v3_all_four_direct = fact("v3_all_four_direct", int((_all4_score == 2).sum()), _n((_all4_score == 2).sum()), source=_V3)
+v3_all_four_adjacent = fact("v3_all_four_adjacent", int((_all4_score == 1).sum()), _n((_all4_score == 1).sum()),
+                            source=_V3)
+v3_all_four_not = fact("v3_all_four_not", int((_all4_score == 0).sum()), _n((_all4_score == 0).sum()), source=_V3)
+_same_score = int((_s3[f"score_{_ma}"] == _s3[f"score_{_ba}"]).sum())
+v3_same_score = fact("v3_same_score", _same_score, _n(_same_score), source=_V3)
+
+
+# Each reviewer's overall call against the score derived from their own four answers
+def _v3_call(r: str) -> dict:
+    call, score = _yes(_s3[f"overall_call_{r}"]), _s3[f"score_{r}"]
+    return {"direct": cohen_kappa(call, score == 2), "peer": cohen_kappa(call, score >= 1),
+            "score2": int((score == 2).sum()), "score2_call_yes": int((call & (score == 2)).sum())}
+
+
+_cm, _cb = _v3_call(_ma), _v3_call(_ba)
+v3_call_vs_direct_kappa_matthew = fact("v3_call_vs_direct_kappa_matthew", _cm["direct"], _k(_cm["direct"]), source=_V3)
+v3_call_vs_peer_kappa_matthew = fact("v3_call_vs_peer_kappa_matthew", _cm["peer"], _k(_cm["peer"]), source=_V3)
+v3_score2_matthew = fact("v3_score2_matthew", _cm["score2"], _n(_cm["score2"]), source=_V3)
+v3_score2_call_yes_matthew = fact("v3_score2_call_yes_matthew", _cm["score2_call_yes"], _n(_cm["score2_call_yes"]),
+                                  source=_V3)
+v3_call_vs_direct_kappa_barbara = fact("v3_call_vs_direct_kappa_barbara", _cb["direct"], _k(_cb["direct"]), source=_V3)
+v3_call_vs_peer_kappa_barbara = fact("v3_call_vs_peer_kappa_barbara", _cb["peer"], _k(_cb["peer"]), source=_V3)
+v3_score2_barbara = fact("v3_score2_barbara", _cb["score2"], _n(_cb["score2"]), source=_V3)
+v3_score2_call_yes_barbara = fact("v3_score2_call_yes_barbara", _cb["score2_call_yes"], _n(_cb["score2_call_yes"]),
+                                  source=_V3)
+
+
+def tbl_v3_agreement() -> pd.DataFrame:
+    """Matthew vs Barbara on rubric v3, per item: the rows of rubric_v3.py's agreement.csv, rebuilt from scores.csv."""
+    rows = []
+    for item, label in V3_ITEMS.items():
+        d = _v3[item]
+        rows.append({"item": label, "pairs": d["pairs"], "agreement": _pct(d["agreement"]), "kappa": _k(d["kappa"]),
+                     "Matthew yes": "" if d["yes_a"] is None else _pct(d["yes_a"], 0),
+                     "Barbara yes": "" if d["yes_b"] is None else _pct(d["yes_b"], 0),
+                     "unsure": "" if d["unsure"] is None else _n(d["unsure"])})
+    return pd.DataFrame(rows)

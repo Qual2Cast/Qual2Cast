@@ -33,4 +33,24 @@ document.querySelectorAll("main.content figcaption, main.content table > caption
 document.querySelectorAll("main.content table.table td").forEach(function (td) {
   if (td.textContent.trim().length <= 24) td.classList.add("q2c-short");
 });
+
+// Tables: a row with a cell naming the pinned setup or the baseline is marked, so both stand out in every table (the
+// name need not be in the first column: the coverage tables lead with the half). The naming cell is set in bold.
+document.querySelectorAll("main.content table.table tbody tr").forEach(function (tr) {
+  for (var i = 0; i < tr.cells.length; i++) {
+    var text = tr.cells[i].textContent;
+    var cls = text.indexOf("(pinned)") >= 0 ? "q2c-row-pinned" : text.indexOf("(baseline)") >= 0 ? "q2c-row-baseline" : "";
+    if (cls) { tr.classList.add(cls); tr.cells[i].classList.add("q2c-row-name"); break; }
+  }
+});
+
+// Tables: each sits in a box as wide as the text column; a wider table scrolls sideways inside it instead of running
+// under the table of contents (theme.scss, .q2c-table-scroll).
+document.querySelectorAll("main.content table.table").forEach(function (table) {
+  if (table.parentElement.classList.contains("q2c-table-scroll")) return;
+  var box = document.createElement("div");
+  box.className = "q2c-table-scroll";
+  table.parentNode.insertBefore(box, table);
+  box.appendChild(table);
+});
 </script>

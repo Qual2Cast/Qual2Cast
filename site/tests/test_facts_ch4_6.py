@@ -116,6 +116,65 @@ def test_ch5_ranges_and_split():
     assert t.drop(columns=t.columns[0]).to_numpy().sum() == f5.bm_pairs.value
 
 
+V3_ITEMS = {"overall_call": "overall_call", "same_product": "product", "same_customers": "customers",
+            "same_revenue_model": "revenue_model", "same_chain_step": "chain_step", "peer": "peer",
+            "direct": "direct", "score": "score"}
+
+
+def test_ch5_v3_matches_agreement_csv():
+    # rubric_v3.py scores wrote agreement.csv with sklearn's cohen_kappa_score (linear weights on the score row)
+    agree = pd.read_csv(pinned("rubric_v3_agreement"), encoding="utf-8-sig").set_index("item")
+    assert set(agree.index) == set(V3_ITEMS)
+    for item, short in V3_ITEMS.items():
+        row = agree.loc[item]
+        assert row["pairs"] == f5.v3_pairs.value, item
+        assert getattr(f5, f"v3_kappa_{short}").value == pytest.approx(row["kappa"], abs=1e-12), item
+        assert getattr(f5, f"v3_agree_{short}").value == pytest.approx(row["agreement"], abs=1e-12), item
+    t = f5.tbl_v3_agreement()
+    assert len(t) == len(V3_ITEMS) and (t["pairs"] == f5.v3_pairs.value).all()
+    unsure = agree["unsure"].dropna().astype(int).tolist()
+    assert [int(u) for u in t["unsure"] if u != ""] == unsure
+
+
+def test_ch5_v3_matches_overall_vs_derived():
+    ovd = pd.read_csv(pinned("rubric_v3_overall_vs_derived"), encoding="utf-8-sig").set_index("reviewer")
+    for r in ("matthew", "barbara"):
+        row = ovd.loc[r]
+        assert row["pairs"] == f5.v3_pairs.value
+        assert getattr(f5, f"v3_call_vs_direct_kappa_{r}").value == pytest.approx(row["kappa_direct"], abs=1e-12)
+        assert getattr(f5, f"v3_call_vs_peer_kappa_{r}").value == pytest.approx(row["kappa_peer"], abs=1e-12)
+        assert getattr(f5, f"v3_score2_{r}").value == row["score2_call_yes"] + row["score2_call_no"]
+        assert getattr(f5, f"v3_score2_call_yes_{r}").value == row["score2_call_yes"]
+
+
+def test_ch5_v3_all_four_matches_consensus():
+    # consensus.csv marks each question "agreed" or "disputed"; the score is filled only when all four agree
+    c = pd.read_csv(pinned("rubric_v3_consensus"), encoding="utf-8-sig")
+    c = c[~c["is_anchor"].astype(str).str.lower().eq("true")]
+    assert len(c) == f5.v3_pairs.value == f5.rubric_scored_pairs.value
+    qs = ["same_product", "same_customers", "same_revenue_model", "same_chain_step"]
+    all_four = c[(c[[f"{q}_source" for q in qs]] == "agreed").all(axis=1)]
+    assert len(all_four) == f5.v3_all_four_agreed.value
+    counts = all_four["score"].value_counts()
+    assert counts.get(2.0, 0) == f5.v3_all_four_direct.value
+    assert counts.get(1.0, 0) == f5.v3_all_four_adjacent.value
+    assert counts.get(0.0, 0) == f5.v3_all_four_not.value
+
+
+def test_ch5_v3_hangs_together():
+    assert f5.v3_all_four_direct.value + f5.v3_all_four_adjacent.value + f5.v3_all_four_not.value         == f5.v3_all_four_agreed.value
+    assert f5.v3_all_four_agreed.value <= f5.v3_same_score.value <= f5.v3_pairs.value   # same answers -> same score
+    assert f5.v3_same_score.value == round(f5.v3_agree_score.value * f5.v3_pairs.value)
+    for r in ("matthew", "barbara"):
+        assert getattr(f5, f"v3_score2_call_yes_{r}").value <= getattr(f5, f"v3_score2_{r}").value <= f5.v3_pairs.value
+    for short in V3_ITEMS.values():
+        assert 0 <= getattr(f5, f"v3_agree_{short}").value <= 1, short
+        assert -1 <= getattr(f5, f"v3_kappa_{short}").value <= 1, short
+    # the weighted kappa helper agrees with the plain one on two categories
+    assert f5.weighted_kappa([0, 1, 1, 0, 1], [0, 1, 0, 0, 1]) == pytest.approx(
+        f5.cohen_kappa([0, 1, 1, 0, 1], [0, 1, 0, 0, 1]))
+
+
 def test_ch6_ledger():
     for name, value in vars(f6).items():
         if name.startswith("ledger_") and name.endswith(("_precision", "_recall")):
