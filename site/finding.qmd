@@ -245,7 +245,8 @@ Barbara developed a parallel research pipeline to explore alternative comparable
 
 **Current strategy and progress**
 
-- **Broader candidate universe:** The private-company pilot searches a retained snapshot of **37,205 public-company description profiles**, beyond the original **560 firms**. This is a research snapshot, not a verified current census of all listed companies. Using Codex, Barbara retrieved and compiled a company database, saved as a **large CSV file**, from supplied **Capital IQ files**, **LSEG API**, **SEC API and filings**, **company websites**, and **Google Search–discovered original documents**.
+- **Broader candidate universe:** The private-company pilot searches a retained snapshot of **37,205 public-company description profiles**, beyond the original **560 firms**.
+- **Company database saved as a large CSV file:** Using Codex, Barbara retrieved and compiled company data from supplied **Capital IQ files**, **LSEG API**, **SEC API and filings**, **company websites**, and **Google Search–discovered original documents**.
 - **Evidence-backed company profiles:** **General facets**, **industry-specific facets**, and **business activities/segments** retain source wording, links, dates, and scope. Sources are compared for meaning, reporting period, and entity; unsupported fields and unresolved discrepancies remain explicitly identified.
 - **Restricted target information:** For the original **560 pseudo-private targets**, matching and forecasting use only the **operating website** and instructor-file **revenue, EBITDA, and debt**. Hidden public financial history, market capitalization, and actual valuation multiples are excluded.
 - **Comparable selection:** General facets carry **60%** and applicable industry facets **40%**. Scoring combines facet-level semantic cosine similarity/category overlap, evidence-coverage adjustment, and economic-role review. Missing evidence is not treated as a zero match. Different SIC codes are permitted when business economics align. Each candidate displays its description, score, weighting basis, strongest match, and main difference.
@@ -253,11 +254,12 @@ Barbara developed a parallel research pipeline to explore alternative comparable
 
 **Real private-company pilot**
 
-The pipeline was run on **eight GrowthCurve portfolio companies**: **TailorMed, PlanHub, PureFacts, Duetto, Netchex, Revecore, Brightway Insurance, and Mistplay**, using only their own operating websites as target inputs.
+- **Test companies:** The pipeline was run on **eight GrowthCurve portfolio companies**: **TailorMed, PlanHub, PureFacts, Duetto, Netchex, Revecore, Brightway Insurance, and Mistplay**, using only their own operating websites as target inputs.
 
-After economic-role review, the run produced **58 ranked candidate pairs, with 5–10 candidates per company**, and company-specific five-year indexed revenue scenarios. General-facet evidence supports **80 of 256 fields**; remaining fields stay unknown. Review corrected customer/partner attribution errors and cases where software vendors were assigned their customers’ industries.
+- **Comparable-company results:** After economic-role review, the run produced **58 ranked candidate pairs, with 5–10 candidates per company**, and company-specific five-year indexed revenue scenarios.
+- **Facet coverage and verification:** General-facet evidence supports **80 of 256 fields**; remaining fields stay unknown. Review corrected customer/partner attribution errors and cases where software vendors were assigned their customers’ industries.
 
-A bounded review of **16 official pages** found no dated annual company revenue amount; this does not establish that revenue has never been disclosed. Premium, client collections, and customers’ revenue are not substituted for the target company’s revenue.
+- **Forecasting without disclosed revenue:** Since no dated annual company revenue was found on the company website pages reviewed, we used a **2026 revenue index of 100** to generate **five-year revenue-growth scenarios** from selected public peers, with the target’s website growth signals informing separately labeled sensitivities. These are **indexed scenarios, not dollar revenue forecasts**; actual revenue, EBITDA, and valuation remain unknown without a disclosed financial baseline.
 
 [Private-company pilot results and downloads](https://barbara069.github.io/Private-Company-Public-Comparables-Search/website/growthcurve-pilot.html)
 
