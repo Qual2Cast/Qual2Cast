@@ -796,6 +796,48 @@ main.content table.table tbody td.q2c-row-name {
   color: $q2c-ink-2;
 }
 
+// ---- Margin logos: Columbia x Rational AI under the table of contents (book: margin-footer in _quarto.yml) ---------
+// One row: Columbia's crown, a small "×", Rational AI's cube and name. In dark mode both turn the night ink colour,
+// as a logo's reversed version would.
+
+.q2c-logos {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid $q2c-rule;
+
+  // Sized by width so the row fits the margin column; on a narrow column Rational AI shrinks, the crown keeps its size.
+  img {
+    display: block;
+    height: auto;
+    min-width: 0;
+  }
+
+  .q2c-logo-columbia {
+    flex: none;
+    width: 1.55rem;
+  }
+
+  .q2c-logo-rational {
+    flex: 0 1 auto;
+    width: 6.75rem;
+  }
+
+  .q2c-logos-x {
+    font-size: 0.8125rem;
+    line-height: 1;
+    color: $q2c-ink-2;
+  }
+
+  @if $q2c-dark {
+    img {
+      filter: brightness(0) invert(0.91);
+    }
+  }
+}
+
 .page-navigation {
   border-top: 1px solid $q2c-rule-strong;
   padding-top: 1rem;

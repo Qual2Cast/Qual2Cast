@@ -4,6 +4,9 @@ project:
   # After every render: _site/facts.csv, every named fact in one file for the slide makers (site/README.md).
   post-render:
     - scripts/write_facts.py
+  # The margin logos (book: margin-footer), copied into _site as they are; their sources stay out.
+  resources:
+    - images/logos/*.png
 
 book:
   title: "Qual2Cast"
@@ -32,6 +35,10 @@ book:
   repo-branch: main
   sidebar:
     style: docked
+  # Columbia's crown x Rational AI under each page's table of contents, in the right margin (Michael, 2026-12-04). The images
+  # come from site/scripts/make_logos.py; theme.scss ("Margin logos") sizes them and lightens them in dark mode.
+  # A file, not inline text: on Windows Quarto first tries the text as a path, and the backticks break that.
+  margin-footer: _margin_logos.md
   chapters:
     - index.qmd
     - data.qmd

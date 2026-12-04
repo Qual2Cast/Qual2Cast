@@ -76,7 +76,7 @@ scrapped come last, each with the reason.
 ### Selector: five runs of the same prompt (noise band) - Implemented {#sec-noise-band}
 
 The selector is a language model, so running the same prompt twice does not give exactly the same keeps. To see how
-much that matters, we ran the unchanged prompt (`2026-11-04a`) `{python} f.noise_runs` times on the same targets. With
+much that matters, we ran the unchanged prompt 04a `{python} f.noise_runs` times on the same targets. With
 nothing changed, its direct F1 ran from `{python} f.noise_f1_tun_range` on the tuning half and from
 `{python} f.noise_f1_chk_range` on the checking half (@tbl-noise-band). That spread is our noise band: a new setup has
 to clear it before we call it better.
