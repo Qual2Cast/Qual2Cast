@@ -190,7 +190,9 @@ cse_mean_coverage = fact("cse_mean_coverage", float(_cse["coverage"].mean()), f"
                          source="cse_ranking")
 cse_pairs_covered = fact("cse_pairs_covered", int((_cse["coverage"] >= _cse_threshold).sum()),
                          _n((_cse["coverage"] >= _cse_threshold).sum()), source="cse_ranking+cse_policy")
-_rho = float(_cse["observed_similarity"].corr(_cse_score, method="spearman"))
+# Spearman's rank correlation as Pearson on average ranks (the same number pandas' method="spearman" gives), so the
+# site's light environment (uv sync --only-group site) needs no scipy.
+_rho = float(_cse["observed_similarity"].rank().corr(_cse_score.rank()))
 cse_s_grade_corr = fact("cse_s_grade_corr", _rho, f"{_rho:.2f}", source="cse_ranking")
 _CSE_FACTS = {}
 for _g in (0, 1, 2):
