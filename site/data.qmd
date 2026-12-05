@@ -17,7 +17,7 @@ Every result on this site is measured on public companies standing in for privat
 
 Our mentor Aziz Lookman supplied us with a list of `{python} f.n_supplied` public companies. He also provided a master recipe that sets three conditions for a company to take part, whether as a target or as a comp: a US headquarters, an industry code on the target list, and an EV/EBITDA multiple between `{python} f.ev_ebitda_min` and `{python} f.ev_ebitda_max`. The first two don't actually remove anyone, since the list came in already meeting them: all `{python} f.n_us_hq` companies are headquartered in the United States and carry a listed industry code.
 
-So the multiple range is the only filter that does anything. It's there to throw out extreme multiples (e.g. forward-looking / hyperscaler companies), and it drops `{python} f.n_dropped_multiple` companies, which leaves `{python} f.n_universe` companies across `{python} f.n_sic2` two-digit SIC industry codes (@tbl-funnel). We call these companies the universe, and the same set serves as both targets and comps.
+So the multiple range is the only filter that does anything. It's there to throw out extreme multiples (e.g. forward-looking hyperscalers), and it drops `{python} f.n_dropped_multiple` companies, which leaves `{python} f.n_universe` companies across `{python} f.n_sic2` two-digit SIC industry codes (@tbl-funnel). We call these companies the universe, and the same set serves as both targets and comps.
 
 ```{python}
 #| label: tbl-funnel
