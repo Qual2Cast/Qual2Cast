@@ -3,7 +3,29 @@
 Short, current summary. Detailed history is in conversations/; methodology
 for the scrape is in website_scrape/README.md.
 
-_2026-12-04 (latest), handover README for Aziz (Michael). Branch `michael/wip`._
+_2026-12-05 (latest), README for reproducing on a fresh clone; fresh-clone notebook checks fixed (Michael). Branch
+`michael/wip`._
+- `README.md` rewritten again after a grill with Michael: for Aziz, engineers and recruiters who want to run the
+  project themselves. Order: opening (question, six-step Mermaid flow with each step's folder, findings in words,
+  "Built with"), Installation, Reproducing the results (notebooks, report, model reruns with `--dry-run`), Where
+  everything is (short), Where we left off, Team and acknowledgements (coordinators only, link to the Team page). Cut:
+  Terms, Project rules, the repository map, the full team list, Next steps as its own section.
+- `v2/rerun_notebooks.py` (new): runs every v2 notebook in order, one line per notebook with its checks, executed
+  copies to `rerun/` (ignored), lists the dated figure folders a rerun adds.
+- Fresh-clone rehearsal (clone of 3f3a2f17f in a scratch folder, no model calls): install and 389 tests fine, report
+  renders, but 3 notebooks failed checks. Causes: two stale checks (06 cohort sizes before round 4's `v3_r4` 399 and
+  `v3_r4_list` 370; 10's allow-list missing `extend_label_book.py`, a guard, and `build_selector_overlap_nb.py`, a
+  text line) and line endings (a Windows clone checks LF files out as CRLF, so recorded hashes no longer match: 06's
+  Barbara rebuild, 14 checks in 09). Fixed: `nbtools.matches()` accepts a recorded hash as is, LF or CRLF (one
+  mixed-ending plan file, `PREREG_TRAITS.md`, pinned to its LF form after checking the working copy's bytes equal the
+  recorded hash); 06 `same()` compares line breaks inside text fields as LF; the two stale checks updated. The three
+  notebooks re-executed in place (13/13, 83/83, 19/19; 3 dated figure folders under `outputs-local/v2/09_analysis/`).
+  After the fix, on the fresh clone: 393 tests pass, all 13 notebooks pass every check, site check OK.
+- Site: Team page labels Michael (project coordinator) and Kethan (stand-in project coordinator); How to reproduce
+  matches the README (clone, `rerun_notebooks.py`, model reruns with `--dry-run`, `quarto render site`); Michael's
+  edit to Data (how Aziz's list and recipe are introduced). Handoff: `conversations/2026-12-05-readme-reproduction.md`.
+
+_2026-12-04, handover README for Aziz (Michael). Branch `michael/wip`._
 - Aziz asked for everything needed to restart the project (reports, data, company profiles, LLM prompts). The main
   `README.md` is rewritten around that: where the report, data, profiles, prompts (per step: model, version, the
   script that writes it, the saved prompts and answers), comp lists, labels and results are; where we left off; set
