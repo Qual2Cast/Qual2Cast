@@ -7,9 +7,17 @@ project:
   # The margin logos (book: margin-footer), copied into _site as they are; their sources stay out.
   resources:
     - images/logos/*.png
+    - images/og-card.png
 
 book:
   title: "Qual2Cast"
+  # The link preview (LinkedIn, Slack, X): images/og-card.png, 1280x640. site-url makes the image URL absolute,
+  # which the crawlers need (Michael, 2026-12-06).
+  site-url: https://qual2cast.github.io/Qual2Cast/
+  description: "LLM comps for private-company valuation"
+  image: images/og-card.png
+  open-graph: true
+  twitter-card: true
   # The team, by surname, each linked to their GitHub (names and accounts confirmed by Michael, 2026-11-25).
   author:
     - name: "Barbara Bai"
