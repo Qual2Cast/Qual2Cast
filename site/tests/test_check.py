@@ -129,7 +129,7 @@ Nothing typed here.
 :::
 
 ::: {.prose-todo}
-Scope: Aziz's 560 companies.
+Scope: the industry advisor's 560 companies.
 ::: {.inner}
 nested 99
 :::

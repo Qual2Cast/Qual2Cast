@@ -3,7 +3,7 @@
 The Qual2Cast website: a Quarto book, built by CI and served on GitHub Pages. Decided in a design session on
 2026-11-24 (handoff in `conversations/`).
 
-- **For:** Aziz Lookman (Rational AI), handover on **Dec 3**; the class presentation on **Dec 8** (slides are made
+- **For:** the industry advisor (Rational AI), handover on **Dec 3**; the class presentation on **Dec 8** (slides are made
   separately and copy their numbers from `facts.csv`, see below).
 - **About:** whether comp B matches target A. EV/EBITDA appears once, as context.
 
@@ -17,7 +17,7 @@ The Qual2Cast website: a Quarto book, built by CI and served on GitHub Pages. De
    changes stops the build until someone re-pins it on purpose. The one exception is an excerpt (below).
 3. **Freeze:** numbers freeze Nov 30 for Dec 3; one refresh by Dec 5 for Dec 8; after Dec 5, wording only.
    `release.toml` holds the as-of date and the release switch.
-4. **Excerpts are quoted, never edited.** The team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0") is quoted word
+4. **Excerpts are quoted, never edited.** The team's 10/28 note to the industry advisor ("10/28 Note: Qual2Cast v0") is quoted word
    for word, numbers and typos included, in `::: {.excerpt}` blocks at the end of the chapter each section belongs
    to: 1 in Data; 2, 3, 5, 8 in Describing a company; 4, 4.1, 9 in Finding comps; 6, 7 in Judging comps; 10, 11 in
    Limits and next steps. Its figure and screenshots are in `excerpts/2026-10-28-note/` (taken from the note's PDF),
@@ -37,7 +37,7 @@ Nothing here is settled: change it freely.
 | 5 Judging comps | Michael | Barbara, Matthew |
 | 6 Results | Kethan, Michael | |
 | 7 Limits and next steps | Eric | |
-| Acknowledgements (thanks to Aziz, unnumbered page after chapter 7) | Eric | |
+| Acknowledgements (thanks to the industry advisor, unnumbered page after chapter 7) | Eric | |
 | Appendix (glossary, team, how to reproduce) | Eric | |
 
 ## Working on it

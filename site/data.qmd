@@ -15,7 +15,7 @@ Every result on this site is measured on public companies standing in for privat
 
 ## From the supplied list to the universe
 
-Our mentor Aziz Lookman supplied us with a list of `{python} f.n_supplied` public companies. He also provided a master recipe that sets three conditions for a company to take part, whether as a target or as a comp: a US headquarters, an industry code on the target list, and an EV/EBITDA multiple between `{python} f.ev_ebitda_min` and `{python} f.ev_ebitda_max`. The first two don't actually remove anyone, since the list came in already meeting them: all `{python} f.n_us_hq` companies are headquartered in the United States and carry a listed industry code.
+Our industry advisor supplied us with a list of `{python} f.n_supplied` public companies. He also provided a master recipe that sets three conditions for a company to take part, whether as a target or as a comp: a US headquarters, an industry code on the target list, and an EV/EBITDA multiple between `{python} f.ev_ebitda_min` and `{python} f.ev_ebitda_max`. The first two don't actually remove anyone, since the list came in already meeting them: all `{python} f.n_us_hq` companies are headquartered in the United States and carry a listed industry code.
 
 So the multiple range is the only filter that does anything. It's there to throw out extreme multiples (e.g. forward-looking hyperscalers), and it drops `{python} f.n_dropped_multiple` companies, which leaves `{python} f.n_universe` companies across `{python} f.n_sic2` two-digit SIC industry codes (@tbl-funnel). We call these companies the universe, and the same set serves as both targets and comps.
 
@@ -61,11 +61,12 @@ but not which companies or text we use.
 ::: {.era-divider}
 [[↑]{aria-hidden="true"} v2: our current method]{.era-label}
 
-[[↓]{aria-hidden="true"} v0: our 10/28 note to Aziz, quoted as written]{.era-label}
+[[↓]{aria-hidden="true"} v0: our 10/28 note to the industry advisor, quoted as written]{.era-label}
 :::
 
-<!-- Word for word from the team's 10/28 note to Aziz ("10/28 Note: Qual2Cast v0", its PDF export), section 1. Not
-     edited: the wording and numbers are the note's own, so check.py does not look for typed numbers in an .excerpt. -->
+<!-- Word for word from the team's 10/28 note to the industry advisor ("10/28 Note: Qual2Cast v0", its PDF export),
+     section 1. Not edited: the wording and numbers are the note's own, so check.py does not look for typed numbers in
+     an .excerpt. -->
 ::: {.excerpt}
 [10/28 Note: Qual2Cast v0]{.excerpt-source}
 

@@ -11,7 +11,7 @@ web
 
 ## Users
 
-- **Aziz Lookman (Rational AI), the project mentor.** Receives the site at the handover on 2026-12-03 and reads it
+- **The industry advisor (Rational AI).** Receives the site at the handover on 2026-12-03 and reads it
   alone, on a laptop, at his own pace. Works in valuation; reads equity research and company filings daily. Strict
   about AI-written text.
 - **The Qual2Cast team.** Uses the site to prepare the class presentation on 2026-12-08. If the site is refined
@@ -41,9 +41,9 @@ every number, and can see where it works and where it doesn't.
 ## Capabilities and Constraints
 
 - Seven chapters (Introduction, Data, Describing a company, Finding comps, Judging comps, Results, Limits and next
-  steps), an unnumbered Acknowledgements page (thanks to the mentor), and three appendices (Glossary, Team, How to
+  steps), an unnumbered Acknowledgements page (thanks to the industry advisor), and three appendices (Glossary, Team, How to
   reproduce).
-- The team's 10/28 note to Aziz (v0) is quoted word for word, section by section, at the end of the chapter each
+- The team's 10/28 note to the industry advisor (v0) is quoted word for word, section by section, at the end of the chapter each
   section belongs to (`.excerpt` blocks; site/README.md, rule 4). Why v1 gets little space (a content decision) is
   Michael's note at the end of the Introduction, so the reader knows before the first excerpt.
 - **The book shape stays:** chapter sidebar with prev/next links, numbered chapters, figures and tables
@@ -61,7 +61,7 @@ every number, and can see where it works and where it doesn't.
 - Name: Qual2Cast. No logo of its own; the team's slides may borrow the site's colours and type.
 - Look modelled on Rational AI's public site (rationalai.co), at Michael's request (2026-11-25): their palette and
   type (Source Serif 4, IBM Plex Sans and Mono, navy-slate ink on cool paper, their blue as the one accent). Not their
-  logo, name as a brand, contour motif or page layout: the site stays Qual2Cast's. Aziz has not yet been asked about
+  logo, name as a brand, contour motif or page layout: the site stays Qual2Cast's. The industry advisor has not yet been asked about
   the resemblance.
 - No Columbia branding.
 - Must not read as: startup or marketing gloss, a default Quarto/Bootstrap template, an AI-generated page

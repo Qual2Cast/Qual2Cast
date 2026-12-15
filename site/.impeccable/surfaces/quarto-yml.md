@@ -10,7 +10,7 @@ related_targets: ["theme.scss","theme-dark.scss","_plates.html"]
 Scope: every page of the Quarto book in `site/` (seven chapters, an unnumbered Acknowledgements page, three
 appendices). Mode: Read.
 
-Audience and job: Aziz reads alone on a laptop after the 2026-12-03 handover; the team may present from the site on a
+Audience and job: the industry advisor reads alone on a laptop after the 2026-12-03 handover; the team may present from the site on a
 classroom projector on 2026-12-08. The reader wants to know whether the method finds comps that are really like the
 target, and to trust every number.
 
@@ -19,7 +19,7 @@ prose, captions or alt text; the theme adds no words. Drafting placeholders stay
 theme plus config only; chapter .qmd files are not edited for styling.
 
 Unresolved: matplotlib figure styling (fonts, palette) to match the theme; whether a front page is added later;
-Aziz's view on the site resembling Rational AI's look.
+The industry advisor's view on the site resembling Rational AI's look.
 
 ## Direction contract
 

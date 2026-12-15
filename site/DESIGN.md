@@ -356,12 +356,12 @@ write" box, search field). Line weights: 1px hairline, 1.5px for emphasis (table
 
 ### Version divider (where v2 ends and the quoted v0 note begins)
 - `::: {.era-divider}` right before a chapter's `.excerpt` (Michael, 2026-12-04): two `.era-label` lines written in
-  the page ("↑ v2: our current method", "↓ v0: our 10/28 note to Aziz, quoted as written"; arrows hidden from screen
+  the page ("↑ v2: our current method", "↓ v0: our 10/28 note to the industry advisor, quoted as written"; arrows hidden from screen
   readers), 0.9375rem, 600, Ink, on either side of a 3px double Ink rule. 5rem above it; the excerpt follows
   1.75rem below. It sits outside the excerpt, so the quoted note stays unlabelled.
 
 ### Excerpts (a dated team document quoted word for word)
-- `::: {.excerpt}`: the team's 10/28 note to Aziz, quoted in the chapter each section belongs to, after the chapter's
+- `::: {.excerpt}`: the team's 10/28 note to the industry advisor, quoted in the chapter each section belongs to, after the chapter's
   own content. A 1px Strong Hairline on the left, 1.4rem in (0.9rem on phones); no fill, no top or bottom rule.
 - First line: the document's own title as a `.excerpt-source` span, 0.8125rem, 600, Slate Grey (not uppercased, so
   the title reads as written). The document's own numbered headings ("1. Data Prep", "4.1. Results") are unnumbered

@@ -3,7 +3,15 @@
 Short, current summary. Detailed history is in conversations/; methodology
 for the scrape is in website_scrape/README.md.
 
-_2026-12-05 (latest), README for reproducing on a fresh clone; fresh-clone notebook checks fixed (Michael). Branch
+_2026-12-15 (latest), the industry advisor is no longer named in the README or the site, at his request (Michael).
+Branch `michael/wip`._
+- `README.md` and `site/` call him "our industry advisor" (Acknowledgements, Data, the five v0 era labels, the HTML
+  comments that ship in page source) and drop his name from the site's notes (`site/README.md`, `PRODUCT.md`,
+  `DESIGN.md`, `.impeccable/`, `release.toml`, allowlist, a test fixture, a facts docstring). His surname is now in no
+  tracked file; his first name stays in older notes, code comments and notebooks outside the README and site, and in
+  git history. `site/tests` 73 pass; `check.py` OK. Handoff: `conversations/2026-12-15-industry-advisor-name.md`.
+
+_2026-12-05, README for reproducing on a fresh clone; fresh-clone notebook checks fixed (Michael). Branch
 `michael/wip`._
 - `README.md` rewritten again after a grill with Michael: for Aziz, engineers and recruiters who want to run the
   project themselves. Order: opening (question, six-step Mermaid flow with each step's folder, findings in words,
