@@ -149,6 +149,6 @@ Qual2Cast was built by nine of us in Columbia IEOR's industry capstone
 ([who did what](https://qual2cast.github.io/Qual2Cast/team.html)). Michael Chen was Qual2Cast's main project coordinator, and
 Kethan Bethamcharla also acted as a stand-in project coordinator for the remainder of v2's development.
 
-We thank our project mentor, Aziz Lookman, for bringing us this challenging and intriguing problem, and for guiding
+We thank our industry advisor for bringing us this challenging and intriguing problem, and for guiding
 us through every stage of the project! We also thank Professor Michael Robbins and our TA, Chanel Hu, for running the
 course and making sure every team's project went smoothly.

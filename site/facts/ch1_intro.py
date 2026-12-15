@@ -4,7 +4,7 @@ The scale facts are the ones chapters 2 and 3 register, re-exported here so each
 registered once; importing it again does not register a copy). New here: the reviewer labels, counted from the pair
 ledger in 06_labels (outputs-local/v1a/06_labels/pair_ledger/20261119T014543Z, the latest), which counts every
 target-comp pair a person or a model judged. It already leaves out the pairs whose comp is outside the universe
-(Barbara's external direct-peer list), so only Aziz's universe is counted.
+(Barbara's external direct-peer list), so only the industry advisor's universe is counted.
 """
 
 from __future__ import annotations
